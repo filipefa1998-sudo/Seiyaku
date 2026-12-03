@@ -1,0 +1,26 @@
+code: INS-073
+insight: 'Count only real outcomes: a dated meeting, a referral to the owner, a captured renewal date, or a clear
+  no'
+why_it_works: Activity that doesn't end in a clear outcome creates fake pipeline; a fast, clear no is better than
+  a vague maybe.
+do_signals:
+- Log one of the four
+dont_signals:
+- Logs "sent info" or "interested" as progress
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- prospecting_discipline
+buyer_psychology_tags:
+- decision_confidence
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- sandler
+merged_from:
+- SOP-03 outcomes
+- Sandler "a fast no is good"
+marker: filipe
+status: review

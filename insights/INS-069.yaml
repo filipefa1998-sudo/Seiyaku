@@ -1,0 +1,24 @@
+code: INS-069
+insight: Persist across phone, email and LinkedIn until there's a two-way conversation
+why_it_works: Most replies come after several touches.
+do_signals:
+- 14 touches over 21 days; see the cadence below
+dont_signals:
+- Gives up after 1 or 2 touches, or spams one channel
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- multi_touch_cadence
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+- jeb_blount
+merged_from:
+- SOP-06
+- Blount
+- Ross
+marker: filipe
+status: review

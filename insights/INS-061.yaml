@@ -1,0 +1,24 @@
+code: INS-061
+insight: Find 2 to 4 contacts per top account before the first touch
+why_it_works: One contact is one point of failure.
+do_signals:
+- HR leader, team lead, operations owner
+dont_signals:
+- Single contact per account
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- account_targeting
+friction_codes:
+- AUT
+level: 1
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+merged_from:
+- SOP-02
+- Ross
+marker: filipe
+status: review

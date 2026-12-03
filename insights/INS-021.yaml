@@ -1,0 +1,28 @@
+code: INS-021
+insight: Ask what solving it would unlock
+why_it_works: Links the solution to the buyer's goal, not the product.
+sounds_like:
+- If this was solved, what would that allow you to do?
+dont_signals:
+- Assumes the buyer's goals
+stage: qualification
+domain_id: discovery_diagnosis
+skill_ids:
+- desired_state_clarification
+buyer_psychology_tags:
+- self_persuasion
+trigger_codes:
+- T2.4
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- keenan
+- alex_hormozi
+- neil_rackham
+merged_from:
+- Q6
+- Sk 2.5
+marker: research
+status: review

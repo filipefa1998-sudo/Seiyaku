@@ -1,0 +1,29 @@
+code: INS-012
+insight: Explore gaps without implying a bad decision
+why_it_works: Judgment makes buyers hide problems.
+sounds_like:
+- What impact does inconsistent follow-up have on revenue?
+dont_signals:
+- Critical or surprised tone
+stage: discovery
+domain_id: buyer_psychology
+skill_ids:
+- psychological_safety_creation
+buyer_psychology_tags:
+- ego_protection
+- psychological_safety
+friction_codes:
+- TRU
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- colleen_stanley
+merged_from:
+- F26
+- F30
+- F55
+- F56
+marker: research
+status: review

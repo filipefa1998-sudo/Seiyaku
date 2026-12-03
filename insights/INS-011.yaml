@@ -1,0 +1,24 @@
+code: INS-011
+insight: Pause 2 to 3 seconds after an important question
+why_it_works: Silence draws deeper answers.
+do_signals:
+- A pause, not words
+dont_signals:
+- Interrupts or fills silence
+stage: discovery
+domain_id: delivery_mechanics
+skill_ids:
+- silence_use
+buyer_psychology_tags:
+- psychological_safety
+trigger_codes:
+- T8.2
+level: 3
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F54
+- Sk 8.2
+marker: research
+status: review

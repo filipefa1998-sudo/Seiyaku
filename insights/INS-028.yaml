@@ -1,0 +1,25 @@
+code: INS-028
+insight: Ask permission to present, once the buyer feels understood
+why_it_works: Invited solutions get engagement; imposed ones get resistance.
+sounds_like:
+- Would it be helpful if I showed you how others solve that?
+dont_signals:
+- Abrupt pitch
+stage: value_positioning
+domain_id: sequencing_call_architecture
+skill_ids:
+- solution_timing
+buyer_psychology_tags:
+- autonomy
+level: 1
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- alex_hormozi
+merged_from:
+- SI-5
+- F5
+marker: research
+status: review

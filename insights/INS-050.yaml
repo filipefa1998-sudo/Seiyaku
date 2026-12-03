@@ -1,0 +1,33 @@
+code: INS-050
+insight: Move through small agreements, not one big yes
+why_it_works: Small yeses build consistency and lower the perceived risk of the final decision.
+sounds_like:
+- Would reviewing a proposal together be the logical next step?
+- If everything aligns, the next step would be…
+dont_signals:
+- Pushes for the final decision too early
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- progressive_commitment
+buyer_psychology_tags:
+- autonomy
+- risk_perception
+friction_codes:
+- CONF
+level: 2
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- anthony_iannarino
+- robert_cialdini
+- david_hoffeld
+merged_from:
+- SI-14
+- F24
+- F42
+- F49
+- Sk 6.5
+marker: flag
+status: review

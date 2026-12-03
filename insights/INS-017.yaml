@@ -1,0 +1,26 @@
+code: INS-017
+insight: Connect the business problem to how it feels
+why_it_works: People decide emotionally, justify logically.
+sounds_like:
+- How has that affected you?
+- What would solving this let you stop worrying about?
+dont_signals:
+- Stays purely logical
+stage: problem_expansion
+domain_id: buyer_psychology
+skill_ids:
+- problem_ownership_creation
+buyer_psychology_tags:
+- problem_ownership
+level: 2
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- daniel_guaragna
+merged_from:
+- F13
+- Q5
+marker: flag
+status: review

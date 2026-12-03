@@ -1,0 +1,23 @@
+code: INS-027
+insight: Set the timeline early
+why_it_works: Urgency is stronger when timing is clear.
+sounds_like:
+- Is your goal to improve this next quarter or later this year?
+dont_signals:
+- No timeline asked
+stage: qualification
+domain_id: commitment_progression
+skill_ids:
+- urgency_calibration
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F29
+marker: research
+status: review

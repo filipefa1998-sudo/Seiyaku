@@ -1,0 +1,35 @@
+code: INS-054
+insight: End every call with a specific, booked next step
+why_it_works: Momentum fades fast after the insight moment.
+sounds_like:
+- If this makes sense, the next step would be…
+- Would Tuesday at 10 or Wednesday at 2 work better?
+dont_signals:
+- Call ends on "let me know"
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- next_step_conversion
+buyer_psychology_tags:
+- decision_confidence
+trigger_codes:
+- T1.3
+- T6.1
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- anthony_iannarino
+- jeremy_miner
+- alex_hormozi
+merged_from:
+- SI-9
+- SI-10
+- F9
+- F47
+- F50
+- F81
+- Sk 6.1
+marker: research
+status: review

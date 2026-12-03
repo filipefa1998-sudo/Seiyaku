@@ -1,0 +1,30 @@
+code: INS-064
+insight: Lead with a trigger, not a pitch
+why_it_works: New leader, hiring surge, renewal date give a real reason now.
+sounds_like:
+- Congrats on the new role. Most leaders review their [vendor] in the first few months. Is that on your list, or
+  is it in good shape?
+dont_signals:
+- Generic opener with no reason why now
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- cold_call_opening
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+- trish_bertuzzi
+merged_from:
+- SOP-03 Openers G
+- H
+- Ross
+- Bertuzzi
+marker: filipe
+status: review

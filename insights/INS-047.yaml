@@ -1,0 +1,30 @@
+code: INS-047
+insight: Keep your pace steady under pushback
+why_it_works: Speeding up signals insecurity.
+do_signals:
+- Steady pace, a pause before answering
+dont_signals:
+- Speech speeds up when challenged
+stage: objection_handling
+domain_id: delivery_mechanics
+skill_ids:
+- pace_stability
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- TRU
+trigger_codes:
+- T8.1
+level: 3
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jordan_belfort
+- colleen_stanley
+- daniel_guaragna
+merged_from:
+- F52
+- Sk 8.1
+marker: research
+status: review

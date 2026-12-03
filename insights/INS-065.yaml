@@ -1,0 +1,28 @@
+code: INS-065
+insight: Treat gatekeepers as allies and ask for the owner and the best time
+why_it_works: Gatekeepers protect time, not walls; treated with respect they often point you to the right person
+  and the best time to call.
+sounds_like:
+- I'm trying to find who owns [area]. Is it [Name], or someone in [team]?
+- When are they usually easiest to reach?
+dont_signals:
+- Misleads or argues with the gatekeeper
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- gatekeeper_navigation
+buyer_psychology_tags:
+- trust
+friction_codes:
+- TRU
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- jeb_blount
+merged_from:
+- SOP-04
+- Blount
+marker: filipe
+status: review

@@ -1,0 +1,27 @@
+code: INS-038
+insight: Let the buyer reach the conclusion
+why_it_works: Self-generated conclusions make stronger decisions.
+sounds_like:
+- What does that suggest to you?
+- How would that affect your team?
+dont_signals:
+- Rep talks for long stretches; buyer is passive
+stage: value_positioning
+domain_id: buyer_psychology
+skill_ids:
+- buyer_led_reasoning
+buyer_psychology_tags:
+- self_persuasion
+trigger_codes:
+- T3.3
+level: 3
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+merged_from:
+- F80
+- Sk 3.4
+marker: research
+status: review

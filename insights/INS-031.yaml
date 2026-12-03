@@ -1,0 +1,28 @@
+code: INS-031
+insight: Chunk the explanation and slow down
+why_it_works: Structure is processed and trusted faster.
+sounds_like:
+- There are 3 main parts…
+- Step 1… Step 2…
+dont_signals:
+- Dense explanation; buyer keeps asking for clarification
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- cognitive_simplicity
+buyer_psychology_tags:
+- cognitive_load
+friction_codes:
+- EFF
+trigger_codes:
+- T4.3
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F15
+- F53
+- Sk 4.5
+marker: research
+status: review

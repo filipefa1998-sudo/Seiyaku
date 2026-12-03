@@ -1,0 +1,29 @@
+code: INS-086
+insight: 'Work warm sources first: referrals and other trust-transfer sources win far more often than cold lists'
+why_it_works: Trust transfers from the referrer, so warm sources convert far better than cold lists.
+sounds_like:
+- '[Client] suggested I reach out. They mentioned you''re dealing with [problem] too.'
+dont_signals:
+- Every hour spent on cold lists, none on referrals
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- account_targeting
+buyer_psychology_tags:
+- social_proof
+- trust
+friction_codes:
+- TRU
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+- alex_hormozi
+merged_from:
+- SOP-15
+- Hormozi Core Four
+- Ross
+marker: guess
+status: review

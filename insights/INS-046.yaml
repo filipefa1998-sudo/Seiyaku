@@ -1,0 +1,26 @@
+code: INS-046
+insight: Test the answer with an if-then
+why_it_works: An answered objection is not a resolved one.
+sounds_like:
+- If we solved X, would moving forward make sense?
+dont_signals:
+- Objection answered but the deal doesn't move
+stage: objection_handling
+domain_id: objection_intelligence
+skill_ids:
+- conditional_commitment_testing
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- CONF
+trigger_codes:
+- T5.3
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F40
+- Sk 5.5
+marker: research
+status: review

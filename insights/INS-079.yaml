@@ -1,0 +1,23 @@
+code: INS-079
+insight: Coach the buyer through their own buying process
+why_it_works: Buyers rarely know how to buy something new.
+sounds_like:
+- Typically, clients need CFO approval for a purchase this size. Is your CFO aware of this?
+dont_signals:
+- Waits for the buyer to discover internal hurdles
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- decision_process_mapping
+friction_codes:
+- AUT
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- dixon_adamson
+merged_from:
+- Challenger "Commercial Coaching"
+marker: research
+status: review

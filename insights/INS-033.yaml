@@ -1,0 +1,26 @@
+code: INS-033
+insight: Teach the buyer how to evaluate
+why_it_works: Without a lens, they default to price.
+sounds_like:
+- The biggest factors most clients evaluate are implementation speed, consistency and ROI visibility.
+dont_signals:
+- Lets the buyer compare on price alone
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- differentiation_framing
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- CMP
+level: 3
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- dixon_adamson
+- lee_salz
+merged_from:
+- F19
+marker: research
+status: review

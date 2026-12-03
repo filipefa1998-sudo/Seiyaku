@@ -1,0 +1,24 @@
+code: INS-013
+insight: Name the emotion under the facts
+why_it_works: Emotional context drives the decision.
+sounds_like:
+- Sounds frustrating to repeat the process.
+dont_signals:
+- Responds only to the literal words
+stage: discovery
+domain_id: active_listening
+skill_ids:
+- meaning_extraction
+buyer_psychology_tags:
+- trust
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- chris_voss
+merged_from:
+- F63
+- Sk 7.2
+marker: research
+status: review

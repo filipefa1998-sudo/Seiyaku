@@ -1,0 +1,29 @@
+code: INS-070
+insight: Close the loop with a respectful breakup or negative reverse
+why_it_works: Giving permission to say no often gets the reply.
+sounds_like:
+- You've probably got this handled.
+- I'll close the loop for now. If someone else owns this, I'd appreciate a pointer.
+dont_signals:
+- Endless "just checking in"
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- multi_touch_cadence
+buyer_psychology_tags:
+- autonomy
+- loss_aversion
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- sandler
+- josh_braun
+merged_from:
+- SOP-05
+- SOP-06 day 17 and 21
+- Sandler
+- Josh Braun
+marker: filipe
+status: review

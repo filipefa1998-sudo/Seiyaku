@@ -1,0 +1,31 @@
+code: INS-087
+insight: When they already have a provider, offer a comparison, not a switch
+why_it_works: Lowers the risk of saying yes.
+sounds_like:
+- I'm not asking you to replace something that's working. Let's benchmark against your current process on the measures
+  your team cares about. If there's no real improvement, you have your answer.
+dont_signals:
+- Attacks the incumbent or asks them to switch outright
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- early_brush_off_handling
+buyer_psychology_tags:
+- risk_perception
+- status_quo_bias
+friction_codes:
+- SAFE
+- CMP
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- dixon_adamson
+merged_from:
+- SOP-05
+- SOP-11
+- Dixon
+- Adamson
+marker: filipe
+status: review

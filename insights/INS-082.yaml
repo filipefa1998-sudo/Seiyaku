@@ -1,0 +1,21 @@
+code: INS-082
+insight: On bigger deals, reach 3 or more stakeholders before the proposal
+why_it_works: Larger deals leak when they hang on one person.
+do_signals:
+- 'Rule: 3+ contacts engaged, plan agreed, delivery team involved'
+dont_signals:
+- Proposal sent to one contact
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- stakeholder_mapping
+friction_codes:
+- AUT
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-08 enterprise rule (lost deals averaged 30% larger than wins)
+marker: research
+status: review

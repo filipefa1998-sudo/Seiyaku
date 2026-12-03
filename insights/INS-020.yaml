@@ -1,0 +1,26 @@
+code: INS-020
+insight: Confirm priority before investing in a presentation
+why_it_works: Prevents wasted calls and fake pipeline.
+sounds_like:
+- Is solving this a priority right now?
+dont_signals:
+- Presents to a buyer who isn't serious
+stage: qualification
+domain_id: discovery_diagnosis
+skill_ids:
+- priority_landscape_mapping
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- sandler
+- daniel_guaragna
+merged_from:
+- SI-4
+marker: research
+status: review

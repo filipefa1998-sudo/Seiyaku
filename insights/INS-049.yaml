@@ -1,0 +1,28 @@
+code: INS-049
+insight: Recap alignment before asking for a decision
+why_it_works: Decisions that feel self-consistent feel safer.
+sounds_like:
+- Based on what we discussed, does this align with what you're trying to accomplish?
+dont_signals:
+- Close attempt feels abrupt
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- alignment_based_closing
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- CONF
+trigger_codes:
+- T6.2
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F43
+- F61
+- F79
+- Sk 6.2
+marker: research
+status: review

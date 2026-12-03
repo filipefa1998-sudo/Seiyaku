@@ -1,0 +1,22 @@
+code: INS-068
+insight: 'Write cold emails under 90 words: observation, problem, proof, one ask'
+why_it_works: Short, specific emails are read on a phone in seconds; one ask makes replying easy.
+sounds_like:
+- 'Subject: "[company] hiring". "[Name], noticed [observation]. Teams in that spot tell us [problem]. [Proof]. Worth
+  comparing how you handle that?"'
+dont_signals:
+- Long emails, links or pricing in the first email
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- written_outreach
+buyer_psychology_tags:
+- cognitive_load
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-05 email standard
+marker: filipe
+status: review

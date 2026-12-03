@@ -1,0 +1,28 @@
+code: INS-037
+insight: Be selectively honest, even against yourself
+why_it_works: Buyers trust advisors willing to lose the deal.
+sounds_like:
+- You can actually get that part cheaper elsewhere.
+- We may not be the right fit yet.
+dont_signals:
+- (no failure signal defined)
+stage: value_positioning
+domain_id: buyer_psychology
+skill_ids:
+- psychological_safety_creation
+buyer_psychology_tags:
+- trust
+friction_codes:
+- TRU
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- ian_altman
+- alex_hormozi
+merged_from:
+- SI-12
+- F11
+marker: flag
+status: review

@@ -1,0 +1,20 @@
+code: INS-084
+insight: 'Shut doors early: surface close-stage surprises during discovery'
+why_it_works: Time, money, decision, contract, past attempts, priority.
+sounds_like:
+- Assuming we resolve what we've identified, is there anything else that would stop you from choosing us?
+dont_signals:
+- Surprises appear after the proposal
+stage: qualification
+domain_id: commitment_progression
+skill_ids:
+- decision_readiness_testing
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-07 Shutting Doors
+- SOP-12 final-objection check
+marker: research
+status: review

@@ -1,0 +1,28 @@
+code: INS-039
+insight: Give price context before the number
+why_it_works: Price feels risky without a reference point.
+sounds_like:
+- Pricing depends on scope, implementation and support…
+- Most companies invest between X and Y…
+dont_signals:
+- Price stated bare, or with an apology
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- price_framing
+buyer_psychology_tags:
+- uncertainty
+friction_codes:
+- ECON
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- alex_hormozi
+merged_from:
+- F18
+- F37
+- Sk 4.3
+marker: flag
+status: review

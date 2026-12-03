@@ -1,0 +1,31 @@
+code: INS-008
+insight: Restate the problem in the buyer's own words
+why_it_works: Feeling understood builds trust and sharpens relevance.
+sounds_like:
+- Based on what you shared, the main issue is…
+- Consistency has been difficult?
+dont_signals:
+- Paraphrases wrongly or swaps in rep jargon
+stage: discovery
+domain_id: active_listening
+skill_ids:
+- semantic_mirroring
+buyer_psychology_tags:
+- trust
+friction_codes:
+- TRU
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- chris_voss
+- jeremy_miner
+- alex_hormozi
+merged_from:
+- SI-2
+- F2
+- F62
+- Sk 7.1
+marker: research
+status: review

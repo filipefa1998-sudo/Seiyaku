@@ -1,0 +1,23 @@
+code: INS-044
+insight: Separate timing from priority
+why_it_works: '"not now" usually means something else is first.'
+sounds_like:
+- What needs to happen before this becomes a priority?
+dont_signals:
+- Accepts "not now" at face value
+stage: objection_handling
+domain_id: objection_intelligence
+skill_ids:
+- objection_clarification
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F39
+marker: research
+status: review

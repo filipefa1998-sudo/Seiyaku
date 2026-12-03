@@ -1,0 +1,27 @@
+code: INS-058
+insight: 'Remove risk with specifics: proof, guarantees, a staged rollout'
+why_it_works: Most late objections are fear.
+sounds_like:
+- '"Fair. What part feels most uncertain?" then onboarding, support, milestone check-ins, exit terms'
+dont_signals:
+- Answers "what if it doesn't work?" with enthusiasm, not specifics
+stage: objection_handling
+domain_id: value_communication
+skill_ids:
+- risk_perception_shaping
+buyer_psychology_tags:
+- risk_perception
+friction_codes:
+- CONF
+- EFF
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- alex_hormozi
+merged_from:
+- Offer engineering doctrine
+- CRO playbook objection step 4
+marker: guess
+status: review

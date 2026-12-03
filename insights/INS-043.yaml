@@ -1,0 +1,24 @@
+code: INS-043
+insight: Read buyer questions for the concern underneath
+why_it_works: '"How long does this take?" often means risk, resources or disruption.'
+sounds_like:
+- Good question. Is the concern the time itself, or what it pulls your team away from?
+dont_signals:
+- Answers only the literal question
+stage: objection_handling
+domain_id: active_listening
+skill_ids:
+- meaning_extraction
+buyer_psychology_tags:
+- risk_perception
+friction_codes:
+- EFF
+- CONF
+level: 3
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F66
+marker: guess
+status: review

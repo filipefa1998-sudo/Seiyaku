@@ -1,0 +1,26 @@
+code: INS-074
+insight: Expect a buying group, not a buyer; map the roles early
+why_it_works: 5 to 16 people decide, and conflict is the norm.
+sounds_like:
+- Besides you, who would weigh in on choosing a provider?
+- Who will use this day to day, and who signs off on security?
+dont_signals:
+- Single-threaded deal
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- stakeholder_mapping
+friction_codes:
+- AUT
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- miller_heiman
+merged_from:
+- Gartner 2025
+- Miller Heiman
+- SOP-07
+marker: research
+status: review

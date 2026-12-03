@@ -1,0 +1,35 @@
+code: INS-015
+insight: Expand pain through consequences before offering the solution
+why_it_works: The cost of inaction must feel real.
+sounds_like:
+- What challenges does that create?
+- What happens if this stays the same for the next 6 months?
+dont_signals:
+- No consequence exploration
+stage: problem_expansion
+domain_id: discovery_diagnosis
+skill_ids:
+- problem_expansion
+buyer_psychology_tags:
+- urgency
+- loss_aversion
+friction_codes:
+- PRI
+trigger_codes:
+- T2.3
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- keenan
+- neil_rackham
+merged_from:
+- SI-3
+- F3
+- F72
+- Q3
+- Q4
+marker: research
+status: review

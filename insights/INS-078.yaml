@@ -1,0 +1,23 @@
+code: INS-078
+insight: Make the message relevant to the whole group, not just your contact
+why_it_works: Group relevance raises consensus about 20%; individual-only relevance cuts it 59%; consensus deals
+  are 2.5x more often high-quality.
+sounds_like:
+- When finance and operations look at this together, finance asks about [X] and ops about [Y]. How are those two
+  weighing it here?
+dont_signals:
+- Tailors only to the contact's personal wins
+stage: value_positioning
+domain_id: stakeholder_navigation
+skill_ids:
+- tailored_value
+friction_codes:
+- CONF
+level: 4
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+merged_from:
+- Gartner 2025
+marker: guess
+status: review

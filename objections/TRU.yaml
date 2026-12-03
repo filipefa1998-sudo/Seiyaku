@@ -1,0 +1,197 @@
+# Seiyaku objection catalog: Trust (TRU). Generated from the objection library doc; edit here from now on.
+friction_code: TRU
+title: Trust
+summary: 'The buyer''s credibility threshold hasn''t been met. Add certainty without overselling: proof beats persuasion.'
+when_it_appears: During the solution discussion, right after you make claims, and on cold calls.
+mistakes_to_avoid:
+- Overclaiming ('guaranteed results')
+- Interrupting the buyer
+- Piling on features as proof
+- Misrepresenting why you're calling
+resolved_when:
+- The buyer asks how to get started
+- The buyer asks practical questions instead of probing ones
+entries:
+- code: OBJ-TRU-01
+  buyer_says: How do I know this works?
+  variations:
+  - What makes this legit?
+  ask_first: What does 'working' look like for you in 90 days?
+  example_reply: You shouldn't take my word for it. Let's define success for you, and I'll show you a customer who got there. Would a small pilot help you see it yourself?
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  response_moves:
+  - clarify
+  - reduce_risk
+  marker: research
+  status: draft
+- code: OBJ-TRU-02
+  buyer_says: We tried something similar before.
+  variations:
+  - We've heard that before.
+  ask_first: What happened? What went wrong?
+  example_reply: I'm sorry, that's a real cost. Tell me what went wrong, and I'll be straight about whether it could happen with us and how we prevent it.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-TRU-03
+  buyer_says: Sounds too good to be true.
+  variations:
+  - Sounds good, but...
+  ask_first: Which part feels like a stretch?
+  example_reply: Good instinct. Let me be clear about what it doesn't do, too. Here's where it really works, with numbers from a real customer.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: research
+  status: draft
+- code: OBJ-TRU-04
+  buyer_says: Do you have examples?
+  ask_first: Which kind of customer would be most useful to hear from?
+  example_reply: Yes. Who would you trust most, a company your size or one in your industry? I can connect you directly.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-TRU-05
+  buyer_says: Why should we trust you?
+  variations:
+  - I've never heard of your company.
+  ask_first: What would you need to see to feel comfortable?
+  example_reply: Fair question. Many clients felt the same at first. Would it help to walk through how it works step by step, then talk to one of them?
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-TRU-06
+  buyer_says: What if this doesn't work?
+  ask_first: What part feels most uncertain?
+  example_reply: Fair. What part feels most uncertain? (pause) Let me walk you through onboarding, support, the milestone check-ins, and what happens if we miss them.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  response_moves:
+  - acknowledge
+  - clarify
+  - reduce_risk
+  marker: research
+  status: draft
+- code: OBJ-TRU-07
+  buyer_says: Your online reviews aren't great.
+  ask_first: Which ones caught your eye?
+  example_reply: Thanks for checking. Which ones stood out? I'll tell you honestly what happened there and what we changed.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-08
+  buyer_says: You're small. Will you still be around?
+  ask_first: What would you need to feel safe on that?
+  example_reply: Fair concern. Here's how long we've been running, who backs us, and what happens to your data and service if anything changes.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-09
+  buyer_says: Salespeople always promise this.
+  ask_first: What would you need to see, not hear?
+  example_reply: You're right to be skeptical. Forget my promises. What would you need to see with your own eyes before you'd believe it?
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-10
+  buyer_says: We got burned by a vendor like you.
+  ask_first: What did they get wrong?
+  example_reply: I'm sorry. What did they get wrong? I'd rather hear it now, so we can show you how we handle exactly that, in writing.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-11
+  buyer_says: I don't like being sold to.
+  ask_first: What would make this conversation useful for you?
+  example_reply: Neither do I. Let's drop the pitch. Tell me what you're trying to fix, and if I can't help, I'll say so.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-12
+  buyer_says: Can I talk to some of your customers?
+  ask_first: What would you want to ask them?
+  example_reply: Absolutely, that's a good sign for both of us. What do you want to ask? I'll pick the customer whose situation is closest to yours.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-13
+  buyer_says: What's the catch?
+  ask_first: What makes you think there's one?
+  example_reply: Fair question. Here's what you're committing to, what it costs, and when you can leave. Anything there you weren't expecting?
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-14
+  buyer_says: '[Competitor] says you can''t do X.'
+  secondary_friction: CMP
+  ask_first: What exactly did they say?
+  example_reply: Interesting, what did they say exactly? Rather than argue, let me show you X working, and you decide.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-15
+  buyer_says: What is this regarding?
+  variations:
+  - (Gatekeeper)
+  stage: prospecting
+  ask_first: Who owns [area] there?
+  example_reply: It's about [area]. I'm trying to find who owns that. Is it [name], or someone in [team]?
+  coach_note: Never misrepresent why you're calling, pretend to know an executive, or invent a reason.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-TRU-16
+  buyer_says: Is this a sales call?
+  stage: prospecting
+  ask_first: Ask permission for 30 seconds.
+  example_reply: It is. I know I'm calling out of the blue. Can I take 30 seconds to tell you why, and you tell me if it's worth another conversation?
+  expert_replies:
+  - expert_id: sandler
+    reply: Can I take 30 seconds to tell you why I'm calling, and you tell me if it's worth another conversation?
+    attribution: illustrative
+    method_note: Up-front contract.
+    source_ref: sales SOP
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-TRU-17
+  buyer_says: How did you get my number?
+  stage: prospecting
+  ask_first: Answer honestly first.
+  example_reply: Fair question. It came from [real source]. I called because [trigger]. If it's not relevant, tell me and I'll let you go.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-18
+  buyer_says: We don't take cold calls.
+  stage: prospecting
+  ask_first: What's the best way to reach the right person?
+  example_reply: Understood, and thanks for picking up. What's the best way to reach whoever owns [area]? I'll use that instead.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-TRU-19
+  buyer_says: Take me off your list.
+  stage: prospecting
+  ask_first: Comply, no pushback.
+  example_reply: Done, you won't hear from me again. Sorry for the interruption.
+  coach_note: Remove them right away. It's required by law in many places, and pushing back costs trust.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft

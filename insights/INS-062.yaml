@@ -1,0 +1,26 @@
+code: INS-062
+insight: 'Open a cold call in under 15 seconds with five steps: attention, name, why I''m calling, because, ask'
+why_it_works: A clear, short structure respects the prospect's time and earns the next 30 seconds before they decide
+  to hang up.
+sounds_like:
+- Hi [Name]. This is [Rep] with [Company]. I'm calling because [one problem for your role]. [Trigger or stat]. How
+  about Thursday at 10?
+dont_signals:
+- Asks "Is now a good time?" or pitches the product
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- cold_call_opening
+buyer_psychology_tags:
+- cognitive_load
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- jeb_blount
+merged_from:
+- SOP-03 call spine
+- Blount
+marker: filipe
+status: review

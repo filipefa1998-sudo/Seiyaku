@@ -1,0 +1,215 @@
+# Seiyaku objection catalog: Not now (PRI). Generated from the objection library doc; edit here from now on.
+friction_code: PRI
+title: Not now
+summary: The buyer doesn't feel enough urgency. Make the cost of waiting visible; if the timing really is wrong, lock in a dated next step.
+when_it_appears: Early and mid evaluation; also on cold calls.
+mistakes_to_avoid:
+- Accepting the delay without a date
+- Creating fake urgency with pressure instead of consequence
+resolved_when:
+- The buyer talks about the impact of the problem
+- The buyer commits to a specific date
+entries:
+- code: OBJ-PRI-01
+  buyer_says: Not right now.
+  variations:
+  - Timing isn't ideal.
+  - Maybe later.
+  ask_first: What happens if nothing changes?
+  example_reply: Totally fair. What happens if nothing changes for the next six months? If the problem keeps costing you meanwhile, waiting has a price too.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  response_moves:
+  - acknowledge
+  - expand
+  - reframe
+  marker: research
+  status: draft
+- code: OBJ-PRI-02
+  buyer_says: Reach out next quarter.
+  variations:
+  - Circle back in a few months.
+  - Maybe next year.
+  is_hidden: true
+  ask_first: What changes next quarter?
+  example_reply: Happy to. What changes between now and then? (pause) If the problem continues until then, what does that cost? Let's put a date in now.
+  expert_replies:
+  - expert_id: jeb_blount
+    reply: Totally fair. Most people say that before they see [X]. How about 15 minutes on [date]?
+    attribution: illustrative
+    method_note: Ledge, disrupt, ask for a specific time.
+  - expert_id: chris_voss
+    reply: It sounds like there's a lot on your plate right now.
+    attribution: illustrative
+    method_note: Label the pressure.
+  - expert_id: sandler
+    reply: Sounds like this probably isn't a priority. Should I just close the file?
+    attribution: illustrative
+    method_note: Negative reverse.
+  - expert_id: dixon_adamson
+    reply: Teams that waited a quarter typically lost [insight]. Is that a risk for you?
+    attribution: illustrative
+    method_note: Teach the cost of waiting with an insight.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-03
+  buyer_says: This isn't urgent.
+  variations:
+  - We have other priorities.
+  ask_first: How long has this been a challenge?
+  example_reply: Understood. How long has this been going on, and what's it costing each month? The non-urgent problems are often the ones that quietly cost the most.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-04
+  buyer_says: Things are crazy right now.
+  variations:
+  - This quarter is packed.
+  secondary_friction: EFF
+  ask_first: Is the concern time to decide, or time to implement?
+  example_reply: That's exactly why I'm calling. If this takes work off your plate, being busy is the reason to start. What would onboarding need to look like?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-05
+  buyer_says: We're under contract.
+  ask_first: When does it renew, and what's the notice period?
+  example_reply: When does it renew? Most teams start comparing 90 to 120 days out. Let's set a time in [month] so you go into renewal with options.
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: research
+  status: draft
+- code: OBJ-PRI-06
+  buyer_says: I don't have time for this.
+  stage: prospecting
+  ask_first: Can I have 20 seconds?
+  example_reply: Give me 20 seconds. If what you have is fast, responsive and fits how you work, there's nothing to discuss. If one of those isn't true, a short call may be worth it. Which is closer?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-07
+  buyer_says: We're in the middle of a reorg.
+  variations:
+  - We have a big project right now.
+  ask_first: When does that wrap up, and who owns this after?
+  example_reply: Got it. Would it help to plan now, so you're ready to go the day it ends?
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-08
+  buyer_says: Let's wait for the new budget year.
+  secondary_friction: ECON
+  ask_first: Who decides what goes into that budget, and when?
+  example_reply: Makes sense. Who builds that budget, and when? If we get the case to them now, you're not starting from zero in January.
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-09
+  buyer_says: We need to finish another initiative first.
+  ask_first: What needs to happen before this becomes a priority?
+  example_reply: Fair. What needs to happen before this moves up the list? Is there a way this helps that initiative instead of competing with it?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-10
+  buyer_says: Maybe once things settle down.
+  ask_first: What would 'settled' look like?
+  example_reply: In my experience things rarely settle on their own. What would settled look like for you? Let's tie the next step to that, not to a feeling.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-11
+  buyer_says: (No reply after you sent pricing.)
+  stage: next_step
+  is_hidden: true
+  ask_first: Send a no-pressure check-in.
+  example_reply: I'm guessing this has slipped down the list. Totally fine. Should I close the file, or is it still worth a conversation?
+  coach_note: 'This is ghosting: a polite exit is still an answer, so offer to close the file.'
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-PRI-12
+  buyer_says: We just changed this area; let's give it a year.
+  secondary_friction: SAFE
+  ask_first: How is the new setup going so far?
+  example_reply: Makes sense to let it bed in. How's it going so far? If anything's already falling short, it's cheaper to fix early.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-13
+  buyer_says: It's our busy season.
+  ask_first: When does the season end?
+  example_reply: Understood. What if we agree now and start the rollout the week after your season ends? You'd be ready before the next one.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-14
+  buyer_says: Just send an email.
+  variations:
+  - (Gatekeeper)
+  stage: prospecting
+  ask_first: What would they care about most?
+  example_reply: Happy to. Would they care most about [priority A], [B] or [C]? I'll keep it to that.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-15
+  buyer_says: They're not available.
+  variations:
+  - (Gatekeeper)
+  stage: prospecting
+  ask_first: When are they easiest to reach?
+  example_reply: No problem. When are they usually easiest to reach?
+  coach_note: Log the name and best time.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-PRI-16
+  buyer_says: You've got 30 seconds.
+  stage: prospecting
+  ask_first: Use the call spine.
+  example_reply: I'm [name] with [company]. Teams like yours tell us [problem]. I'm calling because [trigger or proof point]. How about Thursday at 10?
+  expert_replies:
+  - expert_id: jeb_blount
+    reply: I'm [name] with [company]. Teams like yours tell us [problem]. I'm calling because [trigger]. How about Thursday at 10?
+    attribution: illustrative
+    method_note: 'Five-step call spine: attention, identify, why, because, ask.'
+    source_ref: sales SOP
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-PRI-17
+  buyer_says: I'm in a meeting. Call me later.
+  stage: prospecting
+  ask_first: Offer two times.
+  example_reply: Of course, sorry to catch you. Is 4 today or 9 tomorrow better?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-PRI-18
+  buyer_says: Maybe later this year.
+  variations:
+  - (Email or LinkedIn reply)
+  stage: prospecting
+  ask_first: Which month, and what should I bring?
+  example_reply: Works for me. Which month should I come back, and what would make that conversation worth your time?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft

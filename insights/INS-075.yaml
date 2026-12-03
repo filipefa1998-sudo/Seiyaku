@@ -1,0 +1,27 @@
+code: INS-075
+insight: 'Find the Mobilizer, not the friendliest contact. Test with an insight: Mobilizers push back with healthy
+  skepticism, talk about "we" not "I", and can make introductions. Talkers are easy but can''t drive change'
+why_it_works: Friendly contacts often can't drive change; Mobilizers can, and they are the ones who push back on
+  an insight.
+sounds_like:
+- 'Share a commercial insight and watch the reaction, then: "Who else would need to see this for it to move?"'
+dont_signals:
+- Rep's best contact is a friendly Talker with no pull
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- champion_testing
+friction_codes:
+- AUT
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- dixon_adamson
+merged_from:
+- The Challenger Customer
+- Dixon
+- Adamson
+marker: research
+status: review

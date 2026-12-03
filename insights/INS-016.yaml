@@ -1,0 +1,28 @@
+code: INS-016
+insight: Make the cost of standing still visible
+why_it_works: Buyers underestimate the risk of doing nothing.
+sounds_like:
+- If nothing changes, what does next year look like?
+dont_signals:
+- Talks features, not trajectory
+stage: problem_expansion
+domain_id: buyer_psychology
+skill_ids:
+- risk_perception_shaping
+buyer_psychology_tags:
+- status_quo_bias
+- loss_aversion
+friction_codes:
+- SAFE
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- neil_rackham
+merged_from:
+- F14
+- F36
+- Sk 3.2
+marker: research
+status: review

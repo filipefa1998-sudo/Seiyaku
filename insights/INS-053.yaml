@@ -1,0 +1,25 @@
+code: INS-053
+insight: Help the buyer sell it internally
+why_it_works: '"need to think about it" often means they can''t explain it to others.'
+sounds_like:
+- How will this be presented internally?
+dont_signals:
+- Buyer says "I need to think about it"
+stage: closing
+domain_id: stakeholder_navigation
+skill_ids:
+- internal_buy_in_preparation
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- AUT
+trigger_codes:
+- T10.2
+level: 4
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- Sk 10.4
+marker: guess
+status: review

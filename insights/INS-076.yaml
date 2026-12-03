@@ -1,0 +1,27 @@
+code: INS-076
+insight: 'Identify the economic buyer and what they judge on: business impact, return, budget risk'
+why_it_works: They can approve or veto.
+sounds_like:
+- Who ultimately approves spend for this?
+- What will they need to see to say yes?
+dont_signals:
+- Economic buyer unknown at proposal
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- economic_buyer_access
+friction_codes:
+- AUT
+- ECON
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- john_mcmahon
+merged_from:
+- MEDDPICC (E)
+- McMahon
+- Whyte
+marker: research
+status: review

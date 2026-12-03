@@ -1,0 +1,26 @@
+code: INS-055
+insight: Follow up with value, not check-ins
+why_it_works: Buyers respond when follow-up moves their thinking.
+sounds_like:
+- I came across something relevant to what you mentioned about conversion inconsistency…
+dont_signals:
+- '"Just checking in"'
+stage: next_step
+domain_id: commitment_progression
+skill_ids:
+- next_step_conversion
+buyer_psychology_tags:
+- trust
+friction_codes:
+- TRU
+level: 1
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- ken_blanchard
+merged_from:
+- SI-11
+- F10
+marker: research
+status: review

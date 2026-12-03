@@ -1,0 +1,30 @@
+code: INS-051
+insight: Show what happens after yes
+why_it_works: Fear of a failed rollout outweighs fear of a wrong choice.
+sounds_like:
+- Here's what typically happens after this step…
+- The first step usually involves…
+dont_signals:
+- Buyer hesitates late in the call
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- implementation_confidence_building
+buyer_psychology_tags:
+- risk_perception
+- uncertainty
+friction_codes:
+- EFF
+trigger_codes:
+- T6.3
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F21
+- F48
+- F51
+- Sk 6.4
+marker: research
+status: review

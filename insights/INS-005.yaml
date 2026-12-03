@@ -1,0 +1,27 @@
+code: INS-005
+insight: Probe for gaps the buyer has learned to live with
+why_it_works: Buyers normalize broken processes.
+sounds_like:
+- What part of the process tends to break down?
+- What tends to cause the biggest delays?
+dont_signals:
+- Buyer says "it's fine" with no numbers and rep moves on
+stage: discovery
+domain_id: discovery_diagnosis
+skill_ids:
+- problem_identification
+buyer_psychology_tags:
+- status_quo_bias
+friction_codes:
+- SAFE
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- neil_rackham
+merged_from:
+- F12
+- F30
+marker: research
+status: review

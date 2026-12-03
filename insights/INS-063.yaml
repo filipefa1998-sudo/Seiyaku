@@ -1,0 +1,27 @@
+code: INS-063
+insight: Ask permission to take 30 seconds
+why_it_works: Lowers the guard of busy or skeptical people.
+sounds_like:
+- I know I'm calling out of the blue. Can I take 30 seconds to tell you why, and you tell me if it's worth another
+  conversation?
+dont_signals:
+- Steamrolls a guarded prospect
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- cold_call_opening
+buyer_psychology_tags:
+- autonomy
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- chris_voss
+- sandler
+merged_from:
+- SOP-03 Opener B
+- Sandler up-front contract
+- Voss no-oriented
+marker: filipe
+status: review

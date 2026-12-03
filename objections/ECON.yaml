@@ -1,0 +1,201 @@
+# Seiyaku objection catalog: Price (ECON). Generated from the objection library doc; edit here from now on.
+friction_code: ECON
+title: Price
+summary: The buyer isn't sure the return justifies the cost. Shift the conversation from price to value, and never discount as a first answer.
+when_it_appears: At the proposal, after pricing, and late in evaluation.
+mistakes_to_avoid:
+- Justifying the price too early
+- Discounting too soon
+- Over-explaining features
+resolved_when:
+- The buyer talks about ROI
+- The buyer asks about implementation
+- The buyer compares outcomes instead of prices
+entries:
+- code: OBJ-ECON-01
+  buyer_says: It's too expensive.
+  variations:
+  - Price seems high.
+  - It just feels kinda high.
+  - That's a big investment.
+  stage: objection_handling
+  ask_first: Compared to what?
+  example_reply: That's fair to raise. Compared to what, though? If it fixes the problem you described, let's look at what that problem costs you each month and see if the numbers work.
+  expert_replies:
+  - expert_id: jeb_blount
+    reply: Totally fair. Higher? (pause) Than what?
+    attribution: illustrative
+    method_note: Ledge, then mirror.
+    source_ref: sales SOP
+  - expert_id: chris_voss
+    reply: It sounds like the number feels out of reach. How am I supposed to make this work at that price?
+    attribution: illustrative
+    method_note: Label, then a calibrated how-question.
+  - expert_id: sandler
+    reply: Too expensive. (pause) Meaning?
+    attribution: illustrative
+    method_note: Don't defend; ask what they mean.
+  - expert_id: jordan_belfort
+    reply: 'I hear you. Let me ask: does the idea itself make sense to you? Then let''s look at the numbers again.'
+    attribution: illustrative
+    method_note: 'Loop back: acknowledge, rebuild certainty, ask again.'
+  - expert_id: alex_hormozi
+    reply: Is it that you don't have the money, or that you're not sure it's worth it?
+    attribution: illustrative
+    method_note: Separate can't-afford from not-worth-it.
+  - expert_id: jeremy_miner
+    reply: What do you mean by that? (pause) And what happens if this stays the way it is?
+    attribution: illustrative
+    method_note: Let them explain, then ask about consequences.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  response_moves:
+  - acknowledge
+  - clarify
+  - reframe
+  marker: research
+  status: draft
+- code: OBJ-ECON-02
+  buyer_says: This is more than we expected.
+  variations:
+  - More than we planned.
+  - More than we thought.
+  ask_first: What price range were you expecting?
+  example_reply: Thanks for being straight with me. What range did you have in mind? Then we can see whether it's the total or one piece we can rethink.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: research
+  status: draft
+- code: OBJ-ECON-03
+  buyer_says: We don't have the budget.
+  variations:
+  - Budget is tight.
+  - It's not in the budget.
+  ask_first: Is there no budget, or is it set aside for something else?
+  example_reply: Understood. Is there no budget at all, or is it committed elsewhere? If the case is strong, I'd like to help you make it to whoever sets the budget.
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: research
+  status: draft
+- code: OBJ-ECON-04
+  buyer_says: Can you lower the price?
+  variations:
+  - Can you discount this?
+  ask_first: If the price worked, is anything else stopping you?
+  example_reply: I can look at it. If price weren't a factor, is there anything else holding you back? If not, let's see what we can trade, like term length or start date.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  response_moves:
+  - isolate
+  - guide
+  marker: research
+  status: draft
+- code: OBJ-ECON-05
+  buyer_says: We need to analyze the ROI first.
+  variations:
+  - We need more data.
+  - We need to review the numbers.
+  secondary_friction: CONF
+  is_hidden: true
+  ask_first: What would you want validated to feel confident?
+  example_reply: Makes sense. What number would you need to see to feel sure? Let's build it together with your figures, not mine.
+  coach_note: Often hides fear of making the wrong decision (CONF).
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: research
+  status: draft
+- code: OBJ-ECON-06
+  buyer_says: Your price is higher than [competitor].
+  secondary_friction: CMP
+  ask_first: Higher? (pause) Than what?
+  example_reply: Higher? (pause) Than the unit price, or the total cost including fees, your team's time and delays? I'd want us to compare the full picture.
+  expert_replies:
+  - expert_id: jeb_blount
+    reply: Totally fair. Higher? (pause) Than what?
+    attribution: illustrative
+    method_note: Ledge, then mirror. Never discount on the spot.
+    source_ref: sales SOP
+  coach_note: Never discount on the spot.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: research
+  status: draft
+- code: OBJ-ECON-07
+  buyer_says: Just send me pricing.
+  ask_first: What should the price cover for you?
+  example_reply: Pricing depends on your volumes and package, so we build it to fit and walk you through it in a short call. How about Thursday at 10?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-ECON-08
+  buyer_says: That add-on adds cost.
+  ask_first: Adds cost? (pause)
+  example_reply: Adds cost? (pause) What would it cost you if [the problem it prevents] happened even once?
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: research
+  status: draft
+- code: OBJ-ECON-09
+  buyer_says: We can't justify it this year.
+  variations:
+  - It's hard to justify right now.
+  ask_first: What would need to be true to justify it?
+  example_reply: Fair. What would the case need to show? If we build it on your own numbers and it doesn't add up, I'll tell you.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-10
+  buyer_says: We've spent this quarter's budget.
+  secondary_friction: PRI
+  ask_first: When does the next budget cycle open, and who decides it?
+  example_reply: Got it. When does the next cycle open, and who decides what goes in? Let's get this in front of them before then.
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-11
+  buyer_says: We can't pay that all upfront.
+  ask_first: If we sorted out the payment terms, is anything else in the way?
+  example_reply: That's a structure question, not a value one, which is good news. If we found terms that work, would you be ready to move forward?
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-12
+  buyer_says: We can do it cheaper ourselves.
+  ask_first: What would it cost in your team's time?
+  example_reply: You might. How many hours would your team put into it each month, and what else would they be doing with that time?
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-13
+  buyer_says: Is there a cheaper version?
+  ask_first: Which parts matter most to you?
+  example_reply: Possibly. Let's start from what you actually need. If some parts don't matter, we can take them out rather than cut the price on the same thing.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-14
+  buyer_says: We're cutting costs everywhere right now.
+  ask_first: Where is this problem costing you money today?
+  example_reply: Understood, and that's why I'm calling. Where is [problem] costing you today? If this saves more than it costs, it belongs on the cut-costs list.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-ECON-15
+  buyer_says: What if we don't get the return?
+  secondary_friction: TRU
+  ask_first: What return would you need, and by when?
+  example_reply: Fair worry. Let's agree what return you need and by when, then set check-in milestones so you see it early or we fix it.
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  response_moves:
+  - clarify
+  - reduce_risk
+  marker: guess
+  status: draft

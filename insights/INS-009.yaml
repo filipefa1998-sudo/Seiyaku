@@ -1,0 +1,22 @@
+code: INS-009
+insight: Connect the dots across answers
+why_it_works: Shows depth of understanding.
+sounds_like:
+- You mentioned delays and inconsistent follow-up…
+dont_signals:
+- Treats each answer in isolation
+stage: discovery
+domain_id: active_listening
+skill_ids:
+- pattern_recognition
+buyer_psychology_tags:
+- trust
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F65
+- Sk 7.4
+marker: research
+status: review

@@ -1,0 +1,22 @@
+code: INS-059
+insight: Protect a daily prospecting block
+why_it_works: Today's calls are next month's meetings.
+do_signals:
+- '2 morning hours, no internal meetings: about 30 dials for 4 to 6 conversations'
+dont_signals:
+- Pipeline empty a month later; prospecting squeezed by admin
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- prospecting_discipline
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- jeb_blount
+merged_from:
+- SOP-01
+- Blount's 30-day rule
+marker: filipe
+status: review

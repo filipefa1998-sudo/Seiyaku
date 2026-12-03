@@ -1,0 +1,30 @@
+code: INS-032
+insight: Differentiate by fit, not by attacking competitors
+why_it_works: Attacking a competitor makes buyers defend their past choice; showing fit lets them reach the conclusion
+  themselves.
+sounds_like:
+- Some solutions focus on lead volume. Ours focuses on predictable conversion.
+dont_signals:
+- Bashes competitors or lists features
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- differentiation_framing
+buyer_psychology_tags:
+- cognitive_load
+friction_codes:
+- CMP
+level: 2
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- ian_altman
+- alex_hormozi
+- lee_salz
+merged_from:
+- SI-6
+- F6
+- Sk 4.2
+marker: research
+status: review

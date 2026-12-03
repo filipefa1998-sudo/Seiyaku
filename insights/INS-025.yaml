@@ -1,0 +1,24 @@
+code: INS-025
+insight: Ask what else is competing for attention
+why_it_works: Unclear priority predicts delay.
+sounds_like:
+- What other initiatives are competing for attention right now?
+dont_signals:
+- Assumes this project is the priority
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- priority_landscape_mapping
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F20
+- Sk 10.3
+marker: research
+status: review

@@ -1,0 +1,27 @@
+code: INS-006
+insight: Turn vague words into specifics
+why_it_works: '"inconsistent" means nothing until defined.'
+sounds_like:
+- What specifically feels inconsistent right now?
+- How are you defining better quality?
+dont_signals:
+- Vague problem language accepted
+stage: discovery
+domain_id: discovery_diagnosis
+skill_ids:
+- problem_identification
+buyer_psychology_tags:
+- uncertainty
+trigger_codes:
+- T2.2
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F23
+- F64
+- F74
+- Sk 2.2
+marker: research
+status: review

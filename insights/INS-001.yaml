@@ -1,0 +1,29 @@
+code: INS-001
+insight: Set a low-pressure agenda before asking questions
+why_it_works: Buyers share more once there is structure and safety.
+sounds_like:
+- I'll ask a few questions to understand your situation, then we can see if this even makes sense.
+- If it doesn't make sense, we'll both know quickly. Fair?
+dont_signals:
+- Pitches or interrogates before framing the call
+stage: opening
+domain_id: conversation_control
+skill_ids:
+- agenda_framing
+buyer_psychology_tags:
+- autonomy
+- psychological_safety
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- sandler
+- alex_hormozi
+merged_from:
+- SI-1
+- F1
+- Sk 1.1
+marker: research
+status: review

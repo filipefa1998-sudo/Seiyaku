@@ -1,0 +1,37 @@
+code: INS-042
+insight: Isolate the real objection before answering
+why_it_works: The first label usually hides the root concern.
+sounds_like:
+- When you say expensive, compared to what?
+- Besides price, is there anything else?
+- What part would you like to think through?
+- If price were removed, would this be a no-brainer?
+dont_signals:
+- Answers the objection immediately
+stage: objection_handling
+domain_id: objection_intelligence
+skill_ids:
+- objection_isolation
+buyer_psychology_tags:
+- uncertainty
+trigger_codes:
+- T5.1
+level: 2
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- chris_voss
+- jeremy_miner
+- jordan_belfort
+- alex_hormozi
+merged_from:
+- SI-8
+- F8
+- F33
+- F34
+- F38
+- Q9
+- Sk 5.2
+marker: research
+status: review

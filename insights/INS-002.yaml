@@ -1,0 +1,26 @@
+code: INS-002
+insight: Signpost every move to a new topic
+why_it_works: Explained direction lowers resistance and signals competence.
+sounds_like:
+- Next I'd like to…
+- Before we move on…
+dont_signals:
+- Abrupt topic shifts
+stage: opening
+domain_id: conversation_control
+skill_ids:
+- transition_control
+buyer_psychology_tags:
+- uncertainty
+trigger_codes:
+- T1.2
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F76
+- F77
+- Sk 1.2
+marker: research
+status: review

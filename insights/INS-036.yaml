@@ -1,0 +1,23 @@
+code: INS-036
+insight: Anchor something new to something familiar
+why_it_works: Lowers novelty risk.
+sounds_like:
+- This works like a digital sales assistant, but focused on pipeline consistency.
+dont_signals:
+- Explains something new with no reference point
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- cognitive_simplicity
+buyer_psychology_tags:
+- uncertainty
+friction_codes:
+- CONF
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- SI-13
+marker: flag
+status: review

@@ -1,0 +1,28 @@
+code: INS-004
+insight: Map the current state before trying to change it
+why_it_works: Creates contrast with the desired state.
+sounds_like:
+- How are you currently handling this?
+dont_signals:
+- Assumes the current process
+stage: discovery
+domain_id: discovery_diagnosis
+skill_ids:
+- situation_discovery
+buyer_psychology_tags:
+- problem_ownership
+friction_codes:
+- SAFE
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- keenan
+- neil_rackham
+merged_from:
+- Q2
+- Sk 2.1
+marker: research
+status: review

@@ -1,0 +1,26 @@
+code: INS-041
+insight: Acknowledge before answering
+why_it_works: Logic fails while emotion is high.
+sounds_like:
+- That's a fair thing to consider.
+- '"It sounds like this feels higher than expected." (label it, pause, let them correct you)'
+dont_signals:
+- Dismisses the concern or argues
+stage: objection_handling
+domain_id: objection_intelligence
+skill_ids:
+- emotional_regulation_tone
+- objection_detection
+buyer_psychology_tags:
+- psychological_safety
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- chris_voss
+merged_from:
+- F32
+- F35
+marker: research
+status: review

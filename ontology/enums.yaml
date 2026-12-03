@@ -1,0 +1,170 @@
+# Seiyaku canonical ontology. These are the only allowed values (spec docs/spec/04-canonical-definitions.md).
+# Changing an id needs a migration; adding values is fine.
+roles:
+- learner
+- manager
+- org_leader
+- content_editor
+- platform_admin
+source_type:
+- roleplay
+- certification
+- real_call
+speaker:
+- rep
+- buyer
+- other
+event_type:
+- question
+- statement
+- buyer_response
+- objection
+- commitment
+- transition
+- summary
+- clarification
+- delivery
+intent_tag:
+- diagnose
+- clarify
+- expand
+- quantify
+- confirm
+- persuade
+- test_commitment
+- transition
+- reduce_risk
+signal_category:
+- question_signal
+- reframe_signal
+- validation_signal
+- clarification_signal
+- commitment_signal
+- hesitation_signal
+- objection_signal
+- urgency_signal
+- trust_signal
+- alignment_signal
+- risk_signal
+evidence_direction:
+- positive
+- negative
+evidence_source:
+- language
+- sequence
+- tone
+- timing
+- semantic
+relationship_type:
+- follow_up_to
+- clarifies
+- contradicts
+- supports
+- deepens
+- transitions_from
+- transitions_to
+buyer_state:
+- trust
+- problem_ownership
+- urgency
+- clarity
+- risk_perception
+- decision_confidence
+- commitment_readiness
+buyer_psychology_tag:
+- trust
+- problem_ownership
+- urgency
+- clarity
+- risk_perception
+- decision_confidence
+- commitment_readiness
+- uncertainty
+- status_quo_bias
+- cognitive_load
+- loss_aversion
+- skepticism
+- motivation
+- autonomy
+- psychological_safety
+- ego_protection
+- self_persuasion
+- social_proof
+commitment_stage:
+  1: attention
+  2: participation
+  3: problem_ownership
+  4: solution_alignment
+  5: evaluation
+  6: decision
+  7: implementation
+buying_group_role:
+- economic_buyer
+- champion
+- influencer
+- user
+- blocker
+- gatekeeper
+insight_source_type:
+- podcast
+- book
+- sales_call
+- role_play
+- training_material
+- win_loss_analysis
+- behavioral_research
+- internal_top_rep_pattern
+- expert_contribution
+evidence_strength:
+- consensus
+- single_expert
+- field_tested
+content_marker:
+- research
+- guess
+- flag
+- filipe
+- expert
+content_status:
+- draft
+- review
+- published
+industry:
+- saas
+- fintech
+- services
+- home_services
+- other
+sales_motion:
+- transactional
+- consultative
+- enterprise
+- renewal
+- upsell
+call_type:
+- cold_call
+- discovery
+- demo
+- negotiation
+- coaching
+- deal_review
+outreach_channel:
+- call
+- email
+- voicemail
+- linkedin
+difficulty:
+- guided
+- standard
+- tough
+track:
+- beginner
+- rep
+- manager
+- org
+score_band:
+  elite: 90
+  strong: 80
+  competent: 70
+  inconsistent: 60
+  breakdown: 0

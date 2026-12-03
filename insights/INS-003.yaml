@@ -1,0 +1,25 @@
+code: INS-003
+insight: Ask what triggered the conversation now
+why_it_works: Reveals where urgency comes from.
+sounds_like:
+- What prompted you to explore this now?
+dont_signals:
+- Skips the trigger question
+stage: discovery
+domain_id: discovery_diagnosis
+skill_ids:
+- situation_discovery
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- PRI
+level: 1
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+merged_from:
+- Q1
+marker: research
+status: review

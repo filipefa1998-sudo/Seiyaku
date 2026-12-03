@@ -1,0 +1,24 @@
+code: INS-007
+insight: Go deep before going wide
+why_it_works: Diagnosis depth predicts how open the buyer is to the solution.
+sounds_like:
+- You said X. How often does that happen, and what does it cost you?
+dont_signals:
+- Fewer than 3 follow-ups on a topic
+stage: discovery
+domain_id: discovery_diagnosis
+skill_ids:
+- diagnostic_depth
+buyer_psychology_tags:
+- problem_ownership
+trigger_codes:
+- T2.1
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F73
+- Sk 2.4
+marker: guess
+status: review

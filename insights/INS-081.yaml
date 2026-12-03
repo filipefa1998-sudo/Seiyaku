@@ -1,0 +1,27 @@
+code: INS-081
+insight: Build a mutual action plan backward from the go-live date; every milestone has a buyer owner, a seller
+  owner and a date
+why_it_works: A shared plan with owners and dates turns a vague intent into visible progress and exposes slippage
+  early.
+sounds_like:
+- If you want to be live by [date], let's work back from that. Who owns each step on your side?
+dont_signals:
+- No shared plan; dates only in the rep's head
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- mutual_plan
+friction_codes:
+- CONF
+- EFF
+level: 3
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- john_mcmahon
+merged_from:
+- SOP-12
+- MEDDPICC
+marker: research
+status: review

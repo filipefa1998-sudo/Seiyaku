@@ -1,0 +1,25 @@
+code: INS-045
+insight: Normalize the concern
+why_it_works: Buyers speak up when concerns feel common.
+sounds_like:
+- A lot of companies initially feel that way.
+dont_signals:
+- (no failure signal defined)
+stage: objection_handling
+domain_id: objection_intelligence
+skill_ids:
+- objection_reframing
+buyer_psychology_tags:
+- social_proof
+friction_codes:
+- TRU
+level: 1
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- robert_cialdini
+merged_from:
+- F41
+marker: research
+status: review

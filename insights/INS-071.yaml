@@ -1,0 +1,24 @@
+code: INS-071
+insight: Turn "send me information" into a reason to talk
+why_it_works: Generic material goes unread.
+sounds_like:
+- 'Happy to. So I don''t send generic material, what matters most: [A], [B] or [C]?'
+dont_signals:
+- Sends a brochure and waits
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- early_brush_off_handling
+friction_codes:
+- PRI
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- jeb_blount
+merged_from:
+- SOP-10
+- Blount
+marker: filipe
+status: review

@@ -1,0 +1,29 @@
+code: INS-034
+insight: Use proof only after relevance is clear
+why_it_works: Proof persuades only when it matches the buyer's situation.
+sounds_like:
+- A company in a similar situation had the same issue with follow-up…
+dont_signals:
+- Random testimonials
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- proof_alignment
+buyer_psychology_tags:
+- social_proof
+- risk_perception
+friction_codes:
+- TRU
+level: 1
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- alex_hormozi
+- robert_cialdini
+merged_from:
+- SI-7
+- F7
+- Sk 4.4
+marker: research
+status: review

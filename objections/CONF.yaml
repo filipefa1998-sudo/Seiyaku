@@ -1,0 +1,178 @@
+# Seiyaku objection catalog: Need to think (CONF). Generated from the objection library doc; edit here from now on.
+friction_code: CONF
+title: Need to think
+summary: The buyer feels unsure but can't say why, or the decision criteria aren't clear. Find the unresolved concern; don't push.
+when_it_appears: Near the close, after pricing, or after you explain the solution.
+mistakes_to_avoid:
+- Treating 'need to think' as a stall and pushing harder
+- Asking 'any questions?' instead of naming the likely concerns
+resolved_when:
+- The buyer names the specific concern
+- The buyer agrees to a dated next step
+entries:
+- code: OBJ-CONF-01
+  buyer_says: I need to think about it.
+  variations:
+  - Let me process this.
+  - I'm still processing.
+  stage: closing
+  ask_first: What specifically would you want to think through?
+  example_reply: Of course, it's a real decision. Just so I can help, what do you want to think through? Is it the cost, whether it'll work, or something else?
+  expert_replies:
+  - expert_id: sandler
+    reply: At the end, if it's not a fit, just tell me. A no is fine. Fair?
+    attribution: illustrative
+    method_note: Prevent it with an up-front contract early in the call.
+  - expert_id: chris_voss
+    reply: Would it be a bad idea to talk Thursday, once you've thought it over?
+    attribution: illustrative
+    method_note: No-oriented question.
+  - expert_id: alex_hormozi
+    reply: Sure. What specifically do you need to think about? Let's go through it together while I'm here.
+    attribution: illustrative
+    method_note: Think it through together, now.
+  - expert_id: jeremy_miner
+    reply: What part do you need to think about? Just so I understand.
+    attribution: illustrative
+    method_note: Find the specific doubt.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  response_moves:
+  - acknowledge
+  - clarify
+  - isolate
+  marker: research
+  status: draft
+- code: OBJ-CONF-02
+  buyer_says: Let me review this.
+  variations:
+  - Let me look into it.
+  ask_first: What part feels least clear right now?
+  example_reply: Sure. Which part do you want to look at most closely? If I know, I can send exactly that instead of everything.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-CONF-03
+  buyer_says: I'll get back to you.
+  ask_first: What would help you feel more confident?
+  example_reply: Happy to give you space. What would you need to feel confident either way? Can we put 15 minutes on Thursday so you're not chasing me?
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: research
+  status: draft
+- code: OBJ-CONF-04
+  buyer_says: I'm not sure yet.
+  variations:
+  - Maybe.
+  - Possibly.
+  - We'll see.
+  is_hidden: true
+  ask_first: What would need to happen for this to feel certain?
+  example_reply: That's honest, thank you. What would need to be true for you to feel sure? Let's see if we can get there, or agree it's not a fit.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-CONF-05
+  buyer_says: Makes sense.
+  variations:
+  - Sounds good.
+  - Okay.
+  - Sure.
+  is_hidden: true
+  ask_first: How would this apply in your situation?
+  example_reply: Glad it makes sense. How would you see this working with your team day to day?
+  coach_note: 'False agreement: the buyer is nodding but not engaged.'
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-CONF-06
+  buyer_says: I want to sleep on it.
+  stage: closing
+  ask_first: What will you be weighing tonight?
+  example_reply: Good idea for a decision like this. What will you be weighing? Let's talk tomorrow at 9 so any new questions get answered fast.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-07
+  buyer_says: Send me a proposal and I'll look it over.
+  ask_first: What should it include so you can decide from it?
+  example_reply: Will do. What has to be in it for you to make a call? Let's walk through it together for 15 minutes, so it doesn't sit in your inbox.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-08
+  buyer_says: Can we do another demo?
+  ask_first: What would you want to see differently the second time?
+  example_reply: Sure. What didn't you get to see, or who else should be there? I'll build the second one around exactly that.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-09
+  buyer_says: I don't want to rush this.
+  ask_first: What does a comfortable timeline look like?
+  example_reply: Agreed, no rushing. What timeline feels right, and what needs to happen at each step? Let's map it so nothing stalls.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-10
+  buyer_says: I'm worried about making the wrong call.
+  ask_first: It sounds like there's a lot riding on this.
+  example_reply: It sounds like there's a lot riding on this for you. (pause) What would a wrong call look like? Let's make sure we protect against exactly that.
+  expert_replies:
+  - expert_id: chris_voss
+    reply: It sounds like there's a lot riding on this for you.
+    attribution: illustrative
+    method_note: Label the emotion, then stay quiet.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  response_moves:
+  - label
+  - clarify
+  - reduce_risk
+  marker: guess
+  status: draft
+- code: OBJ-CONF-11
+  buyer_says: It all sounds good, but I'm still on the fence.
+  ask_first: What's keeping one foot on the fence?
+  example_reply: That's fair. On a scale of 1 to 10, where are you? (pause) What would it take to get you to a 10?
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-12
+  buyer_says: Let me do some more research.
+  secondary_friction: CMP
+  ask_first: What are you hoping to find?
+  example_reply: Makes sense. What are you hoping to find out? If I can answer it now, I'll save you the hours; if not, I'll point you to people who can.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-13
+  buyer_says: I need to talk it over with my partner.
+  variations:
+  - I need to check with my spouse.
+  secondary_friction: AUT
+  ask_first: What do you think they'll ask?
+  example_reply: Of course. What do you think they'll ask first? Would it help if the three of us spoke for 15 minutes so you're not relaying it all?
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-CONF-14
+  buyer_says: Send me some information.
+  stage: prospecting
+  ask_first: What matters most to you?
+  example_reply: 'Happy to. So I don''t send generic material, what matters most: [A], [B] or [C]?'
+  coach_note: Not an outcome unless you learn what matters and book a follow-up.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft

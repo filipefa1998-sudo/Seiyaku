@@ -1,0 +1,179 @@
+# Seiyaku objection catalog: Not my call (AUT). Generated from the objection library doc; edit here from now on.
+friction_code: AUT
+title: Not my call
+summary: The decision is shared, and the buyer may fear looking bad internally. Map the decision process early and arm your contact to sell it inside.
+when_it_appears: Late in the deal; also with gatekeepers and wrong contacts.
+mistakes_to_avoid:
+- Going over your contact's head
+- Finding out about the approval process only at the end
+resolved_when:
+- You know who decides and what they care about
+- You have a meeting with them or a one-pager for them
+entries:
+- code: OBJ-AUT-01
+  buyer_says: I need to run it by my boss.
+  variations:
+  - It's not just my call.
+  ask_first: If it were just your call, would you move forward?
+  example_reply: Makes sense. If it were just your call, would you go ahead? (pause) Then let's get your boss on a 20-minute call together, so you're not presenting it alone.
+  expert_replies:
+  - expert_id: dixon_adamson
+    reply: Let's build the case together, so you can lead that conversation.
+    attribution: illustrative
+    method_note: Arm a mobilizer to sell it to the group.
+  - expert_id: chris_voss
+    reply: How does your team usually decide on something like this?
+    attribution: illustrative
+    method_note: Calibrated question about the decision.
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: research
+  status: draft
+- code: OBJ-AUT-02
+  buyer_says: Finance needs to review.
+  variations:
+  - This requires approval.
+  ask_first: What criteria matter most to them?
+  example_reply: Of course. What will finance look at first? Let's put those numbers on one page so it's easy for them to say yes.
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: research
+  status: draft
+- code: OBJ-AUT-03
+  buyer_says: The team needs to weigh in.
+  variations:
+  - Others are involved.
+  ask_first: Who else is involved, and what does each care about?
+  example_reply: Great, better to have them in early. Who's on that list, and what will each of them worry about?
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: research
+  status: draft
+- code: OBJ-AUT-04
+  buyer_says: I'm not the final decision maker.
+  ask_first: How do decisions like this usually get approved?
+  example_reply: Thanks for saying so. You know the problem best, so your view matters. How do decisions like this usually get approved here?
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: research
+  status: draft
+- code: OBJ-AUT-05
+  buyer_says: How will leadership see this?
+  variations:
+  - What if this doesn't work?
+  secondary_friction: TRU
+  is_hidden: true
+  ask_first: What concerns might they have?
+  example_reply: Good question to ask now. What would worry them most? Let's make sure you have the answers, so this is a safe call for you to back.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-AUT-06
+  buyer_says: Legal needs to review the contract.
+  ask_first: What does legal usually flag?
+  example_reply: No problem. What does your legal team usually push back on? I'll send our standard terms today, so their review starts now, not at the end.
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-07
+  buyer_says: Procurement handles this now.
+  ask_first: What's on procurement's checklist?
+  example_reply: Understood. Could you introduce me, and share their checklist? I'll get our documents in up front so it doesn't add weeks.
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-08
+  buyer_says: The committee meets next month.
+  ask_first: What will the committee need to see to say yes?
+  example_reply: Great. Let's build the one-page case together so you're not presenting it cold. What objections do you expect in that room?
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-09
+  buyer_says: Two of our leaders disagree on this.
+  ask_first: What does each of them want most?
+  example_reply: That's common. What does each of them want? Often both can be met; if not, let's find out whose concern decides it.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-10
+  buyer_says: I like it, but I'm not sure I can sell it internally.
+  ask_first: Where do you expect the pushback?
+  example_reply: Thanks for trusting me with that. Where will the pushback come from? Let's write your internal pitch together and practice the hard questions.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-11
+  buyer_says: IT or security has to approve it.
+  ask_first: What do they need from us?
+  example_reply: 'Of course. What will they need: a security questionnaire, a call with our team? Let''s start that in parallel so it isn''t the last step.'
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-12
+  buyer_says: My boss already said no.
+  ask_first: What was the reason they gave?
+  example_reply: Thanks for telling me. What reason did they give? If it's one we can solve, would you be open to taking it back with a new answer?
+  meddpicc_gap: economic_buyer
+  likely_upstream_miss: The budget owner was never engaged.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-13
+  buyer_says: The person who started this has left.
+  ask_first: Who owns the problem now?
+  example_reply: Thanks for letting me know. Who owns this problem now? I'd like to catch them up so the work done so far isn't lost.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-14
+  buyer_says: We need everyone on board, and that takes time.
+  ask_first: Who is not on board yet, and why?
+  example_reply: Agreed, buy-in matters. Who isn't on board yet, and what's holding them back? Let's plan who we talk to, in what order.
+  meddpicc_gap: decision_process
+  likely_upstream_miss: The steps, people and dates to a decision were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-15
+  buyer_says: This would step on another team's turf.
+  ask_first: Which team, and what would they need to support it?
+  example_reply: Good catch. Which team, and what would make this a win for them too? Let's bring them in rather than work around them.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-AUT-16
+  buyer_says: That's not me.
+  variations:
+  - (Wrong contact)
+  stage: prospecting
+  ask_first: Who owns this, and what would they care about?
+  example_reply: It sounds like this sits with someone else. Who owns that side? And what would they care about most?
+  expert_replies:
+  - expert_id: aaron_ross
+    reply: Who owns that side, and what would they care about most?
+    attribution: illustrative
+    method_note: Ask the wrong contact for a referral.
+    source_ref: sales SOP
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: research
+  status: draft
+- code: OBJ-AUT-17
+  buyer_says: I'm not the right person.
+  variations:
+  - (Email reply)
+  stage: prospecting
+  ask_first: Who would be?
+  example_reply: Thanks for letting me know. Who would be the right person? I'll mention you pointed me their way, if that's okay.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft

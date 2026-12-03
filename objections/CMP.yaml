@@ -1,0 +1,151 @@
+# Seiyaku objection catalog: Comparing options (CMP). Generated from the objection library doc; edit here from now on.
+friction_code: CMP
+title: Comparing options
+summary: The buyer can't tell the options apart because their decision criteria aren't clear. Shape the criteria, and never trash a competitor.
+when_it_appears: Mid-stage evaluation.
+mistakes_to_avoid:
+- Badmouthing the competitor
+- Competing on a feature list instead of the buyer's criteria
+resolved_when:
+- The buyer agrees on the criteria
+- The buyer ranks you on those criteria
+entries:
+- code: OBJ-CMP-01
+  buyer_says: We're evaluating vendors.
+  variations:
+  - We're comparing options.
+  - We're considering alternatives.
+  ask_first: What factors matter most in your decision?
+  example_reply: Good, you should compare. What will make the final call for you? I want you to see exactly where we differ on those points.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-CMP-02
+  buyer_says: What makes you different?
+  ask_first: What outcome matters most to you?
+  example_reply: It depends on what you need. For teams that care most about [their priority], we're stronger because [proof]. If [other priority] matters more, another option might fit better.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-CMP-03
+  buyer_says: '[Competitor] offers more features.'
+  ask_first: Which of those would you use in the first 90 days?
+  example_reply: Could be. Which of them matter for what you told me you need? I'd rather you buy the right fit than the longest list.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-04
+  buyer_says: We use [competitor].
+  secondary_friction: SAFE
+  ask_first: What made you choose them?
+  example_reply: They're established, and I won't tell you they're bad. What made you choose them, and what would make that relationship exceptional?
+  expert_replies:
+  - expert_id: dixon_adamson
+    reply: Most companies compare on features; the real difference is [your strength]. Is that being evaluated?
+    attribution: illustrative
+    method_note: Reframe the decision criteria.
+    source_ref: objection playbook
+  - expert_id: anthony_iannarino
+    reply: Most companies compare on features; the real difference is [your strength]. Is that being evaluated?
+    attribution: illustrative
+    method_note: Reframe the decision criteria.
+    source_ref: objection playbook
+  - expert_id: chris_voss
+    reply: It seems like you've got a good relationship with them.
+    attribution: illustrative
+    method_note: Label the relationship.
+  - expert_id: sandler
+    reply: Sounds like you're happy with them. Can I ask why you took my call?
+    attribution: illustrative
+    method_note: Reverse.
+  coach_note: Never trash the competitor.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: research
+  status: draft
+- code: OBJ-CMP-05
+  buyer_says: We're looking at [vendor X].
+  ask_first: What criteria are you using to compare?
+  example_reply: Makes sense. What criteria are you using? Most companies compare on features; the real difference tends to be [your strength]. Is that being evaluated?
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  response_moves:
+  - clarify
+  - reframe
+  marker: research
+  status: draft
+- code: OBJ-CMP-06
+  buyer_says: We have to get three quotes.
+  ask_first: What will the three be judged on?
+  example_reply: No problem, that's good practice. What will the quotes be judged on? I'll make sure ours answers exactly that, so it's easy to compare.
+  meddpicc_gap: paper_process
+  likely_upstream_miss: Legal, procurement and signature steps were never mapped.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-07
+  buyer_says: We're leaning toward the other option.
+  ask_first: What's pulling you that way?
+  example_reply: Thanks for telling me. What's pulling you that way? If they're the better fit, I'll say so; if there's a gap, you'll want to know now.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-08
+  buyer_says: You all look the same to me.
+  ask_first: What would make one clearly better for you?
+  example_reply: Fair, from the outside we do. What would make one clearly better for you? Let's test all of us against that.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-09
+  buyer_says: The big-name vendor feels safer.
+  secondary_friction: TRU
+  ask_first: What does 'safe' mean for you here?
+  example_reply: 'Understandable. What does safe mean in this case: support, staying power, references? Let''s check us against each, honestly.'
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-10
+  buyer_says: We'll just use a free tool.
+  secondary_friction: ECON
+  ask_first: What would the free tool need to do for it to be enough?
+  example_reply: Could work. What does it need to do for you? If it covers that, great. If not, let's compare the cost of the gaps, not just the price.
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-11
+  buyer_says: Their demo was better.
+  ask_first: What stood out in theirs?
+  example_reply: Good to know. What stood out? Let me show you how we handle that same part, using your own example this time.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-CMP-12
+  buyer_says: Can you match their price?
+  secondary_friction: ECON
+  ask_first: Is price the only thing between us?
+  example_reply: 'Before I answer: is price the only thing between us? If so, let''s compare exactly what''s in each quote, then talk.'
+  expert_replies:
+  - expert_id: jordan_belfort
+    reply: Is price the only thing holding this back?
+    attribution: illustrative
+    method_note: Isolate the objection before answering.
+    source_ref: objection playbook
+  - expert_id: sandler
+    reply: Is price the only thing holding this back?
+    attribution: illustrative
+    method_note: Isolate the objection before answering.
+    source_ref: objection playbook
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  response_moves:
+  - isolate
+  marker: guess
+  status: draft

@@ -1,0 +1,28 @@
+code: INS-057
+insight: Test how strong your champion is
+why_it_works: A contact who can't sell it internally is not a champion.
+sounds_like:
+- If we're not in the room, who's advocating for this?
+- How confident are you pushing this internally?
+- On a scale of 1 to 10, how urgent is this for you?
+dont_signals:
+- Single-threaded deal; contact can't name the approver's concerns
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- champion_testing
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- AUT
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- john_mcmahon
+merged_from:
+- MEDDPICC doctrine
+- CRO playbook discovery pillar 6
+marker: guess
+status: review

@@ -1,0 +1,29 @@
+code: INS-019
+insight: Let the buyer say why it matters
+why_it_works: Self-stated importance beats rep-stated importance.
+sounds_like:
+- How important is solving this compared to other priorities?
+dont_signals:
+- Interest without urgency
+stage: problem_expansion
+domain_id: buyer_psychology
+skill_ids:
+- problem_ownership_creation
+buyer_psychology_tags:
+- problem_ownership
+- self_persuasion
+friction_codes:
+- PRI
+trigger_codes:
+- T3.1
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+merged_from:
+- F44
+- Sk 3.1
+marker: research
+status: review

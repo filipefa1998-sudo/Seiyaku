@@ -1,0 +1,30 @@
+code: INS-040
+insight: Say price, and every claim, as a statement
+why_it_works: Rising tone or hesitation signals risk.
+do_signals:
+- Steady, downward tone
+dont_signals:
+- Hesitation or upward inflection on price
+stage: value_positioning
+domain_id: delivery_mechanics
+skill_ids:
+- tonal_certainty
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- ECON
+trigger_codes:
+- T8.3
+level: 3
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- jordan_belfort
+- daniel_guaragna
+merged_from:
+- F58
+- F59
+- Sk 8.3
+marker: research
+status: review

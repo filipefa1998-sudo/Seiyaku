@@ -1,0 +1,25 @@
+code: INS-048
+insight: Catch hesitation before it becomes an objection
+why_it_works: Tone shifts and "maybe" come first.
+sounds_like:
+- I noticed some hesitation there. What's on your mind?
+dont_signals:
+- Misses hesitation signals
+stage: objection_handling
+domain_id: active_listening
+skill_ids:
+- objection_detection
+buyer_psychology_tags:
+- uncertainty
+friction_codes:
+- CONF
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F69
+- F71
+- Sk 5.1
+marker: guess
+status: review

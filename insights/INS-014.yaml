@@ -1,0 +1,24 @@
+code: INS-014
+insight: Listen for what the buyer keeps stressing
+why_it_works: Repeated words signal priority.
+sounds_like:
+- You've said 'predictable' a few times. Is that the biggest thing?
+dont_signals:
+- Priority words ignored
+stage: discovery
+domain_id: active_listening
+skill_ids:
+- priority_detection
+buyer_psychology_tags:
+- urgency
+trigger_codes:
+- T7.3
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F70
+- Sk 7.5
+marker: guess
+status: review

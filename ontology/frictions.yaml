@@ -1,0 +1,65 @@
+# Seiyaku canonical ontology. These are the only allowed values (spec docs/spec/04-canonical-definitions.md).
+# Changing an id needs a migration; adding values is fine.
+frictions:
+- code: ECON
+  name: Economic risk
+  buyer_worry: Return may not justify cost
+  first_move: Diagnose the value gap before defending price
+- code: CONF
+  name: Decision confidence
+  buyer_worry: Making the wrong call
+  first_move: Find the one unclear part
+- code: PRI
+  name: Priority
+  buyer_worry: Not important enough yet
+  first_move: Make the cost of waiting visible
+- code: SAFE
+  name: Status quo safety
+  buyer_worry: Change feels riskier than staying
+  first_move: Surface what they would improve today
+- code: TRU
+  name: Trust and credibility
+  buyer_worry: You or the product won't deliver
+  first_move: Add proof without overselling
+- code: CMP
+  name: Option comparison
+  buyer_worry: Can't tell options apart
+  first_move: Shape the decision criteria
+- code: AUT
+  name: Decision authority
+  buyer_worry: Not their call alone
+  first_move: Map the decision process, arm the champion
+- code: EFF
+  name: Effort and implementation
+  buyer_worry: Change will be hard
+  first_move: Simplify, lower perceived effort
+objection_type_map:
+  price_resistance: ECON
+  timing_resistance: PRI
+  priority_resistance: PRI
+  authority_resistance: AUT
+  internal_alignment_resistance: AUT
+  trust_resistance: TRU
+  status_quo_resistance: SAFE
+  risk_resistance: CONF
+  competitor_comparison: CMP
+  effort_resistance: EFF
+objection_states:
+- latent
+- surfaced
+- clarified
+- isolated
+- reframed
+- resolved
+- unresolved
+- recurring
+- disqualifying
+response_moves:
+- acknowledge
+- clarify
+- expand
+- isolate
+- reframe
+- guide
+- label
+- reduce_risk

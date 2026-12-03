@@ -1,0 +1,28 @@
+# Seiyaku canonical ontology. These are the only allowed values (spec docs/spec/04-canonical-definitions.md).
+# Changing an id needs a migration; adding values is fine.
+default_method: MEDDPICC
+elements:
+- id: metrics
+  name: Metrics
+  evidence: Buyer stated the quantified impact
+- id: economic_buyer
+  name: Economic buyer
+  evidence: Person with budget authority named and engaged
+- id: decision_criteria
+  name: Decision criteria
+  evidence: Buyer listed how options will be judged
+- id: decision_process
+  name: Decision process
+  evidence: Steps, people and dates to a decision are known
+- id: paper_process
+  name: Paper process
+  evidence: Legal, procurement and signature steps are known
+- id: identified_pain
+  name: Identify pain
+  evidence: Specific pain confirmed in the buyer's words
+- id: champion
+  name: Champion
+  evidence: Someone inside sells for you and has influence
+- id: competition
+  name: Competition
+  evidence: Alternatives, including doing nothing, are known

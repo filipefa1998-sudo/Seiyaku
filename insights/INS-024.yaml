@@ -1,0 +1,33 @@
+code: INS-024
+insight: Map who decides and how
+why_it_works: Calls feel productive even when the decider is absent.
+sounds_like:
+- Who else would typically be involved in a decision like this?
+- How are decisions like this usually evaluated internally?
+dont_signals:
+- Deal stalls on an unseen stakeholder
+stage: qualification
+domain_id: stakeholder_navigation
+skill_ids:
+- decision_process_mapping
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- AUT
+trigger_codes:
+- T10.1
+level: 2
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- jeremy_miner
+- john_mcmahon
+- sandler
+merged_from:
+- F45
+- F46
+- Q8
+- Sk 10.1
+marker: research
+status: review

@@ -1,0 +1,27 @@
+code: INS-022
+insight: Get the buyer's definition of success
+why_it_works: Value is judged against their success, not your features.
+sounds_like:
+- How would you define success for this?
+- What outcome would make this a clear win?
+dont_signals:
+- No desired outcome defined before presenting
+stage: qualification
+domain_id: value_communication
+skill_ids:
+- desired_state_clarification
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- CONF
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: podcast_research
+expert_ids:
+- ian_altman
+- keenan
+merged_from:
+- F22
+marker: research
+status: review

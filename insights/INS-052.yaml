@@ -1,0 +1,23 @@
+code: INS-052
+insight: Ask what they would still need to feel confident
+why_it_works: It surfaces the last unspoken doubt while there is still time to resolve it.
+sounds_like:
+- What else would you need to feel confident moving forward?
+dont_signals:
+- Assumes readiness
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- decision_readiness_testing
+buyer_psychology_tags:
+- decision_confidence
+friction_codes:
+- CONF
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- Sk 6.3
+marker: guess
+status: review

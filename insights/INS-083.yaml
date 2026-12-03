@@ -1,0 +1,24 @@
+code: INS-083
+insight: When they need to "run it by" someone, get in the room instead of sending your contact alone
+why_it_works: A contact selling alone loses the story and the urgency; being in the room keeps the message intact.
+sounds_like:
+- If it were just your call, would you move forward?
+- What concerns do you think they'll raise?
+- Should we get them on a 20-minute call together?
+dont_signals:
+- Lets the contact pitch it internally alone
+stage: objection_handling
+domain_id: stakeholder_navigation
+skill_ids:
+- internal_buy_in_preparation
+friction_codes:
+- AUT
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-10
+- CRO playbook authority script
+marker: research
+status: review

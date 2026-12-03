@@ -1,0 +1,24 @@
+code: INS-085
+insight: Check certainty before asking for commitment
+why_it_works: A buyer below 10 has an unspoken doubt.
+sounds_like:
+- On a scale of 1 to 10, how confident are you this solves [problem]? What would make it a 10?
+dont_signals:
+- Asks for the decision without checking confidence
+stage: closing
+domain_id: commitment_progression
+skill_ids:
+- decision_readiness_testing
+friction_codes:
+- CONF
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- jordan_belfort
+merged_from:
+- SOP-12
+- Belfort's three tens
+marker: research
+status: review

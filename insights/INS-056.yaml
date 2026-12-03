@@ -1,0 +1,30 @@
+code: INS-056
+insight: Lead with an insight that reframes how the buyer sees the problem
+why_it_works: Teach them something they didn't know.
+sounds_like:
+- Most companies at your stage believe X. What we're seeing across the market is Y. The risk isn't the visible issue,
+  it's Z.
+dont_signals:
+- Feature pitch with no reframe
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- differentiation_framing
+- risk_perception_shaping
+buyer_psychology_tags:
+- status_quo_bias
+- uncertainty
+friction_codes:
+- SAFE
+- CMP
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- dixon_adamson
+merged_from:
+- Challenger doctrine
+- CRO playbook deal stage 4
+marker: guess
+status: review

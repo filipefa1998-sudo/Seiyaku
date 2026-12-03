@@ -1,0 +1,25 @@
+code: INS-030
+insight: Present the solution in the order the buyer lives the problem, using their words
+why_it_works: Buyers follow a story that matches their own experience and recognize their own words as relevant.
+sounds_like:
+- If lead flow is inconsistent, step one stabilizes pipeline…
+dont_signals:
+- Generic demo
+stage: value_positioning
+domain_id: value_communication
+skill_ids:
+- value_alignment
+buyer_psychology_tags:
+- cognitive_load
+trigger_codes:
+- T4.1
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F25
+- F67
+- Sk 4.1
+marker: research
+status: review

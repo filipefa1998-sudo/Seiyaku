@@ -1,0 +1,85 @@
+# Seiyaku canonical ontology. These are the only allowed values (spec docs/spec/04-canonical-definitions.md).
+# Changing an id needs a migration; adding values is fine.
+conversation_stages:
+- id: prospecting
+  order: 0
+  description: 'First contact before a meeting exists: cold call opener, voicemail, cold email, social message, cadence touches'
+  exit_when: Prospect agrees to a meeting or conversation
+  aliases: []
+  score_weight: 0.0
+- id: opening
+  order: 1
+  description: Agenda, permission, low-pressure frame
+  exit_when: Buyer accepts the agenda
+  aliases:
+  - rapport
+  - agenda_setting
+  score_weight: 0.05
+- id: discovery
+  order: 2
+  description: Trigger event, current situation, real problem
+  exit_when: A specific problem is named
+  aliases:
+  - problem_identification
+  score_weight: 0.15
+- id: problem_expansion
+  order: 3
+  description: Impact, cost of inaction, emotional consequence
+  exit_when: Buyer states the impact in their own words
+  aliases:
+  - consequence_expansion
+  score_weight: 0.15
+- id: qualification
+  order: 4
+  description: Desired state, priority, MEDDPICC elements, who decides
+  exit_when: Criteria and decision process are known
+  aliases:
+  - desired_state
+  - decision_criteria
+  score_weight: 0.1
+- id: value_positioning
+  order: 5
+  description: Selective solution tied to the buyer's words, proof, price
+  exit_when: Buyer confirms relevance
+  aliases:
+  - solution_framing
+  - solution_introduction
+  score_weight: 0.15
+- id: objection_handling
+  order: 6
+  description: Surfacing and resolving resistance
+  exit_when: Objection resolved or parked with a plan
+  aliases:
+  - risk_resolution
+  score_weight: 0.15
+- id: closing
+  order: 7
+  description: Alignment recap, decision readiness, incremental commitment
+  exit_when: Buyer agrees to a commitment
+  aliases:
+  - alignment_confirmation
+  - commitment
+  score_weight: 0.15
+- id: next_step
+  order: 8
+  description: Dated, specific next action agreed before the call ends
+  exit_when: Next step has an owner and a date
+  aliases:
+  - next_step_definition
+  - follow_up
+  score_weight: 0.1
+stage_weight_profiles:
+  cold_call:
+    prospecting: 0.5
+    opening: 0.2
+    discovery: 0.15
+    next_step: 0.15
+deal_stages:
+- prospect
+- discovery
+- evaluation
+- proposal
+- negotiation
+- closed_won
+- closed_lost
+- no_decision

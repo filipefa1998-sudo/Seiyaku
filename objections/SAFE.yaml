@@ -1,0 +1,179 @@
+# Seiyaku objection catalog: We're fine (SAFE). Generated from the objection library doc; edit here from now on.
+friction_code: SAFE
+title: We're fine
+summary: Changing feels riskier than staying put. Help the buyer find what they'd improve, and compare the risk of change with the risk of staying the same.
+when_it_appears: Early in the conversation and on cold calls.
+mistakes_to_avoid:
+- Criticizing their current solution
+- Pitching features before they've admitted any problem
+resolved_when:
+- The buyer names a limitation or a cost of the current way
+entries:
+- code: OBJ-SAFE-01
+  buyer_says: What we have works fine.
+  variations:
+  - We've been fine so far.
+  ask_first: What would you improve, if you could change one thing?
+  example_reply: Good, that means you've got something that works. If you could change one thing about it, what would it be?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-02
+  buyer_says: We're good for now.
+  variations:
+  - We're comfortable with our current solution.
+  ask_first: What limitations exist today?
+  example_reply: Makes sense. Most of our customers were comfortable too. What made them look was [specific gap]. Do you run into anything like that?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-03
+  buyer_says: We don't really need this.
+  variations:
+  - There's no need to change.
+  ask_first: How are you handling this today?
+  example_reply: That may be right. How do you handle [problem] now? If it's working well, I'll tell you honestly this isn't for you.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-04
+  buyer_says: We're used to the current way.
+  ask_first: How do you measure whether it's working?
+  example_reply: Change has a real cost, I get it. How do you know the current way is working? What would you look at?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-05
+  buyer_says: This feels risky.
+  variations:
+  - It's a big change for us.
+  is_hidden: true
+  ask_first: What risks exist if nothing changes?
+  example_reply: 'Fair. Let''s look at both sides: what''s the risk of switching, and what''s the risk if nothing changes over the next year?'
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  response_moves:
+  - acknowledge
+  - reframe
+  marker: research
+  status: draft
+- code: OBJ-SAFE-06
+  buyer_says: We already have a provider.
+  secondary_friction: CMP
+  ask_first: You already have a provider? (pause)
+  example_reply: You already have a provider? (pause) What's the strongest part of that relationship? If you could change one thing, what would it be? That's why I'd rather benchmark than ask you to switch.
+  expert_replies:
+  - expert_id: chris_voss
+    reply: You already have a provider? (pause)
+    attribution: illustrative
+    method_note: Mirror their last words as a question, then pause.
+    source_ref: sales SOP
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-07
+  buyer_says: Our system already handles that.
+  ask_first: Who runs it behind the scenes?
+  example_reply: Got it. Which provider sits behind it, and how are speed and support from them?
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-08
+  buyer_says: Not interested.
+  stage: prospecting
+  ask_first: Is it working fine, or just not a priority?
+  example_reply: Fair enough. Usually that means it's either working fine or just not a priority right now. Which is closer?
+  expert_replies:
+  - expert_id: jeb_blount
+    reply: Totally fair. Most people say that until they see [X]. How about Thursday at 10?
+    attribution: illustrative
+    method_note: Ledge, disrupt, ask.
+  - expert_id: sandler
+    reply: You've probably got it handled; most people I call do.
+    attribution: illustrative
+    method_note: Negative reverse.
+  - expert_id: chris_voss
+    reply: Would it be a bad idea to take 30 seconds to see if it's relevant?
+    attribution: illustrative
+    method_note: No-oriented question.
+  - expert_id: jeremy_miner
+    reply: Oh, that's fine. Just curious, what are you doing now for [area]?
+    attribution: illustrative
+    method_note: Detach and stay curious.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-09
+  buyer_says: Nobody's complained.
+  ask_first: How would you know if something was slipping?
+  example_reply: Good sign. How would you find out if it was slipping? Often the people affected don't complain, they just work around it.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-SAFE-10
+  buyer_says: We've always done it this way.
+  ask_first: What made it the right way when you set it up?
+  example_reply: It probably was the right way then. What's changed in the business since? Let's check whether it still fits.
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-SAFE-11
+  buyer_says: If it isn't broken, why fix it?
+  ask_first: What would 'broken' look like?
+  example_reply: Totally fair. What would broken look like for you? (pause) Is any of that showing up even a little today?
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: guess
+  status: draft
+- code: OBJ-SAFE-12
+  buyer_says: My team won't adopt something new.
+  secondary_friction: EFF
+  ask_first: What happened the last time you rolled out a change?
+  example_reply: That's a real risk. What happened last time? Let's plan adoption around that, starting with the people who feel the problem most.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-SAFE-13
+  buyer_says: We'll just live with it.
+  ask_first: What does living with it cost you over a year?
+  example_reply: 'That''s an option. Let''s put a number on it: what does living with it cost over the next year? If it''s small, you''re right to wait.'
+  meddpicc_gap: metrics
+  likely_upstream_miss: The impact was never quantified.
+  marker: guess
+  status: draft
+- code: OBJ-SAFE-14
+  buyer_says: We already have a vendor.
+  variations:
+  - (Gatekeeper)
+  stage: prospecting
+  ask_first: Who manages that relationship?
+  example_reply: Most companies do. Who manages that relationship?
+  meddpicc_gap: competition
+  likely_upstream_miss: The alternatives, including doing nothing, were never surfaced.
+  marker: research
+  status: draft
+- code: OBJ-SAFE-15
+  buyer_says: We're all set, thanks.
+  stage: prospecting
+  ask_first: Negative reverse.
+  example_reply: Sounds like you've probably got it handled; most people I call do. Out of curiosity, when did you last check [the thing that usually slips]?
+  expert_replies:
+  - expert_id: sandler
+    reply: Sounds like you've probably got it handled; most people I call do.
+    attribution: illustrative
+    method_note: Negative reverse.
+    source_ref: sales SOP
+  meddpicc_gap: identified_pain
+  likely_upstream_miss: No specific pain was confirmed in the buyer's words.
+  marker: research
+  status: draft

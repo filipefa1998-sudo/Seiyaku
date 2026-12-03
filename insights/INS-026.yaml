@@ -1,0 +1,21 @@
+code: INS-026
+insight: Don't mistake politeness for intent
+why_it_works: Vague interest is not progress.
+sounds_like:
+- What specifically stands out to you?
+dont_signals:
+- Treats politeness as a buying signal
+stage: qualification
+domain_id: active_listening
+skill_ids:
+- meaning_extraction
+buyer_psychology_tags:
+- decision_confidence
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F17
+marker: flag
+status: review

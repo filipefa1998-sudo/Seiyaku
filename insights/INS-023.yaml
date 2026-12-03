@@ -1,0 +1,31 @@
+code: INS-023
+insight: Define decision criteria before anyone compares
+why_it_works: Without criteria, buyers compare features and price.
+sounds_like:
+- What matters most to you in solving this?
+- Before comparing options, what result matters most?
+dont_signals:
+- Competes blindly on features
+stage: qualification
+domain_id: value_communication
+skill_ids:
+- decision_process_mapping
+buyer_psychology_tags:
+- cognitive_load
+friction_codes:
+- CMP
+level: 2
+confidence: 5
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- dixon_adamson
+- ian_altman
+- john_mcmahon
+merged_from:
+- F16
+- F27
+- F75
+- Q7
+marker: research
+status: review

@@ -1,0 +1,24 @@
+code: INS-035
+insight: Frame change as more stability
+why_it_works: Buyers resist disruption but welcome predictability.
+sounds_like:
+- This creates predictability, so results don't depend on individual effort.
+dont_signals:
+- Frames the change as a big upheaval
+stage: value_positioning
+domain_id: buyer_psychology
+skill_ids:
+- risk_perception_shaping
+buyer_psychology_tags:
+- risk_perception
+friction_codes:
+- SAFE
+- EFF
+level: 2
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F31
+marker: research
+status: review

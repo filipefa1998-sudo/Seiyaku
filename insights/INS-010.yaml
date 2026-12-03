@@ -1,0 +1,23 @@
+code: INS-010
+insight: Recap every few minutes
+why_it_works: Stops misalignment piling up, makes progress felt.
+sounds_like:
+- So far we've identified…
+dont_signals:
+- Conversation jumps with no summary
+stage: discovery
+domain_id: conversation_control
+skill_ids:
+- momentum_preservation
+buyer_psychology_tags:
+- decision_confidence
+level: 1
+confidence: 4
+evidence_strength: single_expert
+source_type: podcast_research
+merged_from:
+- F28
+- F68
+- Sk 1.3
+marker: research
+status: review

@@ -1,0 +1,29 @@
+code: INS-018
+insight: Size the problem
+why_it_works: Frequency and magnitude turn pain into numbers.
+sounds_like:
+- What does that cost you monthly?
+- '"If that''s 3 deals a month, what''s that annually?" then "So conservatively, that''s a $480K annual leak?" and
+  stay silent'
+dont_signals:
+- No attempt to quantify
+stage: problem_expansion
+domain_id: discovery_diagnosis
+skill_ids:
+- problem_expansion
+buyer_psychology_tags:
+- urgency
+friction_codes:
+- ECON
+level: 2
+confidence: 4
+evidence_strength: consensus
+source_type: podcast_research
+expert_ids:
+- john_mcmahon
+- keenan
+merged_from:
+- Sk 2.3 signal D4
+- CRO playbook discovery script
+marker: guess
+status: review

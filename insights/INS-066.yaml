@@ -1,0 +1,27 @@
+code: INS-066
+insight: When you reach the wrong person, ask for a referral to the owner
+why_it_works: A referral from inside opens the door.
+sounds_like:
+- It sounds like this sits with someone else. Who owns [area]? And what would they care about most?
+dont_signals:
+- Ends the call at "not me"
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- gatekeeper_navigation
+buyer_psychology_tags:
+- social_proof
+friction_codes:
+- AUT
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+merged_from:
+- SOP-04
+- Sequence C
+- Ross
+marker: filipe
+status: review

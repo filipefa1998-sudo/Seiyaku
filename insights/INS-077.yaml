@@ -1,0 +1,26 @@
+code: INS-077
+insight: 'Speak to each role''s concern. Economic buyer: return and risk. Users: their daily work. Technical: security,
+  integration, compliance (can block, rarely approve). Coach: how the organization really decides'
+why_it_works: Each member of a buying group judges the deal on a different concern; one message for everyone convinces
+  no one.
+sounds_like:
+- 'To a coach: "What''s the biggest reason we might lose?"'
+dont_signals:
+- Same pitch to everyone
+stage: value_positioning
+domain_id: stakeholder_navigation
+skill_ids:
+- tailored_value
+- stakeholder_mapping
+friction_codes:
+- AUT
+level: 3
+confidence: 4
+evidence_strength: single_expert
+source_type: expert_research
+expert_ids:
+- miller_heiman
+merged_from:
+- Miller Heiman summary
+marker: research
+status: review

@@ -1,0 +1,26 @@
+code: INS-080
+insight: Map the paper process early and run legal, security and procurement in parallel
+why_it_works: It's the most neglected step and the biggest cause of stalls.
+sounds_like:
+- 'Once you decide, what has to happen before a contract is signed: security review, legal, procurement? Who runs
+  each?'
+dont_signals:
+- Verbal yes, then weeks stuck in legal
+stage: closing
+domain_id: stakeholder_navigation
+skill_ids:
+- decision_process_mapping
+friction_codes:
+- EFF
+level: 2
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- john_mcmahon
+merged_from:
+- MEDDPICC (P)
+- HubSpot
+- SOP-12
+marker: research
+status: review

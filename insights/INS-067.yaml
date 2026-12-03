@@ -1,0 +1,21 @@
+code: INS-067
+insight: Keep voicemails under 25 seconds; their job is to get the email opened
+why_it_works: Nobody buys from a voicemail. A short message with a matching email subject gets the email opened
+  and the call returned.
+sounds_like:
+- '[Name], [Rep] with [Company], [phone]. Quick question about [problem]. I''ll send a short email with the subject
+  ''[subject]''. Again, [Rep], [phone].'
+dont_signals:
+- Long pitch voicemail with no matching email
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- written_outreach
+level: 1
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-04 voicemail rules
+marker: filipe
+status: review

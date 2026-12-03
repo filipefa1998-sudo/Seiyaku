@@ -1,0 +1,110 @@
+# Seiyaku canonical ontology. These are the only allowed values (spec docs/spec/04-canonical-definitions.md).
+# Changing an id needs a migration; adding values is fine.
+conversation_triggers:
+- code: T1.1
+  name: Premature pitch
+- code: T1.2
+  name: Abrupt topic shifts
+- code: T1.3
+  name: Call ends with no next step
+- code: T2.1
+  name: Shallow discovery (fewer than 3 follow-ups)
+- code: T2.2
+  name: Vague problem language accepted
+- code: T2.3
+  name: No consequence exploration
+- code: T2.4
+  name: No desired state clarified
+- code: T3.1
+  name: Interest but no urgency
+- code: T3.2
+  name: Buyer turns defensive
+- code: T3.3
+  name: Buyer passive during value talk
+- code: T4.1
+  name: Generic value presentation
+- code: T4.2
+  name: Price resistance appears early
+- code: T4.3
+  name: Buyer confused by explanation
+- code: T5.1
+  name: Answers objection without clarifying
+- code: T5.2
+  name: Same objection across sessions
+- code: T5.3
+  name: Objection resolved, deal doesn't advance
+- code: T6.1
+  name: Interest but no decision movement
+- code: T6.2
+  name: Abrupt close
+- code: T6.3
+  name: Buyer hesitates late
+- code: T7.1
+  name: Ignores buyer keywords
+- code: T7.2
+  name: Misreads buyer meaning
+- code: T7.3
+  name: Priority signal not explored
+- code: T8.1
+  name: Delivery breaks down during objections (text definition in the role-play design)
+- code: T8.2
+  name: Talks over the buyer (text definition in the role-play design)
+- code: T8.3
+  name: Hedging on price (text definition in the role-play design)
+- code: T9.1
+  name: Solution too early
+- code: T9.2
+  name: Objections before value
+- code: T9.3
+  name: Close before alignment
+- code: T10.1
+  name: No stakeholder questions
+- code: T10.2
+  name: '"Need to think about it"'
+rep_pattern_triggers:
+- code: CR-001
+  name: shallow discovery pattern
+- code: CR-002
+  name: weak question precision
+- code: CR-003
+  name: conversation drift
+- code: CR-004
+  name: objection escalation pattern
+- code: CR-005
+  name: weak value translation
+- code: CR-006
+  name: commitment avoidance
+- code: CR-007
+  name: follow-up inconsistency
+- code: CR-008
+  name: process deviation frequency
+- code: CR-009
+  name: low buyer engagement
+- code: CR-010
+  name: performance variability trend
+sequence_rules:
+- id: SEQ-01
+  fails_when: Solution introduced before problem impact was clarified
+  penalty: 25
+- id: SEQ-02
+  fails_when: Close attempted without an alignment summary
+  penalty: 20
+- id: SEQ-03
+  fails_when: Objection appears before any value-clarity signal
+  penalty: 15
+- id: SEQ-04
+  fails_when: Decision criteria never defined
+  penalty: 15
+- id: SEQ-05
+  fails_when: Call ends without a next step
+  penalty: 25
+anti_patterns:
+- over_talking
+- premature_pitch
+- question_stacking
+- feature_clustering
+- premature_rebuttal
+- over_promising
+- close_before_value
+- no_next_step
+- discount_reflex

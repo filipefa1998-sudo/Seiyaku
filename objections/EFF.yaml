@@ -1,0 +1,102 @@
+# Seiyaku objection catalog: Too complicated (EFF). Generated from the objection library doc; edit here from now on.
+friction_code: EFF
+title: Too complicated
+summary: The buyer thinks the change will take too much effort or cause disruption. Simplify, and paint an easy first step.
+when_it_appears: While you explain the solution.
+mistakes_to_avoid:
+- Over-talking and giving too many options, the most common cause of overwhelm
+resolved_when:
+- The buyer asks about the first steps or the timeline
+entries:
+- code: OBJ-EFF-01
+  buyer_says: This seems complicated.
+  ask_first: What part feels most complex?
+  example_reply: Fair, I may have given you too much at once. Which part feels heaviest? Let's take just that one.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-EFF-02
+  buyer_says: Implementation might be difficult.
+  ask_first: What would an ideal transition look like?
+  example_reply: It's a real concern. If you could design the switch yourself, what would it look like? Let's see how close we can get.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-EFF-03
+  buyer_says: We don't want disruption.
+  variations:
+  - We'd need to get comfortable.
+  is_hidden: true
+  ask_first: What would make this easier?
+  example_reply: Nobody does. What would make this feel easy for your team? We can start small, with one team, before anything changes for everyone.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-EFF-04
+  buyer_says: This feels overwhelming.
+  variations:
+  - (The buyer goes quiet; short answers.)
+  is_hidden: true
+  ask_first: Would it help to simplify this?
+  example_reply: Let me pause, that was a lot. Which part feels most relevant to you? We can start there and leave the rest for later.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: research
+  status: draft
+- code: OBJ-EFF-05
+  buyer_says: Switching sounds like a lot of work.
+  secondary_friction: SAFE
+  ask_first: If we handled the setup, what would be left that worries you?
+  example_reply: If we handled the setup, the forms and the training, what would be left that worries you?
+  coach_note: Then describe your done-for-you switch, with real timelines only.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  response_moves:
+  - isolate
+  - reduce_risk
+  marker: research
+  status: draft
+- code: OBJ-EFF-06
+  buyer_says: We don't have anyone to run this.
+  ask_first: Who would own it if it took an hour a week?
+  example_reply: Understood. If it took an hour a week, who would own it? Let's see how much of the rest we can take off your plate.
+  meddpicc_gap: champion
+  likely_upstream_miss: No one inside is selling for you.
+  marker: guess
+  status: draft
+- code: OBJ-EFF-07
+  buyer_says: Will it work with our current systems?
+  ask_first: Which systems does it need to work with?
+  example_reply: Good question to ask early. Which systems matter most? I'll confirm each one, and show you a customer running the same setup.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-EFF-08
+  buyer_says: Training everyone will take forever.
+  ask_first: How long did your last rollout take?
+  example_reply: What did your last rollout take? Most teams are up and running in [real figure]; we can start with a few people and let them train the rest.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-EFF-09
+  buyer_says: We'd lose all our history if we switch.
+  secondary_friction: SAFE
+  ask_first: Which data matters most to keep?
+  example_reply: That would be a deal-breaker, agreed. Which data matters most? Here's exactly how we move it, and how you check nothing's missing.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft
+- code: OBJ-EFF-10
+  buyer_says: We'd lose control over how it's done.
+  ask_first: Which parts do you need to keep control of?
+  example_reply: Makes sense. Which parts must stay in your hands? Let's set it up so you approve those, and we handle only the rest.
+  meddpicc_gap: decision_criteria
+  likely_upstream_miss: How options will be judged was never agreed.
+  marker: guess
+  status: draft

@@ -1,0 +1,24 @@
+code: INS-060
+insight: Research only until you have one reason to call
+why_it_works: Research must not replace selling.
+sounds_like:
+- '"I''m calling because ____." (one hypothesis, one good question)'
+dont_signals:
+- Calls with no reason, or hours of research and no dials
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- account_targeting
+buyer_psychology_tags:
+- uncertainty
+level: 1
+confidence: 5
+evidence_strength: single_expert
+source_type: filipe_sop
+expert_ids:
+- aaron_ross
+merged_from:
+- SOP-02 stop rule
+- Ross
+marker: filipe
+status: review

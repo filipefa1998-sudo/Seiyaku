@@ -1,0 +1,23 @@
+code: INS-072
+insight: Warm up on LinkedIn before you message
+why_it_works: A comment earns attention a pitch can't.
+sounds_like:
+- Connection request under 200 characters, no pitch, referencing a post, new role or growth
+dont_signals:
+- Pitches in the connection request
+stage: prospecting
+domain_id: prospecting_outreach
+skill_ids:
+- written_outreach
+buyer_psychology_tags:
+- trust
+friction_codes:
+- TRU
+level: 1
+confidence: 4
+evidence_strength: single_expert
+source_type: filipe_sop
+merged_from:
+- SOP-05 LinkedIn
+marker: filipe
+status: review
