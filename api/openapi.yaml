@@ -1,0 +1,708 @@
+# Seiyaku API skeleton. Source of truth for the endpoint list: docs/spec/08-api-requirements.md
+openapi: 3.1.0
+info:
+  title: Seiyaku API
+  version: 0.1.0
+  description: 'Endpoint list from docs/spec/08-api-requirements.md. Skeleton: request and response bodies are filled in as
+    each endpoint is built. x-roles and x-phase come from the spec.'
+servers:
+- url: https://api.seiyaku.app
+security:
+- bearer: []
+paths:
+  /v1/ontology:
+    get:
+      summary: All canonical enums for the current content version
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/skills:
+    get:
+      summary: Skills with definitions, rubric levels, dependencies
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/skills/{skill_id}:
+    get:
+      summary: One skill
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: skill_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/objections:
+    get:
+      summary: Objection catalog; filter by friction and stage
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/insights:
+    get:
+      summary: Insight cards; filter by stage, skill, friction, level, expert
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/insights/search:
+    post:
+      summary: Retrieval with a context object; returns insight_retrieval
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/experts:
+    get:
+      summary: Experts and their approaches, for side-by-side views
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/experts/{expert_id}:
+    get:
+      summary: One expert
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: expert_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/cadences:
+    get:
+      summary: Outreach cadences with steps and templates
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/content/{type}:
+    post:
+      summary: Create content (draft)
+      x-roles: content_editor
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: type
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/content/{type}/{code}:
+    patch:
+      summary: Edit content
+      x-roles: content_editor
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: type
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/content/versions/{id}/publish:
+    post:
+      summary: Publish a content version
+      x-roles: content_editor
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/tracks:
+    get:
+      summary: Curriculum tracks
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/modules/{code}:
+    get:
+      summary: One module with lessons
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/lessons/{id}:
+    get:
+      summary: One lesson
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/lessons/{id}/progress:
+    post:
+      summary: Record lesson progress or check result
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/scenarios:
+    get:
+      summary: Scenario list (public briefs only)
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/scenarios/{code}:
+    get:
+      summary: One scenario (never hidden profiles)
+      x-roles: all
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/roleplay/sessions:
+    post:
+      summary: 'Start a text role-play: scenario, difficulty, expert lens'
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/roleplay/sessions/{id}/turns:
+    post:
+      summary: Send a learner turn, get the buyer reply (buyer_turn)
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/roleplay/sessions/{id}/hint:
+    post:
+      summary: One nudge; lowers the score
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/roleplay/sessions/{id}/end:
+    post:
+      summary: End the session and queue scoring
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/roleplay/sessions/{id}/replay:
+    post:
+      summary: Restart from an event with the buyer state at that moment
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/drills/written-outreach:
+    post:
+      summary: Submit an email or voicemail for a cadence step; returns a score and a better version
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/conversations/{id}:
+    get:
+      summary: Status, transcript, segments, events
+      x-roles: owner, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/conversations/{id}/score:
+    get:
+      summary: conversation_score
+      x-roles: owner, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/ai/conversation_score.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/conversations/{id}/objections:
+    get:
+      summary: objection_analysis
+      x-roles: owner, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/ai/objection_analysis.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/conversations/{id}/comments:
+    post:
+      summary: Manager comment on a transcript line
+      x-roles: manager
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/conversations/{id}/rescore:
+    post:
+      summary: Re-run under a model version
+      x-roles: platform_admin
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/users/{id}/skills:
+    get:
+      summary: Skill levels, rolling scores, trend
+      x-roles: self, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/users/{id}/coaching:
+    get:
+      summary: Focus skills, queued triggers, drills
+      x-roles: self, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/users/{id}/history:
+    get:
+      summary: Scored conversations over time
+      x-roles: self, managers
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/assignments:
+    post:
+      summary: Assign a scenario, drill or lesson
+      x-roles: manager
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      summary: List assignments
+      x-roles: manager, learner
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/certifications:
+    get:
+      summary: Certification exams and status
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/certifications/{code}/attempts:
+    post:
+      summary: Start an exam attempt (no hints, no replay)
+      x-roles: learner
+      x-phase: mvp
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/teams/{id}/skills-heatmap:
+    get:
+      summary: Rep x skill levels
+      x-roles: manager
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/teams/{id}/coaching-queue:
+    get:
+      summary: Reps ranked by coaching priority
+      x-roles: manager
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/admin/weight-configs/{scope}:
+    get:
+      summary: Weights and thresholds
+      x-roles: org_leader, platform_admin
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: scope
+        in: path
+        required: true
+        schema:
+          type: string
+    put:
+      summary: Update weights and thresholds
+      x-roles: org_leader, platform_admin
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: scope
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/admin/model-versions:
+    get:
+      summary: Model versions and calibration metrics
+      x-roles: platform_admin
+      x-phase: mvp
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/conversations:
+    post:
+      summary: Upload a real call (audio or transcript); 202
+      x-roles: learner, manager
+      x-phase: phase_2
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/webhooks:
+    post:
+      summary: Subscribe to system events
+      x-roles: org_leader, platform_admin
+      x-phase: phase_2
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/integrations/crm/{provider}/sync:
+    post:
+      summary: Pull deals, contacts, stage history
+      x-roles: org_leader
+      x-phase: phase_3
+      responses:
+        '201':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/deals/{id}/risk:
+    get:
+      summary: Deal risk
+      x-roles: manager, org_leader
+      x-phase: phase_3
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/cro/dashboard/{name}:
+    get:
+      summary: Leader dashboard data
+      x-roles: org_leader
+      x-phase: phase_3
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+  /v1/cro/diagnostic:
+    get:
+      summary: Constraint diagnosis
+      x-roles: org_leader
+      x-phase: phase_3
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - request_id
+          properties:
+            code:
+              enum:
+              - validation_failed
+              - unauthenticated
+              - forbidden
+              - not_found
+              - conflict
+              - unprocessable_media
+              - rate_limited
+              - analysis_failed
+            message:
+              type: string
+            field:
+              type: string
+            request_id:
+              type: string
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
