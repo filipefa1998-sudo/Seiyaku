@@ -147,7 +147,7 @@ mark{background:#f6dfb3;color:inherit;border-radius:3px}
 .rr .who{font-family:"Shippori Mincho B1",serif;font-size:clamp(22px,3vw,30px)}
 /* ---- samurai home: hero, film, the 99, duels, doors, dojo background */
 .hero{margin:-26px calc(50% - 50vw) 0;padding:clamp(28px,5vw,60px) max(4vw,16px);background:radial-gradient(ellipse 70% 90% at 85% 10%,#2a211b,transparent 70%),var(--ink);color:var(--bg);position:relative;overflow:hidden}
-.hero .hin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero .hin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
 .hero .eb{font:400 15px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9c9ad;display:flex;gap:10px;align-items:center}
 .hero .eb b{font:400 26px/1 "Yuji Syuku",serif;letter-spacing:0;color:var(--red);text-transform:none}
 .hero h1{font-size:clamp(36px,5.6vw,66px);line-height:1.02;margin:14px 0 0;color:var(--bg)}
@@ -159,10 +159,10 @@ mark{background:#f6dfb3;color:inherit;border-radius:3px}
 .hero .tally b{font:800 30px/1 "Shippori Mincho B1",serif}
 .hero .tally .meter{height:8px;border-radius:4px;background:#3a302a;overflow:hidden}.hero .tally .meter i{display:block;height:100%;background:var(--red)}
 .hero .brush{position:absolute;right:-30px;bottom:-60px;font:400 clamp(160px,26vw,340px)/1 "Yuji Syuku",serif;color:rgba(251,243,231,.05);pointer-events:none;user-select:none}
-.film{position:relative;aspect-ratio:16/9;border:10px solid #4b3220;border-radius:4px;background:#0c0a09;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px #6b4529;overflow:hidden}
+.film{position:relative;aspect-ratio:9/16;width:min(100%,370px);justify-self:center;border:10px solid #4b3220;border-radius:4px;background:#0c0a09;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px #6b4529;overflow:hidden}
 .film iframe,.film video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.film .poster{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 45%,#2b221c,#0c0a09 70%)}
-.film .poster .k{font:400 clamp(70px,11vw,130px)/1 "Yuji Syuku",serif;color:var(--bg)}
+.film .poster{position:absolute;inset:0;display:grid;place-items:center;align-content:end;gap:10px;text-align:center;padding:20px;background:linear-gradient(transparent 55%,rgba(12,10,9,.85)),url(seiyaku-hero.jpg) center/cover,radial-gradient(circle at 50% 45%,#2b221c,#0c0a09 70%)}
+.film .poster .k{font:400 clamp(44px,6vw,64px)/1 "Yuji Syuku",serif;color:var(--bg)}
 .film .poster .k i{color:var(--red);font-style:normal}
 .film .poster span{color:#d9c9ad;font-size:15px}
 .r99{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:14px}
@@ -192,7 +192,7 @@ mark{background:#f6dfb3;color:inherit;border-radius:3px}
 .dojobg{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--ink);opacity:.085}
 .dojobg svg{position:absolute;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .dojobg .tatami{position:absolute;left:0;right:0;bottom:0;height:46px;background:repeating-linear-gradient(90deg,transparent 0 179px,currentColor 179px 182px),repeating-linear-gradient(0deg,transparent 0 5px,rgba(20,17,16,.35) 5px 6px);border-top:6px solid currentColor}
-@media(max-width:900px){.hero .hin{grid-template-columns:minmax(0,1fr)}.dojobg{opacity:.06}.dojobg .rack,.dojobg .maki{display:none}}
+@media(max-width:900px){.hero .hin{grid-template-columns:minmax(0,1fr)}.film{width:min(100%,320px)}.dojobg{opacity:.06}.dojobg .rack,.dojobg .maki{display:none}}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--muted)}
 .mobnav{display:none}
 .qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
@@ -720,7 +720,7 @@ function home() {
   return `<section class="hero"><div class="hin"><div>
    <p class="eb"><b>百人目</b> The ${N + 1}th rōnin</p>
    <h1>${dn === N ? "You are the " + (N + 1) + "th." : `Defeat the ${N}.<br>Become the ${N + 1}th.`}</h1>
-   <p class="story">Seiyaku fought the ${N} greatest sales masters, one battle at a time. On the ${N + 1}th battle, he never lost again. Train under every rōnin, beat each one on all five steps of the call, and take his place.</p>
+   <p class="story">Seiyaku lost to ${N} masters. Each time he bowed, asked what he could do better, and practiced one lesson. On the ${N + 1}th duel he won, and he has never lost since. Your road is the same: train under all ${N} rōnin, beat each one on all five steps of the call, and become the ${N + 1}th.</p>
    <div class="cta">${nx ? `<a class="btn" href="#duel=${nx}">Face your next rōnin</a>` : `<a class="btn" href="#duel">Claim the title</a>`}<a class="btn ghost" href="#learn">Learn the five steps</a></div>
    <div class="tally"><span><b>${dn}</b> of ${N} rōnin defeated</span><span class="meter"><i style="width:${dn / N * 100}%"></i></span></div>
   </div>${filmHTML()}</div><div class="brush" aria-hidden="true">侍</div></section>
@@ -1008,24 +1008,29 @@ function duelView(id) {
   const head = `<p class="note"><a href="#home">Home</a> › The 99 › ${esc(x.name)}</p><div class="duelhead block"><span class="ini">${ini(x.name)}</span><div><p class="note" style="margin:0">試合 · Duel · ${defeatedN()} of ${N} rōnin defeated</p><h1 style="margin:4px 0 6px">${esc(x.name)}</h1><p class="muted" style="margin:0 0 8px">${esc(x.known || "")}</p>${pips}</div></div>`;
   if (defeated(id)) return head + `<div class="victory"><div class="seal">勝</div><h2>You defeated ${esc(x.name)}</h2><p class="lede" style="margin:0 auto">${defeatedN()} of ${N} rōnin defeated. ${defeatedN() === N ? "That was the last one." : `${N - defeatedN()} still stand between you and the ${N + 1}th.`}</p><div class="row">${defeatedN() === N ? `<a class="btn" href="#duel" style="text-decoration:none">Claim the title</a>` : `<a class="btn" href="#duel" style="text-decoration:none" data-nextr="1">Next challenger</a>`}<a class="btn ghost" href="#x=${id}" style="text-decoration:none">Study ${esc(x.name.split(" ")[0])}'s teachings</a><button class="btn ghost" data-rematch="${id}">Rematch</button></div></div>`;
   const st = LRN.steps.find(s => !won.includes(s.id)); const t = st.takes.find(k => k.e === id); const mv = st.moves.find(m => m.id === t.m);
-  return head + `<p class="lede">Beat ${esc(x.name.split(" ")[0])} on all five steps of the call. Write your line, strike, then judge honestly: with a real buyer, would yours win?</p>
+  const ready = stepDone(st) === st.moves.length;
+  if (!ready) return head + `<p class="lede">Beat ${esc(x.name.split(" ")[0])} on all five steps of the call. Each round is fought on one step, and you can only fight a step you've trained.</p>
+  <div class="flash block"><div class="note">Round ${LRN.steps.indexOf(st) + 1} of 5 · ${esc(st.name)}</div><div class="buyer">Train ${esc(st.name)} before you fight this round.</div><p class="muted" style="margin:0">${stepDone(st)} of ${st.moves.length} moves learned. Mark every move "Got it" in Learn, then come back.</p><div class="row"><a class="btn" href="#learn=${st.id}" style="text-decoration:none">Train ${esc(st.name)}</a><a class="btn ghost" href="#duel" data-nextr="1" style="text-decoration:none">Face someone else</a></div></div>
+  <h2 class="block">The 99</h2>${r99()}`;
+  return head + `<p class="lede">Beat ${esc(x.name.split(" ")[0])} on all five steps of the call. Write a full line, strike, and compare. Judge honestly: with a real buyer, whose line wins? A loss costs you nothing but a lesson.</p>
   <div class="flash block"><div class="note">Round ${LRN.steps.indexOf(st) + 1} of 5 · ${esc(st.name)} · ${esc(mv.name)}</div><div class="buyer">${esc(mv.moment)}</div><p style="margin:0"><b>${esc(mv.ask)}</b></p>
-  ${DU.shown ? `<div class="ans"><div class="take"><b>${esc(x.name)} strikes</b><q>${esc(t.q)}</q><small>${esc(t.n)}</small></div>
+  ${DU.shown ? `<div class="ans"><div class="takes"><div class="take"><b>Your strike</b><q>${esc(DU.mine || "")}</q></div><div class="take"><b>${esc(x.name)} strikes</b><q>${esc(t.q)}</q><small>${esc(t.n)}</small></div></div>
+    <div class="note" style="text-align:left">To win the round, your line has to do what this move needs: ${esc(mv.hormozi)}</div>
     ${DU.lost ? `<div class="way"><b>Study, then strike again</b><p>${esc(mv.hormozi)}</p><q>${esc(mv.line)}</q></div><div class="row"><button class="btn" data-dretry="1">Strike again</button><a class="btn ghost" href="#learn=${st.id}/${mv.id}" style="text-decoration:none">Train this move</a></div>`
     : `<div class="row"><button class="btn ghost" data-dlose="1">They win this round</button><button class="btn" data-dwin="${st.id}">Mine was stronger</button></div>`}</div>`
-  : `<textarea rows="3" aria-label="Your line" placeholder="Your line…"></textarea><div class="row"><button class="btn" id="dstrike">Strike</button><a class="btn ghost" href="#duel" data-nextr="1" style="text-decoration:none">Face someone else</a></div>`}</div>
+  : `<textarea rows="3" id="dline" aria-label="Your line" placeholder="Write the exact words you'd say…">${esc(DU.mine || "")}</textarea><p class="note" id="dmsg" style="margin:0"></p><div class="row"><button class="btn" id="dstrike">Strike</button><a class="btn ghost" href="#duel" data-nextr="1" style="text-decoration:none">Face someone else</a></div>`}</div>
   <h2 class="block">The 99</h2><p class="muted">Pick any rōnin to challenge. Red rings are duels in progress; 勝 marks a rōnin you've defeated.</p>${r99()}`;
 }
 function hundredth() {
   return `<div class="victory block"><div class="seal" style="width:170px;height:170px;font-size:100px">百</div><h1>You are the ${V.experts.length + 1}th rōnin.</h1><p class="lede" style="margin:0 auto">You faced all ${V.experts.length} masters on every step of the call and beat every one. Like Seiyaku, you don't lose battles anymore. Keep your blade sharp: rematch any rōnin, or train the next warrior.</p><div class="row"><a class="btn" href="#learn" style="text-decoration:none">Keep training</a><a class="btn ghost" href="#lead" style="text-decoration:none">Lead a clan</a></div></div>${r99()}`;
 }
 // ---------- film: plays seiyaku-hero.mp4 when it's in the repo, otherwise a brush-ink poster
-function filmHTML() { return `<div class="film" id="film"><div class="poster"><div class="k">百<i>人</i>目</div><span>The film of Seiyaku and the 99 masters</span></div></div>`; }
+function filmHTML() { return `<div class="film" id="film"><div class="poster"><div class="k">百<i>人</i>目</div><span>Seiyaku: the hundredth duel</span></div></div>`; }
 function loadFilm() {
   const el = document.getElementById("film"); if (!el || el.dataset.ok) return;
   const v = document.createElement("video"); Object.assign(v, {muted: true, autoplay: true, loop: true, playsInline: true, preload: "auto"}); v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
   v.onloadeddata = () => { if (!el.isConnected) return; el.dataset.ok = 1; el.innerHTML = ""; el.appendChild(v); const b = document.createElement("button"); b.className = "chip"; b.textContent = "Sound on"; b.style.cssText = "position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(20,17,16,.75);color:#fbf3e7;border-color:#fbf3e7"; b.onclick = () => { v.muted = !v.muted; b.textContent = v.muted ? "Sound on" : "Sound off"; if (!v.muted) { v.currentTime = 0; v.play(); } }; el.appendChild(b); v.play().catch(() => {}); };
-  v.src = "seiyaku-hero.mp4";
+  v.poster = "seiyaku-hero.jpg"; v.src = "seiyaku-hero.mp4";
 }
 // ---------- doors and sound across the app
 const reduceMo = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1150,8 +1155,8 @@ document.addEventListener("click", e => {
   else if (t.dataset.indcustom) { store.set("seiyaku.industryCustom", {name: t.dataset.indname, sector: t.dataset.indcustom}); store.set("seiyaku.industry", "custom"); PB = Object.assign({}, PB, SECX[t.dataset.indcustom].preset); store.set("seiyaku.process", PB); location.hash = "industry=custom"; }
   else if (t.dataset.indset) { store.set("seiyaku.industry", t.dataset.indset); const i = t.dataset.indset === "custom" ? customInd() : INDX[t.dataset.indset]; PB = Object.assign({}, PB, i.preset); store.set("seiyaku.process", PB); rerender(); }
   else if (t.dataset.indclear) { store.set("seiyaku.industry", ""); rerender(); }
-  else if (t.id === "dstrike") { DU.shown = true; sfx("draw"); rerender(); }
-  else if (t.dataset.dwin) { const w = WINS(); const a = new Set(w[DU.id] || []); a.add(t.dataset.dwin); w[DU.id] = [...a]; store.set("seiyaku.defeat", w); DU.shown = false; DU.lost = false; sfx(defeated(DU.id) ? "stamp" : "slice"); if (defeated(DU.id)) store.set("seiyaku.nextRonin", ""); rerender(); }
+  else if (t.id === "dstrike") { const v = (document.getElementById("dline")?.value || "").trim(); if (v.split(/\s+/).filter(Boolean).length < 8) { document.getElementById("dmsg").textContent = "Write the full line you'd say, at least 8 words, before you strike."; sfx("miss"); return; } DU.mine = v; DU.shown = true; sfx("draw"); rerender(); }
+  else if (t.dataset.dwin) { const w = WINS(); const a = new Set(w[DU.id] || []); a.add(t.dataset.dwin); w[DU.id] = [...a]; store.set("seiyaku.defeat", w); DU.shown = false; DU.lost = false; DU.mine = ""; sfx(defeated(DU.id) ? "stamp" : "slice"); if (defeated(DU.id)) store.set("seiyaku.nextRonin", ""); rerender(); }
   else if (t.dataset.dlose) { DU.lost = true; sfx("miss"); rerender(); }
   else if (t.dataset.dretry) { DU.shown = false; DU.lost = false; rerender(); }
   else if (t.dataset.rematch) { const w = WINS(); delete w[t.dataset.rematch]; store.set("seiyaku.defeat", w); DU = {id: null}; rerender(); }
