@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/ai/conversation_analysis.schema.json",
+  "title": "AI output: conversation analysis",
+  "description": "Analysis passes 1 to 3 (spec 7.1, 7.10.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conversation_id",
+    "model_version",
+    "segments",
+    "events",
+    "confidence"
+  ],
+  "properties": {
+    "conversation_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "seq"
+        ],
+        "properties": {
+          "stage_id": {
+            "enum": [
+              "prospecting",
+              "opening",
+              "discovery",
+              "problem_expansion",
+              "qualification",
+              "value_positioning",
+              "objection_handling",
+              "closing",
+              "next_step"
+            ]
+          },
+          "seq": {
+            "type": "integer"
+          },
+          "t_start_ms": {
+            "type": "integer"
+          },
+          "t_end_ms": {
+            "type": "integer"
+          },
+          "stage_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_ref",
+          "speaker",
+          "event_type",
+          "stage_id",
+          "text",
+          "confidence"
+        ],
+        "properties": {
+          "event_ref": {
+            "type": "string"
+          },
+          "utterance_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "speaker": {
+            "enum": [
+              "rep",
+              "buyer",
+              "other"
+            ]
+          },
+          "event_type": {
+            "enum": [
+              "question",
+              "statement",
+              "buyer_response",
+              "objection",
+              "commitment",
+              "transition",
+              "summary",
+              "clarification",
+              "delivery"
+            ]
+          },
+          "stage_id": {
+            "enum": [
+              "prospecting",
+              "opening",
+              "discovery",
+              "problem_expansion",
+              "qualification",
+              "value_positioning",
+              "objection_handling",
+              "closing",
+              "next_step"
+            ]
+          },
+          "intent_tag": {
+            "enum": [
+              "diagnose",
+              "clarify",
+              "expand",
+              "quantify",
+              "confirm",
+              "persuade",
+              "test_commitment",
+              "transition",
+              "reduce_risk"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "parent_event_ref": {
+            "type": "string"
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "signal_category",
+                "signal_code",
+                "strength"
+              ],
+              "properties": {
+                "signal_category": {
+                  "type": "string"
+                },
+                "signal_code": {
+                  "type": "string"
+                },
+                "evidence_source": {
+                  "enum": [
+                    "language",
+                    "sequence",
+                    "tone",
+                    "timing",
+                    "semantic"
+                  ]
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "skill_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "skill_id",
+                "direction",
+                "strength"
+              ],
+              "properties": {
+                "skill_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]+$"
+                },
+                "micro_skill_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]+$"
+                },
+                "direction": {
+                  "enum": [
+                    "positive",
+                    "negative"
+                  ]
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "relationship_type"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "relationship_type": {
+            "enum": [
+              "follow_up_to",
+              "clarifies",
+              "contradicts",
+              "supports",
+              "deepens",
+              "transitions_from",
+              "transitions_to"
+            ]
+          }
+        }
+      }
+    },
+    "buyer_states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_ref",
+          "buyer_state",
+          "value"
+        ],
+        "properties": {
+          "event_ref": {
+            "type": "string"
+          },
+          "persona_id": {
+            "type": "string"
+          },
+          "buyer_state": {
+            "enum": [
+              "trust",
+              "problem_ownership",
+              "urgency",
+              "clarity",
+              "risk_perception",
+              "decision_confidence",
+              "commitment_readiness"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "commitment_stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/curriculum_track.schema.json",
+  "title": "Curriculum track",
+  "description": "content/curriculum/<track>.yaml: one track with its modules and lessons.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "track",
+    "title",
+    "certification_level",
+    "modules"
+  ],
+  "properties": {
+    "track": {
+      "enum": [
+        "beginner",
+        "rep",
+        "manager",
+        "org"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "certification_level": {
+      "enum": [
+        "developing",
+        "proficient",
+        "advanced",
+        "elite"
+      ]
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "title",
+          "lessons"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[BRMO][0-9]{1,2}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]+$"
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "L",
+                "RP",
+                "S",
+                "OH",
+                "C"
+              ]
+            }
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "insight_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "objection_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "scenario_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "expert_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]+$"
+                  }
+                },
+                "check_questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "marker": {
+            "enum": [
+              "research",
+              "guess",
+              "flag",
+              "filipe",
+              "expert"
+            ]
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "review",
+              "published"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

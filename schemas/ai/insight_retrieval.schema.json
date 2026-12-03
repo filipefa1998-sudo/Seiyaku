@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/ai/insight_retrieval.schema.json",
+  "title": "AI output: insight retrieval",
+  "description": "Spec 7.8, 7.10.5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "context",
+    "results"
+  ],
+  "properties": {
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "retrieval_context": {
+          "type": "string"
+        },
+        "stage_id": {
+          "enum": [
+            "prospecting",
+            "opening",
+            "discovery",
+            "problem_expansion",
+            "qualification",
+            "value_positioning",
+            "objection_handling",
+            "closing",
+            "next_step"
+          ]
+        },
+        "skill_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "friction_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "ECON",
+                "CONF",
+                "PRI",
+                "SAFE",
+                "TRU",
+                "CMP",
+                "AUT",
+                "EFF"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "buyer_states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expert_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "relevance"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "insight": {
+            "type": "string"
+          },
+          "sounds_like": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expert_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relevance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confidence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        }
+      }
+    }
+  }
+}

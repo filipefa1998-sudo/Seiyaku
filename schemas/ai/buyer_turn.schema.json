@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/ai/buyer_turn.schema.json",
+  "title": "AI output: buyer turn",
+  "description": "Role-play engine, every learner turn (spec 7.7, 7.10.4). Supports 1 to 4 personas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "turn",
+    "speaker_persona_id",
+    "personas",
+    "buyer_reply",
+    "end_session"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "turn": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "learner_turn_eval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "intent_tag": {
+          "type": "string"
+        },
+        "anti_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addressed_persona_id": {
+          "type": "string"
+        }
+      }
+    },
+    "speaker_persona_id": {
+      "type": "string"
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "persona_id",
+          "buyer_state",
+          "commitment_stage"
+        ],
+        "properties": {
+          "persona_id": {
+            "type": "string"
+          },
+          "buyer_state": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "trust": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "problem_ownership": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "urgency": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "clarity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "risk_perception": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "decision_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "commitment_readiness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "commitment_stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "champion_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "revealed_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "objection_fired": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "persona_id": {
+          "type": "string"
+        },
+        "friction_code": {
+          "enum": [
+            "ECON",
+            "CONF",
+            "PRI",
+            "SAFE",
+            "TRU",
+            "CMP",
+            "AUT",
+            "EFF"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "buyer_reply": {
+      "type": "string"
+    },
+    "end_session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "end"
+      ],
+      "properties": {
+        "end": {
+          "type": "boolean"
+        },
+        "reason": {
+          "enum": [
+            "wrapped_up",
+            "buyer_hung_up",
+            "timeout",
+            null
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/ai/conversation_score.schema.json",
+  "title": "AI output: conversation score",
+  "description": "Pass 6 (spec 7.2, 7.4, 7.10.3). Computed by code; the model writes only reason, better_line and win.why.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conversation_id",
+    "model_version",
+    "total",
+    "band",
+    "layers",
+    "skill_scores",
+    "coaching_priorities",
+    "confidence"
+  ],
+  "properties": {
+    "conversation_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "band": {
+      "enum": [
+        "elite",
+        "strong",
+        "competent",
+        "inconsistent",
+        "breakdown"
+      ]
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "skill",
+        "sequencing",
+        "buyer_movement",
+        "delivery"
+      ],
+      "properties": {
+        "stage": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "skill": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sequencing": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "buyer_movement": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "delivery": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "stage_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "score"
+        ],
+        "properties": {
+          "stage_id": {
+            "enum": [
+              "prospecting",
+              "opening",
+              "discovery",
+              "problem_expansion",
+              "qualification",
+              "value_positioning",
+              "objection_handling",
+              "closing",
+              "next_step"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "missing_signals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "skill_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "skill_id",
+          "rating",
+          "score"
+        ],
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "rating": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "evidence_count": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "weakest_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage_id": {
+          "enum": [
+            "prospecting",
+            "opening",
+            "discovery",
+            "problem_expansion",
+            "qualification",
+            "value_positioning",
+            "objection_handling",
+            "closing",
+            "next_step"
+          ]
+        },
+        "missing_signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sequence_violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^SEQ-0[1-5]$"
+          },
+          "severity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence_event_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "anti_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "anti_pattern_id"
+        ],
+        "properties": {
+          "anti_pattern_id": {
+            "type": "string"
+          },
+          "measured_value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commitment_stage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "next_step": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defined": {
+              "type": "boolean"
+            },
+            "date": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "win": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_ref",
+        "quote",
+        "why"
+      ],
+      "properties": {
+        "event_ref": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        }
+      }
+    },
+    "coaching_priorities": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rank",
+          "trigger_code",
+          "root_cause_skill_id",
+          "reason",
+          "better_line"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "trigger_code": {
+            "type": "string"
+          },
+          "root_cause_skill_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "moment_event_ref": {
+            "type": "string"
+          },
+          "better_line": {
+            "type": "string"
+          },
+          "drill_code": {
+            "type": "string"
+          },
+          "expert_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

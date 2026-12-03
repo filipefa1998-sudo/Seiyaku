@@ -1,0 +1,560 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/scenario.schema.json",
+  "title": "Seiyaku role-play scenario",
+  "description": "One file per scenario in content/scenarios/<code>.yaml. Enum values come from content/ontology (spec section 4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "title",
+    "status",
+    "track",
+    "level",
+    "call_type",
+    "stage_scope",
+    "goal",
+    "skills_tested",
+    "time_limit_min",
+    "personas",
+    "must_hit_moments"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^(RP|BG|CERT|M-CERT)-[0-9]{2}$",
+      "description": "Stable ID, never reused. RP core, BG buying-group pack, CERT/M-CERT certification exams."
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published"
+      ]
+    },
+    "marker": {
+      "enum": [
+        "research",
+        "guess",
+        "flag",
+        "filipe",
+        "expert"
+      ],
+      "description": "Where the content came from. Editors see it, learners do not."
+    },
+    "track": {
+      "enum": [
+        "beginner",
+        "rep",
+        "manager",
+        "org"
+      ]
+    },
+    "level": {
+      "enum": [
+        "beginner",
+        "developing",
+        "proficient",
+        "advanced",
+        "elite"
+      ]
+    },
+    "call_type": {
+      "enum": [
+        "cold_call",
+        "discovery",
+        "demo",
+        "negotiation",
+        "coaching",
+        "deal_review"
+      ]
+    },
+    "stage_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/stage_id"
+      }
+    },
+    "goal": {
+      "type": "string",
+      "description": "Goal of the call shown on the brief, e.g. 'Book a 20-minute discovery meeting'."
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "FlowDesk"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        }
+      }
+    },
+    "skills_tested": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/skill_id"
+      }
+    },
+    "difficulty_levels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "guided",
+          "standard",
+          "tough"
+        ]
+      },
+      "default": [
+        "guided",
+        "standard",
+        "tough"
+      ]
+    },
+    "time_limit_min": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 30
+    },
+    "expert_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Experts whose approach this scenario practices (content/experts)."
+    },
+    "coaching_triggers_targeted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^T([1-9]|10)\\.[1-9]$"
+      }
+    },
+    "must_hit_moments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "skill_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "skill_id": {
+            "$ref": "#/$defs/skill_id"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "What the scorer looks for in the transcript."
+          },
+          "persona_id": {
+            "type": "string",
+            "description": "Only for multi-persona scenarios: which buyer this moment concerns."
+          }
+        }
+      }
+    },
+    "meddpicc": {
+      "type": "object",
+      "description": "Truth for each MEDDPICC element, for scoring the qualification stage.",
+      "propertyNames": {
+        "enum": [
+          "metrics",
+          "economic_buyer",
+          "decision_criteria",
+          "decision_process",
+          "paper_process",
+          "identified_pain",
+          "champion",
+          "competition"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "truth"
+        ],
+        "properties": {
+          "truth": {
+            "type": "string"
+          },
+          "known_at_start": {
+            "type": "boolean",
+            "default": false
+          },
+          "revealed_by_fact": {
+            "type": "string",
+            "description": "id of a hidden fact that reveals it"
+          }
+        }
+      }
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/persona"
+      }
+    },
+    "turn_order": {
+      "enum": [
+        "addressed_first",
+        "fixed"
+      ],
+      "default": "addressed_first",
+      "description": "Multi-persona only."
+    },
+    "certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exam_code",
+        "pass_rules",
+        "auto_fail_rules"
+      ],
+      "properties": {
+        "exam_code": {
+          "type": "string"
+        },
+        "prerequisite_exam_code": {
+          "type": "string"
+        },
+        "pass_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "auto_fail_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stage_weight_profile": {
+      "type": "string",
+      "description": "Optional weight_config name, e.g. 'cold_call'."
+    },
+    "notes_for_editors": {
+      "type": "string"
+    },
+    "expert_lenses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Expert ids a learner may pick as their lens for this scenario. The pick itself is stored per session (roleplay_session.expert_lens_id)."
+    },
+    "cadence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cadence_code",
+        "day"
+      ],
+      "properties": {
+        "cadence_code": {
+          "type": "string"
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step_order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "For prospecting scenarios: which cadence touch this scenario practices."
+    }
+  },
+  "$defs": {
+    "stage_id": {
+      "enum": [
+        "prospecting",
+        "opening",
+        "discovery",
+        "problem_expansion",
+        "qualification",
+        "value_positioning",
+        "objection_handling",
+        "closing",
+        "next_step"
+      ]
+    },
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$",
+      "description": "A skill slug from content/ontology/skills.yaml (validated in CI against that list)."
+    },
+    "friction_code": {
+      "enum": [
+        "ECON",
+        "CONF",
+        "PRI",
+        "SAFE",
+        "TRU",
+        "CMP",
+        "AUT",
+        "EFF"
+      ]
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "persona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "persona_id",
+        "name",
+        "role",
+        "company",
+        "public_brief",
+        "hidden_profile",
+        "starting_state"
+      ],
+      "properties": {
+        "persona_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "buying_group_role": {
+          "enum": [
+            "economic_buyer",
+            "champion",
+            "influencer",
+            "user",
+            "blocker",
+            "gatekeeper"
+          ]
+        },
+        "personality": {
+          "type": "string"
+        },
+        "public_brief": {
+          "type": "string",
+          "description": "Shown to the learner on the brief."
+        },
+        "joins_at_min": {
+          "type": "number",
+          "description": "For late joiners."
+        },
+        "hidden_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "facts"
+          ],
+          "properties": {
+            "needs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "fact",
+                  "revealed_when"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "fact": {
+                    "type": "string"
+                  },
+                  "revealed_when": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "topic": {
+                        "type": "string"
+                      },
+                      "min_question_depth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5,
+                        "default": 3
+                      },
+                      "min_trust": {
+                        "$ref": "#/$defs/unit"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "objections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "friction_code",
+              "text",
+              "fires_when"
+            ],
+            "properties": {
+              "friction_code": {
+                "$ref": "#/$defs/friction_code"
+              },
+              "objection_entry_code": {
+                "type": "string",
+                "description": "Catalog entry this matches, if any."
+              },
+              "text": {
+                "type": "string"
+              },
+              "fires_when": {
+                "type": "string",
+                "description": "Plain-language trigger, e.g. 'price mentioned before cost of problem quantified'."
+              },
+              "is_hidden": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "starting_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trust",
+            "commitment_stage"
+          ],
+          "properties": {
+            "trust": {
+              "$ref": "#/$defs/unit"
+            },
+            "problem_ownership": {
+              "$ref": "#/$defs/unit"
+            },
+            "urgency": {
+              "$ref": "#/$defs/unit"
+            },
+            "clarity": {
+              "$ref": "#/$defs/unit"
+            },
+            "risk_perception": {
+              "$ref": "#/$defs/unit"
+            },
+            "decision_confidence": {
+              "$ref": "#/$defs/unit"
+            },
+            "commitment_readiness": {
+              "$ref": "#/$defs/unit"
+            },
+            "commitment_stage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "champion_score": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        },
+        "hang_up": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "trust_below": {
+              "$ref": "#/$defs/unit",
+              "default": 0.2
+            },
+            "pressure_moves": {
+              "type": "integer",
+              "default": 3
+            }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "2 to 3 variants (mood, main objection) so replays are not memorized.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "variant_id",
+              "description"
+            ],
+            "properties": {
+              "variant_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "personality": {
+                "type": "string"
+              },
+              "main_friction": {
+                "$ref": "#/$defs/friction_code"
+              },
+              "starting_state_overrides": {
+                "type": "object"
+              },
+              "cadence_ref": {
+                "$ref": "#/properties/cadence_ref"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

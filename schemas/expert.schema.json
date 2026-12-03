@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/expert.schema.json",
+  "title": "Expert",
+  "description": "content/experts/<expert_id>.yaml: one expert, credited by name, with their approach to each topic so learners can compare.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "known_for",
+    "approach_summary"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "known_for": {
+      "type": "string"
+    },
+    "approach_summary": {
+      "type": "string"
+    },
+    "signature_methods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "title"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "book",
+              "podcast",
+              "course",
+              "article",
+              "video",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic_type",
+          "topic_id",
+          "approach"
+        ],
+        "properties": {
+          "topic_type": {
+            "enum": [
+              "skill",
+              "stage",
+              "friction",
+              "objection_entry",
+              "cadence_step",
+              "meddpicc_element"
+            ]
+          },
+          "topic_id": {
+            "type": "string"
+          },
+          "approach": {
+            "type": "string"
+          },
+          "sample_phrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contrasts_with": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]+$"
+            }
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "marker": {
+      "enum": [
+        "research",
+        "guess",
+        "flag",
+        "filipe",
+        "expert"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published"
+      ]
+    }
+  }
+}

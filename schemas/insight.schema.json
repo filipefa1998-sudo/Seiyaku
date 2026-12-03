@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/insight.schema.json",
+  "title": "Insight card",
+  "description": "content/insights/<INS-###>.yaml: one de-duplicated, teachable insight.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "insight",
+    "why_it_works",
+    "stage",
+    "domain_id",
+    "level",
+    "confidence",
+    "status"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^INS-[0-9]{3,4}$"
+    },
+    "insight": {
+      "type": "string"
+    },
+    "why_it_works": {
+      "type": "string"
+    },
+    "sounds_like": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "do_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dont_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stage": {
+      "enum": [
+        "prospecting",
+        "opening",
+        "discovery",
+        "problem_expansion",
+        "qualification",
+        "value_positioning",
+        "objection_handling",
+        "closing",
+        "next_step"
+      ]
+    },
+    "also_used_in": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domain_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "skill_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]+$"
+      }
+    },
+    "buyer_psychology_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "friction_codes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ECON",
+          "CONF",
+          "PRI",
+          "SAFE",
+          "TRU",
+          "CMP",
+          "AUT",
+          "EFF"
+        ]
+      }
+    },
+    "trigger_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(T([1-9]|10)\\.[1-9]|CR-[0-9]{3})$"
+      }
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "evidence_strength": {
+      "enum": [
+        "consensus",
+        "single_expert",
+        "field_tested"
+      ]
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "expert_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]+$"
+      }
+    },
+    "merged_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "industry_examples": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "marker": {
+      "enum": [
+        "research",
+        "guess",
+        "flag",
+        "filipe",
+        "expert"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published"
+      ]
+    }
+  }
+}

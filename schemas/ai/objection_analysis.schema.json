@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seiyaku.app/schemas/ai/objection_analysis.schema.json",
+  "title": "AI output: objection analysis",
+  "description": "Analysis pass 4 (spec 7.6, 7.10.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "detected_objections",
+    "confidence"
+  ],
+  "properties": {
+    "detected_objections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_ref",
+          "verbatim",
+          "friction_code",
+          "state",
+          "confidence"
+        ],
+        "properties": {
+          "event_ref": {
+            "type": "string"
+          },
+          "persona_id": {
+            "type": "string"
+          },
+          "verbatim": {
+            "type": "string"
+          },
+          "friction_code": {
+            "enum": [
+              "ECON",
+              "CONF",
+              "PRI",
+              "SAFE",
+              "TRU",
+              "CMP",
+              "AUT",
+              "EFF"
+            ]
+          },
+          "secondary_friction": {
+            "enum": [
+              "ECON",
+              "CONF",
+              "PRI",
+              "SAFE",
+              "TRU",
+              "CMP",
+              "AUT",
+              "EFF"
+            ]
+          },
+          "objection_entry_code": {
+            "type": "string"
+          },
+          "is_hidden": {
+            "type": "boolean"
+          },
+          "stage_id": {
+            "enum": [
+              "prospecting",
+              "opening",
+              "discovery",
+              "problem_expansion",
+              "qualification",
+              "value_positioning",
+              "objection_handling",
+              "closing",
+              "next_step"
+            ]
+          },
+          "state": {
+            "enum": [
+              "latent",
+              "surfaced",
+              "clarified",
+              "isolated",
+              "reframed",
+              "resolved",
+              "unresolved",
+              "recurring",
+              "disqualifying"
+            ]
+          },
+          "likely_upstream_miss": {
+            "type": "string"
+          },
+          "response_moves_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "moves_missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "primary_objection_ref": {
+      "type": "string"
+    },
+    "stacked_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "recommended_followup_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_catalog_entry_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}
