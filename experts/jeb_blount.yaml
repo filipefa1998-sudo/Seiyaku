@@ -1,0 +1,68 @@
+id: jeb_blount
+name: Jeb Blount
+known_for: Fanatical Prospecting; relentless, daily outbound discipline
+approach_summary: Pipeline is everything. Prospect every day in protected blocks, interrupt with confidence on the
+  phone, and keep going across channels. Objections are reflexes to be handled with a short, practiced turnaround.
+signature_methods:
+- The 30-day rule
+- Golden hours prospecting block
+- Five-step phone prospecting framework
+- Ledge, disrupt, ask for turning around brush-offs
+- Balanced prospecting across channels
+sources:
+- kind: book
+  title: Fanatical Prospecting
+- kind: book
+  title: Objections
+- kind: book
+  title: Sales EQ
+approaches:
+- topic_type: skill
+  topic_id: prospecting_discipline
+  approach: Block the first hours of the day for prospecting and protect them like a meeting. What you prospect
+    this month closes in the next 90 days.
+  sample_phrases:
+  - My prospecting block is booked; I will call you back at eleven.
+  contrasts_with:
+  - aaron_ross
+  - jill_konrath
+  source_ref: Fanatical Prospecting
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: 'Interrupt with confidence: get attention, identify yourself, say why you are calling, add a because,
+    and ask for the meeting. Do not ask "is this a good time".'
+  sample_phrases:
+  - Hi Sam, this is Alex with FlowDesk. I am calling because ops leaders tell us handoffs are slowing their teams
+    down. How about Thursday at ten?
+  contrasts_with:
+  - sandler
+  - chris_voss
+  - jill_konrath
+- topic_type: skill
+  topic_id: early_brush_off_handling
+  approach: Treat early brush-offs as reflex responses, not real objections. Acknowledge (the ledge), disrupt the
+    expectation, then ask again for the meeting.
+  sample_phrases:
+  - That makes total sense, most people say that before they see what we found. That is exactly why I am suggesting
+    a short call. How about Tuesday?
+  contrasts_with:
+  - jeremy_miner
+  - chris_voss
+  source_ref: Objections
+- topic_type: skill
+  topic_id: multi_touch_cadence
+  approach: Use the phone first and back it with email, social, and text. Persistence wins; most prospects need
+    several touches before they respond.
+  contrasts_with:
+  - josh_braun
+  - aaron_ross
+- topic_type: friction
+  topic_id: PRI
+  approach: '"Not now" on a cold call is a reflex. Keep the turnaround short and go straight back to the ask.'
+  sample_phrases:
+  - I get it, and I am not asking you to change anything today, just 15 minutes to see if it is worth a look.
+  contrasts_with:
+  - jeremy_miner
+  - sandler
+marker: research
+status: review

@@ -1,0 +1,23 @@
+id: zig_ziglar
+name: Zig Ziglar
+known_for: Secrets of Closing the Sale; classic closing and persistence
+approach_summary: Closing is a skill to practice. Help people get what they want, ask for the order with confidence,
+  and keep following up.
+signature_methods:
+- Named closing techniques
+- Persistence and follow-up
+- Service mindset
+sources:
+- kind: book
+  title: Secrets of Closing the Sale
+- kind: book
+  title: Ziglar on Selling
+approaches:
+- topic_type: stage
+  topic_id: closing
+  approach: Ask for the decision clearly and confidently, with a practiced close for each situation.
+  contrasts_with:
+  - sandler
+  - todd_caponi
+marker: research
+status: review

@@ -1,0 +1,38 @@
+id: neil_rackham
+name: Neil Rackham
+known_for: SPIN Selling; research on what works in large sales
+approach_summary: In large sales, questions beat pitching. Move from Situation to Problem, then Implication and
+  Need-payoff questions, so buyers state the value themselves.
+signature_methods:
+- Situation, Problem, Implication, Need-payoff questions
+- Implied versus explicit needs
+- Advances versus continuations
+sources:
+- kind: book
+  title: SPIN Selling
+- kind: book
+  title: Major Account Sales Strategy
+approaches:
+- topic_type: skill
+  topic_id: problem_expansion
+  approach: Ask implication questions that grow a small problem into a big one, then need-payoff questions that
+    let the buyer describe the value.
+  sample_phrases:
+  - What does that delay do to your renewals?
+  - If that were fixed, what would it mean for your team?
+  contrasts_with:
+  - keenan
+  - jeremy_miner
+  - dixon_adamson
+- topic_type: skill
+  topic_id: next_step_conversion
+  approach: A call only succeeds if it ends in an advance (a real commitment), not a continuation.
+  contrasts_with:
+  - sandler
+- topic_type: stage
+  topic_id: discovery
+  approach: Use few situation questions; spend the time on problems and their consequences.
+  contrasts_with:
+  - dixon_adamson
+marker: research
+status: review

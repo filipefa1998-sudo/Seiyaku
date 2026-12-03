@@ -1,0 +1,21 @@
+id: grant_cardone
+name: Grant Cardone
+known_for: The Closer's Survival Guide; the 10X Rule
+approach_summary: Massive action and relentless follow-up. Treat every objection as something to close through.
+signature_methods:
+- 10X activity
+- Relentless follow-up
+sources:
+- kind: book
+  title: The Closer's Survival Guide
+- kind: book
+  title: The 10X Rule
+approaches:
+- topic_type: skill
+  topic_id: multi_touch_cadence
+  approach: Follow up far more than feels comfortable; most sales are lost to giving up.
+  contrasts_with:
+  - josh_braun
+  - sandler
+marker: research
+status: review

@@ -1,0 +1,160 @@
+# Seiyaku curriculum: Sales manager track. Generated from the Curriculum Map doc.
+# marker: research = from Filipe's research, filipe = confirmed by Filipe, guess = not yet confirmed.
+track: manager
+title: Sales manager
+certification_level: proficient
+modules:
+- code: M1
+  title: From top rep to manager
+  outcome: Name what changes in the job and what to stop doing.
+  features:
+  - L
+  lessons:
+  - id: M1-L1
+    title: What changes when you manage
+  - id: M1-L2
+    title: What to stop doing
+  marker: guess
+  status: draft
+- code: M2
+  title: Coaching conversations
+  outcome: Run a weekly 1:1 and review a conversation on order, discovery coverage, transitions, pitch timing and next steps.
+  skill_ids:
+  - stage_integrity
+  - diagnostic_depth
+  features:
+  - L
+  - RP
+  - C
+  lessons:
+  - id: M2-L1
+    title: The weekly 1:1
+  - id: M2-L2
+    title: Reviewing a conversation on five structure scores
+  - id: M2-L3
+    title: 'Practice: coach a rep who is missing quota'
+    scenario_codes:
+    - RP-08
+  marker: research
+  status: draft
+- code: M3
+  title: Running team role-plays
+  outcome: Set up, play the buyer in, and debrief a team practice session.
+  features:
+  - RP
+  - C
+  - S
+  lessons:
+  - id: M3-L1
+    title: Setting up a practice round
+  - id: M3-L2
+    title: Debriefing
+  marker: guess
+  status: draft
+- code: M4
+  title: Pipeline reviews that find fake pipeline
+  outcome: Spot stalled deals, stage inflation, aging deals, missing next steps and single-threaded deals.
+  skill_ids:
+  - stage_integrity
+  - decision_process_mapping
+  features:
+  - L
+  - S
+  lessons:
+  - id: M4-L1
+    title: Signs of fake pipeline
+    summary: Using FlowDesk sample pipelines.
+  - id: M4-L2
+    title: Running the review
+  marker: research
+  status: draft
+- code: M5
+  title: A forecast you can defend
+  outcome: Correct for rep optimism, separate commit from best case, and track push and slip rates.
+  skill_ids:
+  - decision_readiness_testing
+  features:
+  - L
+  - S
+  lessons:
+  - id: M5-L1
+    title: Commit versus best case
+  - id: M5-L2
+    title: Forecast interrogation questions
+  marker: research
+  status: draft
+- code: M6
+  title: Diagnosing a missed number
+  outcome: Check in order whether it is a pipeline, conversion, speed or execution problem, then find the root cause.
+  features:
+  - L
+  - C
+  lessons:
+  - id: M6-L1
+    title: The four-way split
+  - id: M6-L2
+    title: Finding the root cause
+  marker: research
+  status: draft
+- code: M7
+  title: Coaching from triggers
+  outcome: Recognise the 10 coaching triggers and the buying-group triggers, and pick the fix for each.
+  features:
+  - L
+  - C
+  lessons:
+  - id: M7-L1
+    title: The 10 coaching triggers
+    summary: CR-001 to CR-010.
+  - id: M7-L2
+    title: Buying-group triggers
+    summary: Single-threaded past discovery, no economic buyer before proposal, champion below 7, stakeholder goes quiet,
+      new names after proposal.
+  - id: M7-L3
+    title: Manager coaching certification
+    scenario_codes:
+    - M-CERT-01
+  marker: research
+  status: draft
+- code: M8
+  title: Hiring and onboarding reps
+  outcome: Interview for sales skill and run a 30-60-90 day ramp, measured by ramp speed.
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: M8-L1
+    title: Interviewing for sales skill
+  - id: M8-L2
+    title: The 30-60-90 day ramp
+  marker: guess
+  status: draft
+- code: M9
+  title: Motivation and hard conversations
+  outcome: Set targets, recognise wins and handle underperformance.
+  features:
+  - L
+  - RP
+  lessons:
+  - id: M9-L1
+    title: Targets and recognition
+  - id: M9-L2
+    title: The underperformance conversation
+    scenario_codes:
+    - RP-08
+  marker: guess
+  status: draft
+- code: M10
+  title: Owning the team playbook
+  outcome: Curate the team's scripts and objection library from what wins.
+  features:
+  - S
+  - OH
+  lessons:
+  - id: M10-L1
+    title: Finding objection patterns
+  - id: M10-L2
+    title: Updating the playbook
+  marker: guess
+  status: draft

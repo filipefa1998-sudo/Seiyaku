@@ -1,0 +1,17 @@
+id: lee_salz
+name: Lee Salz
+known_for: Sales Differentiation
+approach_summary: Buyers commoditize when sellers look the same. Differentiate in what you sell and in how you sell.
+signature_methods:
+- Differentiate what you sell and how you sell it
+sources:
+- kind: book
+  title: Sales Differentiation
+approaches:
+- topic_type: skill
+  topic_id: differentiation_framing
+  approach: Teach buyers what to look for so your strengths become their criteria.
+  contrasts_with:
+  - dixon_adamson
+marker: research
+status: review

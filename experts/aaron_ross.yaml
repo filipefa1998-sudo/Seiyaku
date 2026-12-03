@@ -1,0 +1,45 @@
+id: aaron_ross
+name: Aaron Ross
+known_for: Predictable Revenue; specialized sales roles and Cold Calling 2.0
+approach_summary: Make outbound repeatable by specializing roles (prospecting, closing, account management) and
+  by asking senior people for a referral to the right owner instead of cold calling them.
+signature_methods:
+- Role specialization (SDR, AE, CSM)
+- Cold Calling 2.0 referral emails
+- Ideal customer profile before volume
+- Seeds, nets and spears lead types
+sources:
+- kind: book
+  title: Predictable Revenue
+- kind: book
+  title: From Impossible to Inevitable
+approaches:
+- topic_type: skill
+  topic_id: account_targeting
+  approach: Define the ideal customer profile first, then find several people per account. Precision before volume.
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: gatekeeper_navigation
+  approach: 'Go top-down and ask for a referral: "Who owns this?" A pointer from a senior person opens the door
+    with the real owner.'
+  sample_phrases:
+  - Who is the best person to talk to about how your team handles new client onboarding?
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: written_outreach
+  approach: Short plain emails that ask a question, not for a meeting. The first goal is a reply and a referral.
+  sample_phrases:
+  - Could you point me to the person who owns onboarding?
+  contrasts_with:
+  - jeb_blount
+  - josh_braun
+- topic_type: skill
+  topic_id: prospecting_discipline
+  approach: Separate prospecting from closing so outbound happens every day and is measured, instead of being squeezed
+    by deals.
+  contrasts_with:
+  - jeb_blount
+marker: research
+status: review

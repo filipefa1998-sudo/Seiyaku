@@ -1,0 +1,39 @@
+id: josh_braun
+name: Josh Braun
+known_for: Low-pressure, poke-the-bear outreach
+approach_summary: Take the pressure off. Lead with a question that makes the prospect think about a gap, detach
+  from the outcome, and make it easy to say no.
+signature_methods:
+- Poke-the-bear questions
+- Detachment from the outcome
+- Breakup and no-oriented messages
+- Short, conversational emails
+sources:
+- kind: course
+  title: Josh Braun sales courses and newsletter
+approaches:
+- topic_type: skill
+  topic_id: written_outreach
+  approach: Write like a person, not a marketer. Ask a question that exposes a gap, with no hard ask.
+  sample_phrases:
+  - How are you handling handoffs between sales and onboarding today? Some teams find things slip there.
+  contrasts_with:
+  - aaron_ross
+  - jeb_blount
+- topic_type: skill
+  topic_id: multi_touch_cadence
+  approach: End the cadence with a respectful breakup that gives permission to say no. It often gets the reply.
+  sample_phrases:
+  - Sounds like this is not a priority, so I will close the loop. If someone else owns this, a pointer would be
+    great.
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: early_brush_off_handling
+  approach: Agree with the brush-off and stay curious instead of pushing.
+  sample_phrases:
+  - Totally fair. Out of curiosity, how are you handling it today?
+  contrasts_with:
+  - jeb_blount
+marker: research
+status: review

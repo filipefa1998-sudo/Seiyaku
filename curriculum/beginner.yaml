@@ -1,0 +1,284 @@
+# Seiyaku curriculum: Beginner track. Generated from the Curriculum Map doc.
+# marker: research = from Filipe's research, filipe = confirmed by Filipe, guess = not yet confirmed.
+track: beginner
+title: Beginner
+certification_level: developing
+modules:
+- code: B1
+  title: What selling really is
+  outcome: Explain selling as helping a buyer decide, and drop the pushy-salesperson fear.
+  skill_ids:
+  - psychological_safety_creation
+  - buyer_led_reasoning
+  features:
+  - L
+  lessons:
+  - id: B1-L1
+    title: Selling is helping someone decide
+    summary: Why good selling feels like help, not pressure.
+    insight_codes:
+    - INS-012
+  - id: B1-L2
+    title: The eight stages of a sale
+    summary: A first look at the path from first contact to a signed deal.
+  - id: B1-L3
+    title: Meet the experts
+    summary: Why Seiyaku shows several experts' approaches side by side, and how to pick one that fits you.
+    expert_ids:
+    - neil_rackham
+    - sandler
+    - jordan_belfort
+    - chris_voss
+  marker: guess
+  status: draft
+- code: B2
+  title: Starting the conversation well
+  outcome: Frame a conversation with agenda, time and outcome, then show you understand the buyer's situation.
+  skill_ids:
+  - agenda_framing
+  - transition_control
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: B2-L1
+    title: Frame the conversation
+    summary: Set the agenda, the time and what the buyer gets from the call.
+    insight_codes:
+    - INS-001
+    - INS-002
+    expert_ids:
+    - sandler
+  - id: B2-L2
+    title: Show relevance early
+    summary: Reference the buyer's context so it never sounds like a generic pitch.
+  - id: B2-L3
+    title: 'Practice: open a cold conversation'
+    insight_codes:
+    - INS-062
+    - INS-063
+    scenario_codes:
+    - RP-02
+    expert_ids:
+    - jeb_blount
+    - sandler
+  marker: research
+  status: draft
+- code: B3
+  title: Asking good questions
+  outcome: Ask in order (situation, problem, impact, desired outcome), start broad and go specific, and avoid rapid-fire or
+    vague questions.
+  skill_ids:
+  - situation_discovery
+  - problem_identification
+  - diagnostic_depth
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: B3-L1
+    title: The question ladder
+    summary: 'Situation, problem, impact, desired outcome: why order matters.'
+    insight_codes:
+    - INS-003
+    - INS-004
+    - INS-005
+    - INS-006
+    expert_ids:
+    - neil_rackham
+  - id: B3-L2
+    title: Follow-ups that go deeper
+    summary: Build each question on the buyer's last answer; ask for an example when answers are vague.
+    insight_codes:
+    - INS-007
+  - id: B3-L3
+    title: Avoid interrogation
+    summary: Acknowledge answers, use a curious tone, and drop the vague 'tell me more'.
+    insight_codes:
+    - INS-010
+  - id: B3-L4
+    title: 'Practice: a friendly but vague buyer'
+    scenario_codes:
+    - RP-03
+  marker: research
+  status: draft
+- code: B4
+  title: Talking about value, not features
+  outcome: Recap the buyer's problem first, then link only the features that solve it.
+  skill_ids:
+  - value_alignment
+  - proof_alignment
+  - solution_timing
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: B4-L1
+    title: Recap before you present
+    summary: Play the problem back in the buyer's words before any solution.
+    insight_codes:
+    - INS-028
+    - INS-029
+  - id: B4-L2
+    title: Feature to benefit to their outcome
+    summary: Link one capability to one stated problem at a time.
+    insight_codes:
+    - INS-030
+    - INS-031
+    - INS-034
+  - id: B4-L3
+    title: 'Practice: present FlowDesk to a small team'
+  marker: research
+  status: draft
+- code: B5
+  title: Your first five objections
+  outcome: Find the real concern behind price, timing, 'I need to think', 'send me info' and 'we already have one' before
+    answering.
+  skill_ids:
+  - objection_detection
+  - objection_clarification
+  features:
+  - L
+  - OH
+  - RP
+  lessons:
+  - id: B5-L1
+    title: Objections are questions in disguise
+    summary: Clarify before answering; never rebut on reflex.
+    insight_codes:
+    - INS-041
+    - INS-044
+    - INS-045
+    objection_codes:
+    - OBJ-ECON-01
+    - OBJ-PRI-01
+    - OBJ-CONF-01
+    - OBJ-CONF-14
+    - OBJ-SAFE-06
+  - id: B5-L2
+    title: 'Practice: ''We''re happy with what we have'''
+    objection_codes:
+    - OBJ-SAFE-01
+    - OBJ-SAFE-02
+    scenario_codes:
+    - RP-04
+    expert_ids:
+    - jeremy_miner
+    - chris_voss
+  - id: B5-L3
+    title: 'Practice: ''It''s too expensive'''
+    objection_codes:
+    - OBJ-ECON-01
+    - OBJ-ECON-02
+    scenario_codes:
+    - RP-05
+    expert_ids:
+    - jordan_belfort
+    - chris_voss
+  marker: guess
+  status: draft
+- code: B6
+  title: Moving to the next step
+  outcome: Check the solution fits, then ask for a small, clear next step without pressure.
+  skill_ids:
+  - next_step_conversion
+  - progressive_commitment
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: B6-L1
+    title: Check fit before you ask
+    summary: Invite pushback so objections don't stay hidden.
+    insight_codes:
+    - INS-049
+  - id: B6-L2
+    title: Small, clear next steps
+    summary: Ask for a dated, specific next step instead of one big close.
+    insight_codes:
+    - INS-054
+    - INS-050
+    objection_codes:
+    - OBJ-CONF-06
+    - OBJ-CONF-07
+    - OBJ-PRI-11
+    expert_ids:
+    - anthony_iannarino
+  marker: research
+  status: draft
+- code: B7
+  title: Follow-up and rejection
+  outcome: Follow up without chasing, and keep going after a no.
+  skill_ids:
+  - momentum_preservation
+  - next_step_conversion
+  features:
+  - L
+  - S
+  lessons:
+  - id: B7-L1
+    title: Follow-up with a reason
+    summary: Every follow-up has a date, a channel and a reason; never 'just checking in'.
+    insight_codes:
+    - INS-055
+    expert_ids:
+    - jeb_blount
+  - id: B7-L2
+    title: Handling a no
+    summary: A fast no is a good outcome; learn from it and move on.
+    expert_ids:
+    - sandler
+  marker: guess
+  status: draft
+- code: B8
+  title: Listening and how you come across
+  outcome: Play back the buyer's words, ask what they meant, let the buyer finish, and keep messages short, calm and confident.
+  skill_ids:
+  - semantic_mirroring
+  - clarification_loops
+  - pace_stability
+  - tonal_certainty
+  features:
+  - L
+  - RP
+  - C
+  lessons:
+  - id: B8-L1
+    title: Mirror and label
+    summary: Repeat key words and name the feeling behind them.
+    insight_codes:
+    - INS-008
+    expert_ids:
+    - chris_voss
+  - id: B8-L2
+    title: Ask what they meant
+    summary: Define vague words like 'slow' or 'expensive' before you respond.
+    insight_codes:
+    - INS-013
+  - id: B8-L3
+    title: How you come across in text
+    summary: Short messages, calm tone, one question at a time.
+  marker: research
+  status: draft
+- code: B9
+  title: 'Capstone: your first full sale'
+  outcome: Run a whole conversation in one text role-play, scored on the 8 call steps.
+  skill_ids:
+  - stage_integrity
+  - diagnostic_ordering
+  - close_timing
+  features:
+  - RP
+  - C
+  lessons:
+  - id: B9-L1
+    title: Capstone role-play
+    summary: A full FlowDesk sale from opening to next step, scored on the 8 call steps.
+    scenario_codes:
+    - RP-03
+  marker: guess
+  status: draft

@@ -1,0 +1,18 @@
+id: colleen_stanley
+name: Colleen Stanley
+known_for: Emotional Intelligence for Sales Success
+approach_summary: 'Emotional intelligence drives sales results: composure, empathy and curiosity under pressure.'
+signature_methods:
+- Sales emotional intelligence
+- Self-management under pressure
+sources:
+- kind: book
+  title: Emotional Intelligence for Sales Success
+approaches:
+- topic_type: skill
+  topic_id: emotional_regulation_tone
+  approach: Stay composed and curious when buyers push back; reacting emotionally lowers trust.
+  contrasts_with:
+  - jordan_belfort
+marker: research
+status: review

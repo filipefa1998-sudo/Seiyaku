@@ -1,0 +1,19 @@
+id: david_hoffeld
+name: David Hoffeld
+known_for: The Science of Selling
+approach_summary: 'Align selling with how people actually decide, using research on psychology: questions that create
+  mental engagement and small commitments.'
+signature_methods:
+- Evidence-based selling
+- Micro-commitments
+sources:
+- kind: book
+  title: The Science of Selling
+approaches:
+- topic_type: skill
+  topic_id: progressive_commitment
+  approach: Gain small commitments that match how the brain makes decisions.
+  contrasts_with:
+  - zig_ziglar
+marker: research
+status: review

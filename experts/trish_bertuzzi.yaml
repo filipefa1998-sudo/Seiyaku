@@ -1,0 +1,35 @@
+id: trish_bertuzzi
+name: Trish Bertuzzi
+known_for: The Sales Development Playbook; building SDR teams
+approach_summary: Sales development is its own discipline. Tie every touch to a trigger and a persona, build sequences
+  by segment, and measure conversations and meetings, not just activity.
+signature_methods:
+- Persona-based messaging
+- Trigger-based outreach
+- Sequence design by segment
+- Conversation and meeting metrics
+sources:
+- kind: book
+  title: The Sales Development Playbook
+approaches:
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Lead with a trigger the prospect will recognize (new role, hiring, renewal) so there is a reason to
+    talk now.
+  sample_phrases:
+  - Congrats on the new role. Most leaders look at their tools in the first few months. Is that on your list?
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: multi_touch_cadence
+  approach: Design sequences by persona and segment, mix channels, and tune one variable at a time from the data.
+  contrasts_with:
+  - jeb_blount
+  - josh_braun
+- topic_type: skill
+  topic_id: prospecting_discipline
+  approach: Measure outcomes (conversations, meetings, pipeline) rather than raw dials.
+  contrasts_with:
+  - jeb_blount
+marker: research
+status: review

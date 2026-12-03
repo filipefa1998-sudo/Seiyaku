@@ -1,0 +1,19 @@
+id: todd_caponi
+name: Todd Caponi
+known_for: The Transparency Sale
+approach_summary: Lead with flaws and be transparent. Admitting weaknesses makes the strengths believable.
+signature_methods:
+- Leading with the weakness
+- Transparency in pricing and fit
+sources:
+- kind: book
+  title: The Transparency Sale
+approaches:
+- topic_type: friction
+  topic_id: TRU
+  approach: Name your own weakness before the buyer finds it; it makes everything else credible.
+  contrasts_with:
+  - jordan_belfort
+  - zig_ziglar
+marker: research
+status: review

@@ -1,0 +1,36 @@
+id: ian_altman
+name: Ian Altman
+known_for: Same Side Selling
+approach_summary: Sit on the same side of the table as the buyer. Solve a puzzle together, define success together,
+  and find out early whether it is a fit.
+signature_methods:
+- Same-side selling
+- Defining mutual success
+- Finding the real issue and its impact
+sources:
+- kind: book
+  title: Same Side Selling
+approaches:
+- topic_type: skill
+  topic_id: desired_state_clarification
+  approach: Ask the buyer how they will measure success and agree on it together.
+  sample_phrases:
+  - If we were to work together, how would you measure whether it was a success?
+  contrasts_with:
+  - keenan
+  - jordan_belfort
+- topic_type: friction
+  topic_id: TRU
+  approach: Be willing to say it is not a fit. Honesty against your own interest builds trust.
+  contrasts_with:
+  - jordan_belfort
+- topic_type: friction
+  topic_id: AUT
+  approach: Ask how decisions like this get made, as a puzzle to solve together.
+  sample_phrases:
+  - Who else is affected, and how have decisions like this been made before?
+  contrasts_with:
+  - miller_heiman
+  - john_mcmahon
+marker: research
+status: review

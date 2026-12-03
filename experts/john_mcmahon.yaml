@@ -1,0 +1,46 @@
+id: john_mcmahon
+name: John McMahon
+known_for: MEDDIC and MEDDPICC qualification; The Qualified Sales Leader
+approach_summary: Qualify with evidence. Know the metrics, economic buyer, decision criteria, decision process,
+  paper process, pain, champion and competition, and forecast only what you can prove.
+signature_methods:
+- MEDDPICC
+- Champion testing
+- Forecast by evidence, not feel
+sources:
+- kind: book
+  title: The Qualified Sales Leader
+- kind: article
+  title: MEDDPICC methodology overview
+approaches:
+- topic_type: meddpicc_element
+  topic_id: champion
+  approach: A champion has power, influence and a personal reason to see you win, and will sell for you when you
+    are not in the room. Test it by asking them to do something.
+  sample_phrases:
+  - Would you be willing to set up a call with your CFO next week?
+  contrasts_with:
+  - dixon_adamson
+  - miller_heiman
+- topic_type: meddpicc_element
+  topic_id: economic_buyer
+  approach: Find the person who can say yes when everyone else says no, and learn what they judge the decision on.
+  contrasts_with:
+  - miller_heiman
+- topic_type: meddpicc_element
+  topic_id: paper_process
+  approach: Map legal, security and procurement early; it is the most neglected step and the most common late slip.
+  sample_phrases:
+  - Once you decide, what has to happen for a contract to be signed?
+  contrasts_with:
+  - sandler
+- topic_type: meddpicc_element
+  topic_id: metrics
+  approach: Get the quantified impact in the buyer's words.
+  sample_phrases:
+  - What is that costing you each quarter?
+  contrasts_with:
+  - keenan
+  - neil_rackham
+marker: research
+status: review

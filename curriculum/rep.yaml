@@ -1,0 +1,725 @@
+# Seiyaku curriculum: Rep and team track. Generated from the Curriculum Map doc.
+# marker: research = from Filipe's research, filipe = confirmed by Filipe, guess = not yet confirmed.
+track: rep
+title: Rep and team
+certification_level: proficient
+modules:
+- code: R1
+  title: Your pipeline and sales process
+  outcome: Map deals to stages and know the next action on each.
+  skill_ids:
+  - stage_integrity
+  - decision_readiness_testing
+  features:
+  - L
+  lessons:
+  - id: R1-L1
+    title: Stages defined by buyer evidence
+    summary: A deal moves stage when the buyer does something, not when the rep hopes.
+  - id: R1-L2
+    title: Next action on every deal
+    summary: No deal without a dated next step.
+  - id: R1-L3
+    title: 'Certification 4: forecast defence'
+    summary: Defend three Commit deals under questioning, with no hope language.
+    scenario_codes:
+    - CERT-04
+  marker: guess
+  status: draft
+- code: R2
+  title: Prospecting and cold outreach
+  outcome: Pick accounts by fit, plan activity from quota, open in under 40 words, write cold emails and LinkedIn notes, run
+    a phone-led or email-led cadence and book a meeting with the first MEDDPICC fields logged.
+  skill_ids:
+  - prospecting_discipline
+  - account_targeting
+  - cold_call_opening
+  - gatekeeper_navigation
+  - written_outreach
+  features:
+  - L
+  - S
+  - RP
+  - C
+  lessons:
+  - id: P0
+    title: Meet the experts
+    summary: How Blount, Ross, Sandler, Dixon and Adamson, Miner, Voss, Belfort, Keenan and others each prospect, and where
+      they disagree.
+    expert_ids:
+    - jeb_blount
+    - aaron_ross
+    - sandler
+    - dixon_adamson
+    - jeremy_miner
+    - chris_voss
+    - jordan_belfort
+    - keenan
+    - mike_weinberg
+    - trish_bertuzzi
+    - josh_braun
+  - id: P1
+    title: Targeting and fit score
+    summary: Score 10 FlowDesk sample accounts; pass by matching the coach on 8 of 10.
+    insight_codes:
+    - INS-060
+    - INS-061
+    - INS-086
+  - id: P2
+    title: Daily rhythm and activity math
+    summary: Build a week's plan backward from quota.
+    insight_codes:
+    - INS-059
+    - INS-073
+    expert_ids:
+    - jeb_blount
+  - id: P3
+    title: The cold call spine
+    summary: Five steps and 13 openers by persona and expert; opening under 40 words, ask for a specific time.
+    insight_codes:
+    - INS-062
+    - INS-063
+    - INS-064
+    scenario_codes:
+    - RP-02
+    expert_ids:
+    - jeb_blount
+    - jeremy_miner
+    - sandler
+  - id: P4
+    title: Gatekeepers and voicemail
+    summary: Ally scripts and a written voicemail of about 60 words; get the owner's name and best time.
+    insight_codes:
+    - INS-065
+    - INS-066
+    objection_codes:
+    - OBJ-TRU-15
+    - OBJ-PRI-15
+    - OBJ-AUT-16
+    - OBJ-AUT-17
+    scenario_codes:
+    - RP-01
+  - id: P5
+    title: Cold email and LinkedIn
+    summary: Observation, problem, proof, one ask; under 90 words, no pricing.
+    insight_codes:
+    - INS-067
+    - INS-068
+    - INS-072
+    expert_ids:
+    - aaron_ross
+    - trish_bertuzzi
+    - josh_braun
+  - id: P6
+    title: The two cadences
+    summary: Phone-led (14 touches) and email-led (11 touches) over 21 days; when to pick which and when to stop.
+    insight_codes:
+    - INS-069
+    - INS-070
+    expert_ids:
+    - jeb_blount
+    - aaron_ross
+    - sandler
+    - josh_braun
+    - trish_bertuzzi
+  - id: P7
+    title: First objections on the phone
+    summary: 'Ledge, mirror, diagnose, ask: get back to a question every time.'
+    insight_codes:
+    - INS-071
+    - INS-087
+    objection_codes:
+    - OBJ-SAFE-08
+    - OBJ-SAFE-14
+    - OBJ-SAFE-15
+    - OBJ-PRI-06
+    - OBJ-PRI-14
+    - OBJ-PRI-16
+    - OBJ-PRI-17
+    - OBJ-PRI-18
+    - OBJ-CONF-14
+    - OBJ-TRU-16
+    - OBJ-TRU-17
+    - OBJ-TRU-18
+    - OBJ-TRU-19
+    - OBJ-AUT-16
+    expert_ids:
+    - jeb_blount
+    - chris_voss
+  - id: P8
+    title: Booking and early MEDDPICC
+    summary: A dated meeting plus pain, champion signal, competition and renewal timing.
+    expert_ids:
+    - john_mcmahon
+  marker: research
+  status: draft
+- code: R3
+  title: Discovery that changes the buyer's thinking
+  outcome: Run the 7-question sequence and go from surface facts down to priority, using follow-ups that build on the last
+    answer.
+  skill_ids:
+  - situation_discovery
+  - problem_identification
+  - diagnostic_depth
+  - diagnostic_ordering
+  features:
+  - L
+  - S
+  - RP
+  - C
+  lessons:
+  - id: R3-L1
+    title: The 7-question sequence
+    summary: Context, problem, expansion, impact, desired state, decision criteria, commitment.
+    insight_codes:
+    - INS-005
+    - INS-007
+    expert_ids:
+    - neil_rackham
+  - id: R3-L2
+    title: Six depth levels
+    summary: From surface facts to process, problem, impact, strategy and priority.
+    insight_codes:
+    - INS-009
+    - INS-014
+  - id: R3-L3
+    title: Control techniques
+    summary: Layered questions, asking for an example, and contrast questions.
+    insight_codes:
+    - INS-011
+    - INS-013
+  - id: R3-L4
+    title: 'Practice: deep discovery'
+    scenario_codes:
+    - RP-03
+    expert_ids:
+    - neil_rackham
+    - jeremy_miner
+    - keenan
+  marker: research
+  status: draft
+- code: R4
+  title: Expanding the problem
+  outcome: Explore how often it happens, how serious it is and what waiting costs, until the buyer states the impact in their
+    own words.
+  skill_ids:
+  - problem_expansion
+  - problem_ownership_creation
+  - risk_perception_shaping
+  - urgency_calibration
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: R4-L1
+    title: Frequency, severity, consequence
+    summary: Three ways to make a problem matter.
+    insight_codes:
+    - INS-015
+    - INS-018
+  - id: R4-L2
+    title: The cost of doing nothing
+    summary: Quantify the gap between today and the future state.
+    insight_codes:
+    - INS-016
+    expert_ids:
+    - keenan
+  - id: R4-L3
+    title: Buyer-owned language
+    summary: Get the buyer to say why it matters, in their words.
+    insight_codes:
+    - INS-017
+    - INS-019
+    expert_ids:
+    - jeremy_miner
+  - id: R4-L4
+    title: 'Certification 1: discovery'
+    summary: A full mock discovery chat that quantifies the annual financial leak, with no pitching.
+    scenario_codes:
+    - CERT-01
+  marker: research
+  status: draft
+- code: R5
+  title: Qualifying for a real decision
+  outcome: Qualify every deal on MEDDPICC, plus its priority against other projects and the buyer's comfort with the status
+    quo.
+  skill_ids:
+  - decision_process_mapping
+  - economic_buyer_access
+  - priority_landscape_mapping
+  - desired_state_clarification
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: R5-L1
+    title: MEDDPICC, letter by letter
+    summary: Metrics, economic buyer, decision criteria, decision process, paper process, pain, champion, competition.
+    insight_codes:
+    - INS-023
+    - INS-024
+    - INS-057
+    expert_ids:
+    - john_mcmahon
+  - id: R5-L2
+    title: Priority and status quo
+    summary: Where this ranks against other projects, and how comfortable the buyer is doing nothing.
+    insight_codes:
+    - INS-020
+    - INS-021
+    - INS-022
+    - INS-025
+    - INS-026
+    - INS-027
+    objection_codes:
+    - OBJ-PRI-01
+    - OBJ-PRI-02
+    - OBJ-PRI-03
+    - OBJ-PRI-04
+    - OBJ-PRI-05
+    - OBJ-PRI-07
+    - OBJ-PRI-08
+    - OBJ-PRI-09
+    - OBJ-PRI-10
+    - OBJ-PRI-11
+    - OBJ-PRI-12
+    - OBJ-PRI-13
+    expert_ids:
+    - sandler
+  - id: R5-L3
+    title: 'Certification 2: qualification'
+    summary: Defend one deal on all 8 forecast questions with MEDDPICC complete. Passing opens R9.
+    scenario_codes:
+    - CERT-02
+  marker: filipe
+  status: draft
+- code: R6
+  title: Introducing the solution
+  outcome: Bridge from discovery, recap the problem, frame the outcome, map only relevant capabilities and confirm before
+    going on.
+  skill_ids:
+  - value_alignment
+  - tailored_value
+  - cognitive_simplicity
+  - solution_timing
+  features:
+  - L
+  - S
+  - RP
+  lessons:
+  - id: R6-L1
+    title: The six-part introduction
+    summary: Bridge, recap, outcome, positioning, capability map, micro-confirmation.
+    insight_codes:
+    - INS-030
+    - INS-034
+    - INS-036
+  - id: R6-L2
+    title: Avoid feature dumping
+    summary: Show less, linked to more of what the buyer said.
+    insight_codes:
+    - INS-028
+    - INS-029
+    - INS-031
+    objection_codes:
+    - OBJ-CONF-08
+  - id: R6-L3
+    title: 'Practice: demo to a champion and a sceptical CFO'
+    scenario_codes:
+    - RP-06
+    expert_ids:
+    - dixon_adamson
+    - keenan
+  marker: research
+  status: draft
+- code: R7
+  title: The objection library
+  outcome: Diagnose the root cause of price, competitor, authority, timing and status-quo objections, then answer under pressure.
+  skill_ids:
+  - objection_isolation
+  - objection_clarification
+  - objection_reframing
+  - conditional_commitment_testing
+  features:
+  - OH
+  - RP
+  - C
+  lessons:
+  - id: R7-L1
+    title: Find the root cause
+    summary: Isolate and clarify before you answer.
+    insight_codes:
+    - INS-042
+    - INS-044
+    - INS-048
+    objection_codes:
+    - OBJ-CONF-02
+    - OBJ-CONF-03
+    - OBJ-CONF-04
+    - OBJ-CONF-05
+    - OBJ-CONF-11
+    - OBJ-TRU-01
+    - OBJ-TRU-02
+    - OBJ-TRU-03
+    - OBJ-TRU-04
+    - OBJ-TRU-05
+    - OBJ-TRU-06
+  - id: R7-L2
+    title: Expert lenses on price
+    summary: The same price objection handled by Voss, Miner and Belfort.
+    insight_codes:
+    - INS-039
+    - INS-046
+    objection_codes:
+    - OBJ-ECON-01
+    - OBJ-ECON-02
+    - OBJ-ECON-03
+    - OBJ-ECON-04
+    - OBJ-ECON-05
+    - OBJ-ECON-06
+    - OBJ-ECON-07
+    - OBJ-ECON-08
+    - OBJ-ECON-09
+    - OBJ-ECON-10
+    - OBJ-ECON-11
+    - OBJ-ECON-12
+    - OBJ-ECON-13
+    - OBJ-ECON-14
+    - OBJ-ECON-15
+    scenario_codes:
+    - RP-05
+    expert_ids:
+    - chris_voss
+    - jeremy_miner
+    - jordan_belfort
+  - id: R7-L3
+    title: Status quo and competitors
+    insight_codes:
+    - INS-058
+    - INS-043
+    objection_codes:
+    - OBJ-SAFE-01
+    - OBJ-SAFE-02
+    - OBJ-SAFE-03
+    - OBJ-SAFE-04
+    - OBJ-SAFE-05
+    - OBJ-SAFE-06
+    - OBJ-SAFE-07
+    - OBJ-SAFE-08
+    - OBJ-SAFE-09
+    - OBJ-SAFE-10
+    - OBJ-SAFE-11
+    - OBJ-SAFE-12
+    - OBJ-SAFE-13
+    - OBJ-CMP-01
+    - OBJ-CMP-02
+    - OBJ-CMP-03
+    - OBJ-CMP-04
+    - OBJ-CMP-05
+    - OBJ-CMP-06
+    - OBJ-CMP-07
+    - OBJ-CMP-08
+    - OBJ-CMP-09
+    - OBJ-CMP-10
+    - OBJ-CMP-11
+    - OBJ-CMP-12
+    - OBJ-TRU-14
+    scenario_codes:
+    - RP-04
+    expert_ids:
+    - dixon_adamson
+    - sandler
+  marker: guess
+  status: draft
+- code: R8
+  title: Advancing to a decision
+  outcome: Move the buyer from 'this problem matters' to 'now is the time' with small commitments, and trade instead of discounting.
+  skill_ids:
+  - alignment_based_closing
+  - decision_readiness_testing
+  - price_framing
+  - progressive_commitment
+  features:
+  - L
+  - OH
+  - RP
+  lessons:
+  - id: R8-L1
+    title: Seven decision states
+    summary: Problem, impact, solution, value, risk, process, timing acceptance.
+    insight_codes:
+    - INS-049
+    - INS-050
+    - INS-052
+    objection_codes:
+    - OBJ-EFF-01
+    - OBJ-EFF-02
+    - OBJ-EFF-03
+    - OBJ-EFF-04
+    - OBJ-EFF-05
+    - OBJ-EFF-06
+    - OBJ-EFF-07
+    - OBJ-EFF-08
+    - OBJ-EFF-09
+    - OBJ-EFF-10
+    - OBJ-TRU-07
+    - OBJ-TRU-08
+    - OBJ-TRU-09
+    - OBJ-TRU-10
+    - OBJ-TRU-11
+    - OBJ-TRU-12
+    - OBJ-TRU-13
+    - OBJ-CONF-09
+    - OBJ-CONF-10
+    - OBJ-CONF-12
+    - OBJ-CONF-13
+  - id: R8-L2
+    title: Trade, don't discount
+    insight_codes:
+    - INS-046
+    objection_codes:
+    - OBJ-ECON-04
+    - OBJ-ECON-11
+    - OBJ-ECON-13
+    - OBJ-CMP-12
+    scenario_codes:
+    - RP-07
+    expert_ids:
+    - sandler
+    - anthony_iannarino
+  - id: R8-L3
+    title: 'Certification 3: objections'
+    summary: Price, authority, timing and risk objections without discounting.
+    scenario_codes:
+    - CERT-03
+  marker: research
+  status: draft
+- code: R9
+  title: Selling to buying groups
+  outcome: Map the buying group, find mobilizers, test and arm a champion, reach the economic buyer, tell one story to many
+    stakeholders, handle opponents and run a mutual plan to signature.
+  skill_ids:
+  - stakeholder_mapping
+  - champion_testing
+  - economic_buyer_access
+  - opponent_handling
+  - internal_buy_in_preparation
+  - mutual_plan
+  features:
+  - L
+  - RP
+  - C
+  lessons:
+  - id: R9-L1
+    title: Why deals die without consensus
+    insight_codes:
+    - INS-084
+    expert_ids:
+    - dixon_adamson
+  - id: R9-L2
+    title: Mapping the buying group
+    insight_codes:
+    - INS-074
+    - INS-082
+    - INS-079
+    expert_ids:
+    - miller_heiman
+    - john_mcmahon
+  - id: R9-L3
+    title: Finding mobilizers
+    insight_codes:
+    - INS-053
+    objection_codes:
+    - OBJ-AUT-01
+    - OBJ-AUT-04
+    - OBJ-AUT-10
+    scenario_codes:
+    - BG-01
+    expert_ids:
+    - dixon_adamson
+  - id: R9-L4
+    title: Testing and arming a champion
+    insight_codes:
+    - INS-075
+    - INS-057
+    objection_codes:
+    - OBJ-AUT-13
+    scenario_codes:
+    - BG-02
+    - BG-06
+    expert_ids:
+    - john_mcmahon
+  - id: R9-L5
+    title: Getting to the economic buyer
+    insight_codes:
+    - INS-076
+    objection_codes:
+    - OBJ-AUT-02
+    - OBJ-AUT-05
+    - OBJ-AUT-12
+    scenario_codes:
+    - BG-03
+    expert_ids:
+    - ian_altman
+    - anthony_iannarino
+  - id: R9-L6
+    title: One story for many stakeholders
+    insight_codes:
+    - INS-077
+    - INS-078
+    objection_codes:
+    - OBJ-AUT-03
+    - OBJ-AUT-14
+    scenario_codes:
+    - BG-04
+    expert_ids:
+    - jill_konrath
+    - keenan
+  - id: R9-L7
+    title: Handling opponents and the status quo
+    insight_codes:
+    - INS-083
+    objection_codes:
+    - OBJ-AUT-09
+    - OBJ-AUT-11
+    - OBJ-AUT-15
+    scenario_codes:
+    - BG-05
+    expert_ids:
+    - chris_voss
+    - sandler
+  - id: R9-L8
+    title: Mutual plan to signature
+    insight_codes:
+    - INS-080
+    - INS-081
+    - INS-085
+    objection_codes:
+    - OBJ-AUT-06
+    - OBJ-AUT-07
+    - OBJ-AUT-08
+    expert_ids:
+    - anthony_iannarino
+    - john_mcmahon
+  marker: research
+  status: draft
+- code: R10
+  title: Keep, grow and get referrals
+  outcome: Run check-ins, spot upsells and ask for referrals.
+  skill_ids:
+  - implementation_confidence_building
+  - next_step_conversion
+  features:
+  - L
+  - S
+  lessons:
+  - id: R10-L1
+    title: Check-ins that build confidence
+    insight_codes:
+    - INS-051
+  - id: R10-L2
+    title: Spotting the upsell
+  - id: R10-L3
+    title: Asking for referrals
+    expert_ids:
+    - aaron_ross
+  marker: guess
+  status: draft
+- code: R11
+  title: Our team playbook
+  outcome: Use and improve the team's shared scripts and talk tracks.
+  skill_ids:
+  - objection_detection
+  features:
+  - S
+  - OH
+  lessons:
+  - id: R11-L1
+    title: Using the shared playbook
+  - id: R11-L2
+    title: Adding what wins
+  marker: guess
+  status: draft
+- code: R12
+  title: Team practice rounds
+  outcome: Role-play with teammates and give each other structured feedback.
+  skill_ids:
+  - response_adaptation
+  features:
+  - RP
+  - C
+  lessons:
+  - id: R12-L1
+    title: Peer role-play rounds
+  - id: R12-L2
+    title: Giving structured feedback
+  marker: guess
+  status: draft
+- code: R13
+  title: Listening and delivery under pressure
+  outcome: Read priorities and patterns in what the buyer says, adapt in real time, and stay calm and certain when challenged.
+  skill_ids:
+  - meaning_extraction
+  - priority_detection
+  - response_adaptation
+  - emotional_regulation_tone
+  - tonal_certainty
+  features:
+  - L
+  - RP
+  - C
+  lessons:
+  - id: R13-L1
+    title: Hearing what matters most
+    insight_codes:
+    - INS-014
+    - INS-009
+    expert_ids:
+    - chris_voss
+  - id: R13-L2
+    title: Staying calm when challenged
+    insight_codes:
+    - INS-047
+    - INS-040
+    expert_ids:
+    - jordan_belfort
+    - chris_voss
+  marker: research
+  status: draft
+- code: R14
+  title: Leading with insight
+  outcome: Deliver an insight-led pitch in chat that reframes a buyer assumption and ties it to their quantified gap.
+  skill_ids:
+  - differentiation_framing
+  - risk_perception_shaping
+  - tailored_value
+  features:
+  - L
+  - RP
+  - C
+  lessons:
+  - id: R14-L1
+    title: Building a commercial insight
+    insight_codes:
+    - INS-032
+    - INS-033
+    expert_ids:
+    - dixon_adamson
+  - id: R14-L2
+    title: Reframe and tie to the gap
+    insight_codes:
+    - INS-056
+    - INS-035
+    - INS-038
+    - INS-037
+    expert_ids:
+    - dixon_adamson
+    - keenan
+  - id: R14-L3
+    title: 'Certification 5: commercial insight'
+    scenario_codes:
+    - CERT-05
+  marker: research
+  status: draft

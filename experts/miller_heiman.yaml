@@ -1,0 +1,37 @@
+id: miller_heiman
+name: Robert Miller and Stephen Heiman
+known_for: Strategic Selling; buying influences in complex sales
+approach_summary: 'Every complex sale has several buying influences: economic, user, technical and coach. Map each
+  one, find what each wants to win, and cover them all.'
+signature_methods:
+- Economic, user, technical and coach buying influences
+- Red flags and leverage from strength
+- Win-results for each influence
+sources:
+- kind: book
+  title: Strategic Selling
+- kind: book
+  title: Conceptual Selling
+approaches:
+- topic_type: skill
+  topic_id: stakeholder_mapping
+  approach: List every buying influence, their role and how they personally win, and flag anyone you have not met.
+  sample_phrases:
+  - Who will use this day to day, and who signs off on security?
+  contrasts_with:
+  - dixon_adamson
+  - john_mcmahon
+- topic_type: meddpicc_element
+  topic_id: economic_buyer
+  approach: The economic buyer gives final approval and focuses on return and risk; meet them early.
+  contrasts_with:
+  - john_mcmahon
+- topic_type: friction
+  topic_id: AUT
+  approach: A technical buyer can block but rarely approves; address their criteria without mistaking them for the
+    decider.
+  contrasts_with:
+  - ian_altman
+  - sandler
+marker: research
+status: review

@@ -1,0 +1,41 @@
+id: jordan_belfort
+name: Jordan Belfort
+known_for: Straight Line Persuasion; tonality and certainty
+approach_summary: Keep the conversation on a straight line to a decision. Transfer certainty about the product,
+  you and your company, and treat objections as signs that certainty is still too low.
+signature_methods:
+- The three tens (product, salesperson, company)
+- Tonality
+- Looping back through certainty
+sources:
+- kind: book
+  title: Way of the Wolf
+approaches:
+- topic_type: skill
+  topic_id: decision_readiness_testing
+  approach: Check the buyer's certainty on each of the three tens; anything below ten is an unspoken doubt to raise.
+  sample_phrases:
+  - On a scale of one to ten, how sure are you this solves the problem?
+  contrasts_with:
+  - sandler
+  - john_mcmahon
+- topic_type: skill
+  topic_id: objection_reframing
+  approach: Most objections are smokescreens for low certainty. Acknowledge, loop back to the value, and raise certainty.
+  contrasts_with:
+  - jeremy_miner
+  - chris_voss
+- topic_type: skill
+  topic_id: tonal_certainty
+  approach: Tone carries more than words; sound certain, especially on price.
+  contrasts_with:
+  - jeremy_miner
+- topic_type: friction
+  topic_id: ECON
+  approach: Loop back through the value until certainty outweighs the price.
+  contrasts_with:
+  - jeremy_miner
+  - alex_hormozi
+  - sandler
+marker: research
+status: review

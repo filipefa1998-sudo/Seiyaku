@@ -1,0 +1,170 @@
+# Seiyaku curriculum: Sales org track. Generated from the Curriculum Map doc.
+# marker: research = from Filipe's research, filipe = confirmed by Filipe, guess = not yet confirmed.
+track: org
+title: Sales org
+certification_level: proficient
+modules:
+- code: O1
+  title: Stages defined by buyer evidence
+  outcome: Write entry and exit criteria for each stage based on what the buyer has said or done, with MEDDPICC as the default
+    method.
+  skill_ids:
+  - stage_integrity
+  features:
+  - L
+  - S
+  lessons:
+  - id: O1-L1
+    title: Entry and exit criteria
+  - id: O1-L2
+    title: Choosing a method
+    summary: MEDDPICC by default, or another of the 15 methods.
+    expert_ids:
+    - john_mcmahon
+    - sandler
+    - neil_rackham
+    - dixon_adamson
+  marker: filipe
+  status: draft
+- code: O2
+  title: Bring your own content
+  outcome: Load the company's product, ideal customer and real objections into Seiyaku.
+  features:
+  - S
+  - OH
+  lessons:
+  - id: O2-L1
+    title: Product and ideal customer
+  - id: O2-L2
+    title: Your real objections
+  marker: guess
+  status: draft
+- code: O3
+  title: Designing onboarding and ramp
+  outcome: Build a ramp plan that assigns tracks by role, and track ramp time as a trend.
+  features:
+  - L
+  - S
+  lessons:
+  - id: O3-L1
+    title: Assigning tracks by role
+  - id: O3-L2
+    title: Measuring ramp time
+  marker: guess
+  status: draft
+- code: O4
+  title: Certification standards
+  outcome: Run the 5 rep and 3 manager certifications, and tie deal size, forecast and discount authority to them.
+  features:
+  - RP
+  - C
+  lessons:
+  - id: O4-L1
+    title: The certification path
+  - id: O4-L2
+    title: Authority by certification level
+  marker: research
+  status: draft
+- code: O5
+  title: Process governance
+  outcome: Enforce stage criteria and required deal data with allowed variation, and turn breaches into coaching triggers.
+  features:
+  - S
+  - OH
+  - C
+  lessons:
+  - id: O5-L1
+    title: Stage criteria with tolerance
+  - id: O5-L2
+    title: Breaches become coaching
+  marker: research
+  status: draft
+- code: O6
+  title: Measuring what predicts revenue
+  outcome: Track leading indicators over lagging ones across 7 decision dashboards.
+  features:
+  - L
+  - C
+  lessons:
+  - id: O6-L1
+    title: Leading versus lagging
+  - id: O6-L2
+    title: Seven decision dashboards
+  marker: research
+  status: draft
+- code: O7
+  title: Revenue that doesn't depend on heroes
+  outcome: Answer 'if our top 2 reps left, would revenue collapse?' using rep variance, skill gaps and process adherence.
+  features:
+  - L
+  - C
+  lessons:
+  - id: O7-L1
+    title: The hero test
+  - id: O7-L2
+    title: Closing skill gaps across the team
+  marker: research
+  status: draft
+- code: O8
+  title: Where to push first
+  outcome: Rank the revenue levers and fix the biggest constraint first.
+  features:
+  - L
+  lessons:
+  - id: O8-L1
+    title: The revenue levers
+  - id: O8-L2
+    title: Constraint first
+  marker: research
+  status: draft
+- code: O9
+  title: Measuring manager effectiveness
+  outcome: Score managers on coaching frequency and impact, pipeline inspection rigour and rep improvement speed.
+  features:
+  - L
+  - C
+  lessons:
+  - id: O9-L1
+    title: Manager signals
+  - id: O9-L2
+    title: Coaching impact
+  marker: research
+  status: draft
+- code: O10
+  title: Scaling from 2 to 50 reps
+  outcome: Know when to specialise roles, segment, rebalance territories and hire, from capacity signals.
+  features:
+  - L
+  lessons:
+  - id: O10-L1
+    title: Capacity signals
+  - id: O10-L2
+    title: When to specialise and hire
+  marker: research
+  status: draft
+- code: O11
+  title: Handoffs across teams
+  outcome: Align sales with marketing and customer success on leads and handovers.
+  features:
+  - L
+  - S
+  lessons:
+  - id: O11-L1
+    title: Marketing to sales
+  - id: O11-L2
+    title: Sales to customer success
+  marker: guess
+  status: draft
+- code: O12
+  title: From founder-led sales to a system
+  outcome: Move the founder through 4 stages until most deals close without them.
+  features:
+  - L
+  - S
+  lessons:
+  - id: O12-L1
+    title: Hero seller to player-coach
+  - id: O12-L2
+    title: Revenue architect to governance authority
+  marker: research
+  status: draft

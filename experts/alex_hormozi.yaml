@@ -1,0 +1,38 @@
+id: alex_hormozi
+name: Alex Hormozi
+known_for: $100M Offers and $100M Leads; offer engineering
+approach_summary: 'Fix the offer, not the pitch. Stack value and reverse risk until the offer is hard to refuse,
+  and generate leads through the core four: warm outreach, cold outreach, content and paid ads.'
+signature_methods:
+- Value equation
+- Guarantees and risk reversal
+- Core four lead channels
+- Closing by overcoming the real reason
+sources:
+- kind: book
+  title: $100M Offers
+- kind: book
+  title: $100M Leads
+approaches:
+- topic_type: friction
+  topic_id: ECON
+  approach: Price objections mean the value is not clear. Increase perceived value and reduce risk rather than discounting.
+  contrasts_with:
+  - jordan_belfort
+  - jeremy_miner
+  - sandler
+- topic_type: friction
+  topic_id: CONF
+  approach: Reverse the risk with a guarantee, a staged rollout or proof, so saying yes feels safe.
+  sample_phrases:
+  - If you do not see the result in 60 days, we keep working at no cost.
+  contrasts_with:
+  - dixon_adamson
+- topic_type: skill
+  topic_id: account_targeting
+  approach: Work warm sources first; trust transfers from people who already know you.
+  contrasts_with:
+  - aaron_ross
+  - jeb_blount
+marker: research
+status: review

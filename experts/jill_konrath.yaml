@@ -1,0 +1,38 @@
+id: jill_konrath
+name: Jill Konrath
+known_for: SNAP Selling and Agile Selling; selling to crazy-busy buyers
+approach_summary: Buyers are overwhelmed. Keep it simple, be invaluable, stay aligned with their priorities, and
+  raise priorities they did not know they had.
+signature_methods:
+- 'SNAP: Simple, iNvaluable, Aligned, Priority'
+- Trigger events
+- Value-based messaging for busy buyers
+sources:
+- kind: book
+  title: SNAP Selling
+- kind: book
+  title: Agile Selling
+- kind: book
+  title: Selling to Big Companies
+approaches:
+- topic_type: skill
+  topic_id: written_outreach
+  approach: Make every message simple and relevant to a current priority. If it takes effort to understand, it gets
+    deleted.
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Lead with the outcome the buyer cares about, tied to a trigger event.
+  contrasts_with:
+  - jeb_blount
+- topic_type: friction
+  topic_id: PRI
+  approach: When a buyer is too busy, align with a priority they already have instead of adding a new one.
+  sample_phrases:
+  - Given that you are focused on growth this quarter, is onboarding speed part of that?
+  contrasts_with:
+  - jeb_blount
+  - jeremy_miner
+marker: research
+status: review

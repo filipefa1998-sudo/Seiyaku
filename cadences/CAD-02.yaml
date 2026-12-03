@@ -1,0 +1,96 @@
+code: CAD-02
+name: Email-led prospecting cadence (21 days)
+audience: Teams that rarely call, technical or senior buyers, remote-first teams
+length_days: 21
+expert_ids:
+- aaron_ross
+- josh_braun
+- trish_bertuzzi
+- dixon_adamson
+- jeremy_miner
+- jeb_blount
+rules:
+- Any reply ends the cadence.
+- Email under 90 words; observation, problem, proof, one ask; no links in E1; never attach pricing.
+- Every follow-up has a date, a channel and a reason; never "just checking in".
+- Video and voice notes are delivered as written scripts in Seiyaku (text-only app).
+- Honest opt-out on every email; no LinkedIn automation tools.
+steps:
+- order: 1
+  day: 1
+  channel: email
+  purpose: E1, persona message, observation to problem to proof to one ask.
+  template:
+    subject: "{company} {trigger_word}"
+    body: "{first_name}, noticed {observation}. When that happens, teams tell us {problem} becomes a hidden bottleneck. {proof_point}. Worth comparing how your current process handles that?"
+    variables: [company, trigger_word, first_name, observation, problem, proof_point]
+  expert_id: trish_bertuzzi
+- order: 2
+  day: 1
+  channel: linkedin
+  purpose: Connection request, no pitch.
+  expert_id: trish_bertuzzi
+- order: 3
+  day: 3
+  channel: email
+  purpose: E2, one-line bump in the same thread with a new insight.
+  expert_id: dixon_adamson
+- order: 4
+  day: 5
+  channel: linkedin
+  purpose: Message asking about their current priority.
+  expert_id: jeremy_miner
+- order: 5
+  day: 7
+  channel: email
+  purpose: E3, proof through a short FlowDesk customer story.
+  expert_id: josh_braun
+- order: 6
+  day: 9
+  channel: call
+  purpose: One call (voicemail if no answer) to get the emails opened.
+  expert_id: jeb_blount
+- order: 7
+  day: 10
+  channel: email
+  purpose: 60-second personal video email script showing their site or post.
+  expert_id: josh_braun
+- order: 8
+  day: 12
+  channel: email
+  purpose: E4, "don't switch, compare" benchmark.
+  template:
+    subject: don't switch, compare
+    body: "Rather than asking you to replace a provider that's working, benchmark us against your current process on the measures your team cares about. If there's no meaningful advantage, there's no reason to change. Open to seeing what that benchmark looks like?"
+    variables: []
+  expert_id: dixon_adamson
+- order: 9
+  day: 14
+  channel: linkedin
+  purpose: Voice note script, the pain question in their words.
+  expert_id: jeremy_miner
+- order: 10
+  day: 17
+  channel: email
+  purpose: E5 to an executive, referral to the right owner.
+  template:
+    subject: who owns {area}
+    body: "{first_name}, I'm trying to reach whoever owns {area} at {company}. Could you point me to the right person? Happy to keep it short for them."
+    variables: [first_name, area, company]
+  expert_id: aaron_ross
+- order: 11
+  day: 19
+  channel: linkedin
+  purpose: Comment on one of their posts; stay visible without asking.
+  expert_id: trish_bertuzzi
+- order: 12
+  day: 21
+  channel: email
+  purpose: E6 breakup.
+  template:
+    subject: close the loop
+    body: "{first_name}, I haven't been able to connect, so I'll close the loop for now. If {problem} becomes a priority, I'm happy to compare notes. If someone else owns this, I'd appreciate a pointer."
+    variables: [first_name, problem]
+  expert_id: josh_braun
+marker: guess
+status: draft

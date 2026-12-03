@@ -1,0 +1,25 @@
+id: farrokh_cegelski
+name: Armand Farrokh and Nick Cegelski
+known_for: Cold Calling Sucks (And That's Why It Works); 30 Minutes to President's Club
+approach_summary: Be honest that it is a cold call, earn 30 seconds with a permission-based opener, and handle objections
+  with tested talk tracks.
+signature_methods:
+- Permission-based opener
+- Problem proposition
+- Objection talk tracks
+sources:
+- kind: book
+  title: Cold Calling Sucks (And That's Why It Works)
+- kind: podcast
+  title: 30 Minutes to President's Club
+approaches:
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Admit it is a cold call and ask for 30 seconds; honesty lowers the guard.
+  sample_phrases:
+  - It is a cold call. Can I tell you why I called and you decide if we keep talking?
+  contrasts_with:
+  - jeb_blount
+  - art_sobczak
+marker: research
+status: review

@@ -1,0 +1,60 @@
+id: dixon_adamson
+name: Matthew Dixon and Brent Adamson
+known_for: The Challenger Sale and The Challenger Customer
+approach_summary: Teach, tailor and take control. Lead with a commercial insight that reframes how the buyer sees
+  their business, tailor it to each stakeholder, and find the Mobilizers who can drive consensus.
+signature_methods:
+- Commercial insight and reframe
+- Teach, tailor, take control
+- Mobilizers versus Talkers and Blockers
+- Constructive tension
+- Commercial coaching of the buying process
+sources:
+- kind: book
+  title: The Challenger Sale
+- kind: book
+  title: The Challenger Customer
+- kind: book
+  title: The JOLT Effect
+approaches:
+- topic_type: stage
+  topic_id: discovery
+  approach: Do not just ask what the buyer needs; teach them something new about their business that changes what
+    they think they need.
+  sample_phrases:
+  - Most teams think the problem is lead volume. What we see is that deals stall after the handoff.
+  contrasts_with:
+  - neil_rackham
+  - jeremy_miner
+  - keenan
+- topic_type: skill
+  topic_id: champion_testing
+  approach: Test contacts with an insight. Mobilizers push back with healthy skepticism and can make introductions;
+    Talkers are friendly but cannot drive change.
+  sample_phrases:
+  - Who else would need to see this for it to move?
+  contrasts_with:
+  - john_mcmahon
+  - miller_heiman
+- topic_type: skill
+  topic_id: stakeholder_mapping
+  approach: Tailor the insight to each member of the buying group and equip the Mobilizer to build consensus.
+  contrasts_with:
+  - miller_heiman
+  - john_mcmahon
+- topic_type: friction
+  topic_id: SAFE
+  approach: Make the status quo feel risky with a reframe, then lower the risk of change.
+  sample_phrases:
+  - You do not need to switch anything. Compare against what you have now on the measures your team cares about.
+  contrasts_with:
+  - sandler
+  - jeremy_miner
+- topic_type: stage
+  topic_id: closing
+  approach: 'Take control of the buying process: coach the buyer on how to buy, including steps they do not know.'
+  contrasts_with:
+  - sandler
+  - jordan_belfort
+marker: research
+status: review

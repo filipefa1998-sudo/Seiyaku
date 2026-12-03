@@ -1,0 +1,19 @@
+id: art_sobczak
+name: Art Sobczak
+known_for: Smart Calling
+approach_summary: Research just enough to make each call relevant, and open with a reason that matters to the prospect.
+signature_methods:
+- Smart calling research
+- Relevant opening statement
+sources:
+- kind: book
+  title: Smart Calling
+approaches:
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Open with a researched, relevant reason instead of a generic script.
+  contrasts_with:
+  - jeb_blount
+  - farrokh_cegelski
+marker: research
+status: review

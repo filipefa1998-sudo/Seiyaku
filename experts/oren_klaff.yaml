@@ -1,0 +1,21 @@
+id: oren_klaff
+name: Oren Klaff
+known_for: Pitch Anything; frame control
+approach_summary: Whoever holds the frame controls the pitch. Keep status, create intrigue and make the buyer qualify
+  for you.
+signature_methods:
+- Frame control
+- Prizing
+- Intrigue
+sources:
+- kind: book
+  title: Pitch Anything
+approaches:
+- topic_type: skill
+  topic_id: value_alignment
+  approach: 'Hold the frame: present as the prize and make the buyer show they are a fit.'
+  contrasts_with:
+  - dixon_adamson
+  - ian_altman
+marker: research
+status: review

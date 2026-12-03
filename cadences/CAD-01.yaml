@@ -1,0 +1,136 @@
+code: CAD-01
+name: Phone-led prospecting cadence (21 days)
+audience: Reps prospecting buyers who answer the phone; default cadence for new reps
+length_days: 21
+expert_ids:
+- jeb_blount
+- aaron_ross
+- sandler
+- dixon_adamson
+- jeremy_miner
+- josh_braun
+rules:
+- Any reply or live two-way conversation ends the cadence.
+- Every follow-up has a date, a channel and a reason; never "just checking in".
+- Open a call in under 15 seconds, ask one question, then stop talking; ask for a specific day and time.
+- Voicemail under 25 seconds, name and number twice, matching email the same day.
+- Email under 90 words; observation, problem, proof, one ask; no links in E1; never attach pricing.
+- After the breakup, a known renewal date re-enters 120 days before renewal; everyone else goes to a dated 90-day nurture.
+- Change one variable at a time; judge after at least 100 sends or 50 dials.
+- Dial by hand; honest opt-out on every email; no LinkedIn automation tools.
+steps:
+- order: 1
+  day: 1
+  channel: call
+  purpose: Reason plus hypothesis with a persona opener (C insight, D risk or G new leader); ask for a specific meeting time.
+  expert_id: jeb_blount
+  drill_scenario_code: RP-02
+- order: 2
+  day: 1
+  channel: voicemail
+  purpose: Get E1 opened.
+  template:
+    body: "Hi {first_name}, {rep_name} with FlowDesk, {rep_phone}. I had a quick question about how you {problem_area}. I'll send a short email with the subject '{subject_line}'. Again, {rep_name}, {rep_phone}."
+    variables: [first_name, rep_name, rep_phone, problem_area, subject_line]
+  expert_id: jeb_blount
+- order: 3
+  day: 1
+  channel: email
+  purpose: E1, observation to problem to proof to one ask.
+  template:
+    subject: "{company} {trigger_word}"
+    body: "{first_name}, noticed {observation}. When that happens, teams tell us {problem} becomes a hidden bottleneck. {proof_point}. Worth comparing how your current process handles that?"
+    variables: [company, trigger_word, first_name, observation, problem, proof_point]
+  expert_id: trish_bertuzzi
+- order: 4
+  day: 1
+  channel: linkedin
+  purpose: Connection request under 200 characters, no pitch; reference a post, new role or growth.
+  expert_id: trish_bertuzzi
+- order: 5
+  day: 3
+  channel: call
+  purpose: L call-back on the email and voicemail.
+  expert_id: jeb_blount
+- order: 6
+  day: 3
+  channel: email
+  purpose: E2, short bump in the same thread with one new detail.
+  expert_id: jeb_blount
+- order: 7
+  day: 5
+  channel: call
+  purpose: Useful insight with E curious or F 3-step opener.
+  expert_id: jeremy_miner
+- order: 8
+  day: 5
+  channel: voicemail
+  purpose: Point to E3.
+  expert_id: jeb_blount
+- order: 9
+  day: 5
+  channel: email
+  purpose: E3, one insight that reframes the problem.
+  expert_id: dixon_adamson
+- order: 10
+  day: 7
+  channel: linkedin
+  purpose: Message asking about their current priority.
+  expert_id: jeremy_miner
+- order: 11
+  day: 10
+  channel: call
+  purpose: J service-first; proof or customer story.
+  expert_id: keenan
+- order: 12
+  day: 10
+  channel: voicemail
+  purpose: Point to E4.
+  expert_id: jeb_blount
+- order: 13
+  day: 10
+  channel: email
+  purpose: E4, short FlowDesk customer story.
+  expert_id: jeb_blount
+- order: 14
+  day: 12
+  channel: linkedin
+  purpose: Voice note, the pain question in their words.
+  expert_id: jeremy_miner
+- order: 15
+  day: 14
+  channel: call
+  purpose: Impact and benchmark, "don't switch, compare".
+  expert_id: dixon_adamson
+  drill_scenario_code: RP-02
+- order: 16
+  day: 14
+  channel: email
+  purpose: E5, the benchmark offer.
+  template:
+    subject: don't switch, compare
+    body: "Rather than asking you to replace a provider that's working, benchmark us against your current process on the measures your team cares about. If there's no meaningful advantage, there's no reason to change. Open to seeing what that benchmark looks like?"
+    variables: []
+  expert_id: dixon_adamson
+- order: 17
+  day: 17
+  channel: call
+  purpose: I negative reverse, "you've probably got it handled".
+  expert_id: sandler
+  drill_scenario_code: RP-02
+- order: 18
+  day: 21
+  channel: voicemail
+  purpose: Breakup voicemail, close the loop.
+  expert_id: sandler
+- order: 19
+  day: 21
+  channel: email
+  purpose: E6 breakup.
+  template:
+    subject: close the loop
+    body: "{first_name}, I haven't been able to connect, so I'll close the loop for now. If {problem} becomes a priority, I'm happy to compare notes. If someone else owns this, I'd appreciate a pointer."
+    variables: [first_name, problem]
+  expert_id: josh_braun
+marker: research
+status: draft

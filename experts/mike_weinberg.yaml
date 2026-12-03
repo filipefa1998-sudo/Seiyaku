@@ -1,0 +1,36 @@
+id: mike_weinberg
+name: Mike Weinberg
+known_for: New Sales. Simplified.; proactive new business development
+approach_summary: Pick target accounts, build a sharp sales story about the client's problems, and go after new
+  business proactively. Simple beats clever.
+signature_methods:
+- Strategically selected target accounts
+- The sales story
+- Power statements
+- Calendar discipline for new business
+sources:
+- kind: book
+  title: New Sales. Simplified.
+- kind: book
+  title: Sales Management. Simplified.
+approaches:
+- topic_type: skill
+  topic_id: account_targeting
+  approach: Choose a finite, realistic list of target accounts and work it deliberately.
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Open with a power statement about the client's problems and outcomes, not the product.
+  sample_phrases:
+  - We help operations leaders who are frustrated by handoffs that slip and clients who wait too long.
+  contrasts_with:
+  - jeb_blount
+  - sandler
+- topic_type: stage
+  topic_id: discovery
+  approach: Be the one asking questions; a sales call is a dialogue about their issues, not a presentation.
+  contrasts_with:
+  - dixon_adamson
+marker: research
+status: review

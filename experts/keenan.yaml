@@ -1,0 +1,36 @@
+id: keenan
+name: Keenan
+known_for: Gap Selling; selling the gap between current and future state
+approach_summary: Sell the gap, not the product. Diagnose the current state in detail, define the future state,
+  and make the gap and its cost concrete.
+signature_methods:
+- Current state, future state, gap
+- Problem identification chart
+- Root cause before solution
+sources:
+- kind: book
+  title: Gap Selling
+approaches:
+- topic_type: skill
+  topic_id: problem_expansion
+  approach: Get specific facts about the current state, find the root cause, then quantify the gap to the future
+    state.
+  sample_phrases:
+  - Walk me through what happens today when a deal closes.
+  - What would it need to look like for this to be fixed?
+  contrasts_with:
+  - neil_rackham
+  - dixon_adamson
+- topic_type: skill
+  topic_id: desired_state_clarification
+  approach: Make the buyer define the future state in their own terms so the gap is theirs.
+  contrasts_with:
+  - jeremy_miner
+- topic_type: friction
+  topic_id: ECON
+  approach: Price is only an objection when the gap is not big enough. Go back and grow the gap.
+  contrasts_with:
+  - alex_hormozi
+  - jordan_belfort
+marker: research
+status: review

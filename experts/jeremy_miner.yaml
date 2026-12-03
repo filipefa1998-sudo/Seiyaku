@@ -1,0 +1,52 @@
+id: jeremy_miner
+name: Jeremy Miner
+known_for: NEPQ (Neuro-Emotional Persuasion Questioning)
+approach_summary: Stay detached and curious. Ask questions in a calm, neutral tone so buyers persuade themselves,
+  and handle objections by questioning them rather than answering.
+signature_methods:
+- Connecting, situation, problem awareness, solution awareness and consequence questions
+- Commitment questions
+- Neutral, curious tonality
+- Clarifying objections with questions
+sources:
+- kind: video
+  title: Jeremy Miner (7th Level) training and podcasts
+approaches:
+- topic_type: skill
+  topic_id: problem_expansion
+  approach: Ask consequence questions so the buyer feels the cost of staying the same, in their own words.
+  sample_phrases:
+  - What happens if nothing changes over the next year?
+  - How has that been affecting you personally?
+  contrasts_with:
+  - neil_rackham
+  - keenan
+- topic_type: skill
+  topic_id: objection_clarification
+  approach: Never argue with an objection. Ask a question about it so the buyer explains, and often answers, their
+    own concern.
+  sample_phrases:
+  - When you say it is too expensive, what do you mean by that?
+  contrasts_with:
+  - jordan_belfort
+  - jeb_blount
+  - chris_voss
+- topic_type: friction
+  topic_id: ECON
+  approach: Question the price objection rather than defend the price.
+  sample_phrases:
+  - Compared to what?
+  - What were you expecting to invest to fix this?
+  contrasts_with:
+  - jordan_belfort
+  - alex_hormozi
+- topic_type: stage
+  topic_id: opening
+  approach: Lower pressure from the first sentence; sound like you are not sure it is a fit.
+  sample_phrases:
+  - I am not sure if we can even help, would it be OK if I asked a few questions?
+  contrasts_with:
+  - jeb_blount
+  - jordan_belfort
+marker: research
+status: review

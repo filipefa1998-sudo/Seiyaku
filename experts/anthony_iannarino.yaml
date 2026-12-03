@@ -1,0 +1,38 @@
+id: anthony_iannarino
+name: Anthony Iannarino
+known_for: The Only Sales Guide You'll Ever Need; Eat Their Lunch; commitment-based selling
+approach_summary: Every deal moves through a series of commitments. Create value in every conversation, act as a
+  trusted adviser, and ask for the next commitment.
+signature_methods:
+- The ten commitments
+- Level 4 value creation
+- Displacing competitors
+sources:
+- kind: book
+  title: The Only Sales Guide You'll Ever Need
+- kind: book
+  title: Eat Their Lunch
+- kind: book
+  title: The Lost Art of Closing
+approaches:
+- topic_type: skill
+  topic_id: progressive_commitment
+  approach: Ask for the commitment the buyer needs to make next (time, explore, change, collaborate, build consensus),
+    not just the final yes.
+  sample_phrases:
+  - Would you be open to bringing your operations lead into the next conversation?
+  contrasts_with:
+  - zig_ziglar
+  - jordan_belfort
+- topic_type: friction
+  topic_id: CMP
+  approach: To displace a competitor, create more value than they do; do not attack them.
+  contrasts_with:
+  - dixon_adamson
+- topic_type: skill
+  topic_id: next_step_conversion
+  approach: End every meeting with a specific next commitment on the calendar.
+  contrasts_with:
+  - neil_rackham
+marker: research
+status: review

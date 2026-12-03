@@ -1,0 +1,46 @@
+id: chris_voss
+name: Chris Voss
+known_for: Never Split the Difference; tactical empathy from hostage negotiation
+approach_summary: People need to feel understood and in control before they agree. Use labels, mirrors and calibrated
+  how and what questions, and ask no-oriented questions that are easy to answer.
+signature_methods:
+- Labeling emotions
+- Mirroring
+- Calibrated questions
+- No-oriented questions
+- Accusation audit
+sources:
+- kind: book
+  title: Never Split the Difference
+approaches:
+- topic_type: skill
+  topic_id: objection_clarification
+  approach: Label the emotion behind the objection, then ask a calibrated question.
+  sample_phrases:
+  - It sounds like you have been burned by a vendor before.
+  - How am I supposed to make that work?
+  contrasts_with:
+  - jeremy_miner
+  - jordan_belfort
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Ask a no-oriented question; saying no feels safe and keeps them talking.
+  sample_phrases:
+  - Is it a bad idea to take 30 seconds to explain why I called?
+  contrasts_with:
+  - jeb_blount
+- topic_type: friction
+  topic_id: ECON
+  approach: 'Run an accusation audit before price: name the negatives they are thinking before they say them.'
+  sample_phrases:
+  - You are probably going to think this is expensive.
+  contrasts_with:
+  - sandler
+  - alex_hormozi
+- topic_type: friction
+  topic_id: TRU
+  approach: Mirror the last few words to show you are listening and draw out more.
+  contrasts_with:
+  - jordan_belfort
+marker: research
+status: review

@@ -1,0 +1,17 @@
+id: ken_blanchard
+name: Ken Blanchard
+known_for: Raving Fans; customer service as growth
+approach_summary: Deliver an experience that turns customers into fans who refer others.
+signature_methods:
+- Raving Fans
+sources:
+- kind: book
+  title: Raving Fans
+approaches:
+- topic_type: stage
+  topic_id: next_step
+  approach: Follow up with value after the sale; service creates referrals.
+  contrasts_with:
+  - jeb_blount
+marker: research
+status: review

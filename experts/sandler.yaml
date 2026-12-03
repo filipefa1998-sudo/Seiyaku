@@ -1,0 +1,57 @@
+id: sandler
+name: David Sandler (Sandler Selling System)
+known_for: The Sandler Selling System; up-front contracts and disqualifying early
+approach_summary: Keep pressure low and control high through mutual agreements. Set an up-front contract for every
+  meeting, find pain before talking budget, and disqualify early. A fast no is better than a slow maybe.
+signature_methods:
+- Up-front contract
+- Pain funnel
+- Negative reverse selling
+- Budget and decision steps before presenting
+- No-close close
+sources:
+- kind: book
+  title: You Can't Teach a Kid to Ride a Bike at a Seminar
+- kind: book
+  title: The Sandler Rules
+approaches:
+- topic_type: stage
+  topic_id: opening
+  approach: 'Open with an up-front contract: time, purpose, both agendas, and permission for either side to say
+    no.'
+  sample_phrases:
+  - We have 30 minutes. If it is not a fit, are you OK telling me so? And if it is, we agree on a next step. Fair?
+  contrasts_with:
+  - jeb_blount
+  - jordan_belfort
+- topic_type: skill
+  topic_id: cold_call_opening
+  approach: Disarm by admitting it is a cold call and asking for permission to explain.
+  sample_phrases:
+  - I know I am calling out of the blue. Can I take 30 seconds and you tell me if it is worth a conversation?
+  contrasts_with:
+  - jeb_blount
+- topic_type: skill
+  topic_id: multi_touch_cadence
+  approach: 'Use negative reverse: give the prospect an easy way out, which often gets the reply.'
+  sample_phrases:
+  - You have probably got this handled.
+  contrasts_with:
+  - jeb_blount
+- topic_type: friction
+  topic_id: ECON
+  approach: Discuss budget before presenting, so price never arrives as a surprise.
+  sample_phrases:
+  - If this makes sense, have you set aside an amount for fixing it?
+  contrasts_with:
+  - jordan_belfort
+  - alex_hormozi
+- topic_type: stage
+  topic_id: closing
+  approach: 'If every step was agreed up front, there is nothing to close: the decision is the next step you already
+    agreed on.'
+  contrasts_with:
+  - zig_ziglar
+  - jordan_belfort
+marker: research
+status: review

@@ -1,0 +1,26 @@
+id: robert_cialdini
+name: Robert Cialdini
+known_for: Influence; the science of persuasion
+approach_summary: 'A few principles drive most decisions: reciprocity, commitment and consistency, social proof,
+  authority, liking, scarcity and unity. Use them honestly.'
+signature_methods:
+- Seven principles of influence
+- Pre-suasion
+sources:
+- kind: book
+  title: Influence
+- kind: book
+  title: Pre-Suasion
+approaches:
+- topic_type: skill
+  topic_id: proof_alignment
+  approach: Social proof works best from similar peers, so match the proof to the buyer's situation.
+  contrasts_with:
+  - dixon_adamson
+- topic_type: skill
+  topic_id: progressive_commitment
+  approach: Small commitments create consistency that makes the next one easier.
+  contrasts_with:
+  - anthony_iannarino
+marker: research
+status: review
