@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seiyaku dojo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday training tool with a ceremonial edge
+   IDEA the samurai's road: train in the dojo, duel, defeat rival clans, build a domain, earn appointment as shogun
+   PICTURE the working app frame, with ink-brush motion: katana-cut transitions, hanko stamps, enso scores, appointment scrolls
+   COLOUR washi paper, sumi ink, shu vermilion; clan mon in ink; Sumi night in dark
+   TYPE Shippori Mincho display, Zen Kaku Gothic New text, Yuji Syuku brush for kanji calls
+   LAYOUT slim header with sound toggle, then the app frame full width; phone: nav becomes a scrolling top row */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ea,#121110);--side:light-dark(#efe8d9,#191715);--card:light-dark(#fffcf5,#1d1b19);--line:light-dark(#ddd3bf,#36322c);
+--ink:light-dark(#1a1816,#efe8dc);--muted:light-dark(#6b6357,#a69d8f);--soft:light-dark(#f0e8d8,#282521);--navon:light-dark(#e5dac4,#2c2925);
+--shu:#c8321f;--shut:light-dark(#b42d1b,#f06a50);--good:light-dark(#2f6b4f,#62b08a);--gold:light-dark(#a97a1c,#d9ab4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.band{padding-block:20px 14px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+h1.page{font:800 clamp(28px,4vw,40px)/1.05 "Shippori Mincho",serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--muted);margin:0;max-width:70ch}
+.tog{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--card)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage{padding-bottom:40px}
+.seg{display:flex;gap:0}.seg .tog{border-radius:0}.seg .tog:first-child{border-radius:999px 0 0 999px}.seg .tog:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
+.modenote{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:80ch}
+.app{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-height:700px;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.side{background:var(--side);padding:18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;margin:0 6px 16px;font:800 19px "Shippori Mincho",serif}
+.seal{display:grid;place-items:center;width:36px;height:36px;background:var(--shu);color:#fff;font:800 14px/1 "Shippori Mincho",serif;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.nav{all:unset;cursor:pointer;padding:8px 10px;border-radius:4px;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:8px;color:var(--muted)}
+.nav .k{font:400 20px/1 "Yuji Syuku",serif;color:var(--ink);opacity:.55}
+.nav b{font-weight:500;font-size:14px;display:block;line-height:1.2}
+.nav small{font-size:12px;display:block;line-height:1.2}
+.nav[aria-current=true]{background:var(--navon);color:var(--ink)}
+.nav[aria-current=true] .k{color:var(--shu);opacity:1}
+.nav:focus-visible{outline:2px solid var(--shu)}
+.me{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:6px}
+.main{padding:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:16px;position:relative}
+.eyebrow{margin:0;font-size:13px;color:var(--muted)}
+.h1{font:800 clamp(26px,3vw,36px)/1.1 "Shippori Mincho",serif;letter-spacing:-.02em;margin:0}
+.brush{display:inline-block;animation:reveal .7s cubic-bezier(.6,0,.2,1) both}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.h2{font:800 19px "Shippori Mincho",serif;margin:0 0 8px}
+.jp{font:400 1em "Yuji Syuku",serif;color:var(--shut);margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.row{display:grid;gap:16px}
+.c2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--shu);color:#fff;padding:11px 18px;border-radius:3px;font-weight:700;font-size:15px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,.mv:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.muted{color:var(--muted)}.sm{font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--shu);border-radius:inherit;transition:width .5s}
+.mark{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;border:1px dashed var(--muted);color:var(--muted);vertical-align:middle;margin-left:6px}
+
+
+/* keiko calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{aspect-ratio:1;border-radius:3px;border:1px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);position:relative}
+.day.done{border:0}
+.day.done::after{content:"稽";position:absolute;inset:8%;display:grid;place-items:center;background:var(--shu);color:#fff;font:400 clamp(11px,1.4vw,16px)/1 "Yuji Syuku",serif;border-radius:3px;transform:rotate(var(--r,-4deg));opacity:.9}
+.day.rest::after{content:"休";font:400 15px "Yuji Syuku",serif;color:var(--muted)}
+.day.today{border:2px solid var(--shu)}
+.stamp-in{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-4deg)}}
+
+/* overlays */
+.slash{position:absolute;inset:0;pointer-events:none;z-index:20;background:var(--ink);clip-path:polygon(0 0,0 0,0 0);opacity:0}
+.slash.go{animation:cut .55s cubic-bezier(.7,0,.3,1)}
+@keyframes cut{0%{opacity:1;clip-path:polygon(-10% 110%,-10% 110%,-10% 110%)}45%{opacity:1;clip-path:polygon(-10% 110%,110% -10%,110% -10%,-10% 110%)}100%{opacity:1;clip-path:polygon(110% -10%,110% -10%,110% -10%,110% -10%)}}
+.call{position:absolute;inset:0;z-index:15;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);pointer-events:none}
+.call div{text-align:center;animation:callin 1s ease-out both}
+.call span{display:block;font:400 clamp(72px,12vw,140px)/1 "Yuji Syuku",serif;color:var(--ink)}
+.call em{font-style:normal;font-size:15px;color:var(--muted)}
+@keyframes callin{0%{opacity:0;transform:scale(1.15);filter:blur(4px)}25%{opacity:1;transform:scale(1);filter:none}80%{opacity:1}100%{opacity:0}}
+
+/* sparring */
+.rp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:430px;overflow:auto;padding:4px}
+.msg{max-width:84%;padding:10px 14px;border-radius:6px;font-size:15px;line-height:1.45;animation:up .3s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.msg.buyer{background:var(--soft);align-self:flex-start}
+.msg.me{background:var(--shu);color:#fff;align-self:flex-end}
+.msg.sys{align-self:center;background:none;color:var(--muted);font-size:13px;padding:2px}
+.msg .who{display:block;font-size:12px;opacity:.75}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px;background:var(--card);transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--shu);transform:translateX(3px)}
+.compose{display:flex;gap:8px}
+.compose input{flex:1;font:16px "Zen Kaku Gothic New",sans-serif;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ki{display:flex;gap:3px;height:16px}
+.ki i{flex:1;background:var(--soft);border-radius:2px;transition:background .3s}
+.ki i.on{background:var(--good)}
+.ki.low i.on{background:var(--shu)}
+.strike{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:14px}
+.sk{width:34px;height:34px;border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden}
+.sk svg{position:absolute;inset:0}
+.sk.on path{stroke-dashoffset:0}
+.sk path{stroke:var(--shu);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .35s ease-out}
+.sensei{border-left:3px solid var(--shu);padding:10px 12px;background:var(--soft);border-radius:0 4px 4px 0;font-size:14px}
+.opp{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.mon{width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:400 28px "Yuji Syuku",serif;border:1px solid var(--line)}
+.enso{width:170px;height:170px;position:relative;display:grid;place-items:center;flex:none}
+.enso svg{position:absolute;inset:0}
+.enso path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.4s .2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:var(--end,40)}}
+.enso b{font:800 46px/1 "Shippori Mincho",serif}
+.splash{position:absolute;pointer-events:none;z-index:12;font:400 40px "Yuji Syuku",serif;color:var(--shu);animation:spl .9s ease-out forwards}
+@keyframes spl{0%{opacity:0;transform:scale(.4) rotate(-10deg)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1) translateY(-24px)}}
+
+/* kata */
+.moves{display:flex;flex-wrap:wrap;gap:8px}
+.mv{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:14px}
+.mv[disabled]{opacity:.3;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot{min-height:64px;border:1px dashed var(--line);border-radius:4px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.slot .n{font:400 18px "Yuji Syuku",serif;color:var(--muted)}
+.slot.ok{border:1px solid var(--good);background:color-mix(in srgb,var(--good) 10%,transparent)}
+.slot.bad{border:1px solid var(--shu)}
+.scroll-open{animation:unroll .8s cubic-bezier(.6,0,.2,1) both;transform-origin:top}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.rod{height:10px;border-radius:5px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 60%,#000))}
+
+/* path */
+.promo{position:absolute;inset:0;z-index:16;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.promo .inner{text-align:center;display:grid;gap:14px;justify-items:center;width:min(420px,90%)}
+.hanko{width:92px;height:92px;flex:none;border:4px solid var(--shu);border-radius:6px;color:var(--shu);display:grid;place-items:center;font:400 34px/1 "Yuji Syuku",serif;animation:stamp .5s .7s cubic-bezier(.3,1.6,.5,1) both}
+
+/* ranks, domain, clans */
+.rank{width:58px;height:58px;flex:none;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;font:400 22px/1 "Yuji Syuku",serif;background:var(--card);position:relative}
+.rank.s3{font-size:16px}.rank.s5{font-size:12px;line-height:1.1;padding:2px;text-align:center}
+.rank.now{border-color:var(--shu);color:var(--shut)}
+.rank.sm{width:30px;height:30px;font-size:12px;border-width:1px}
+.rankrow{display:flex;gap:14px;align-items:center}
+.road{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.step.now{border-color:var(--shu);box-shadow:inset 3px 0 0 var(--shu)}
+.step.lock{opacity:.6}
+.stage{font-size:12px;color:var(--muted)}
+.domain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dm h4{margin:0 0 6px;font:800 15px "Shippori Mincho",serif}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line)}
+.dots i.on{background:var(--ink);border-color:var(--ink)}
+.prov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.prov span{font-size:11px;padding:4px;border:1px solid var(--line);border-radius:2px;line-height:1.2;color:var(--muted)}
+.prov span.on{background:color-mix(in srgb,var(--shu) 14%,var(--card));border-color:var(--shu);color:var(--ink)}
+.clans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.clan{display:grid;justify-items:center;gap:4px;text-align:center;font-size:12px;color:var(--muted)}
+.clan svg{width:44px;height:44px}
+.clan.won svg{color:var(--shu)}
+.clan.won b{color:var(--ink)}
+.clan b{font-weight:500}
+.appoint{background:var(--card);border:1px solid var(--line);padding:22px 20px;display:grid;gap:10px;justify-items:center;width:100%;animation:unroll .9s cubic-bezier(.6,0,.2,1) both}
+.appoint .big{font:400 clamp(40px,8vw,64px)/1 "Yuji Syuku",serif;writing-mode:vertical-rl;letter-spacing:.08em;min-height:120px}
+/* scrolls, masters */
+.ftabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{all:unset;cursor:pointer;font-size:13px;padding:6px 10px;border-radius:3px;border:1px solid var(--line)}
+.ftab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.masters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ms{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--mc)}
+.ms .nm{display:flex;gap:10px;align-items:center;font-weight:700}
+.ms .crest{width:34px;height:34px;border-radius:50%;border:2px solid var(--mc);display:grid;place-items:center;font:400 16px "Yuji Syuku",serif;color:var(--mc);flex:none}
+.ms blockquote{margin:0;font:600 16px/1.4 "Shippori Mincho",serif}
+/* sensei */
+.scroll{overflow-x:auto}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px;width:100%}
+.heat th{font-weight:500;color:var(--muted);text-align:left;padding:2px 4px;white-space:nowrap}
+.heat td{height:32px;min-width:32px;text-align:center;border-radius:3px;font-weight:700;font-variant-numeric:tabular-nums}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.banner{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.nobori{width:38px;height:92px;background:var(--shu);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 18px/1.05 "Yuji Syuku",serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%)}
+
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.logo{margin:0 6px 0 0}.logo span{display:none}.me{display:none}.nav{grid-template-columns:24px auto;white-space:nowrap;flex:none}.nav small{display:none}.c2,.rp,.c3{grid-template-columns:1fr}}
+@media(max-width:560px){.enso{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.enso path{stroke-dashoffset:var(--end,40)}.call{display:none}}
+</style>
+
+<div class="band top">
+  <div><h1 class="page">Seiyaku dojo</h1>
+  <p class="lede">The samurai's road, carried into how the app works. Train in the dojo, win duels, defeat rival clans, build your domain and earn appointment as shogun. It starts in solo mode, as a rōnin; a clan code unlocks clan mode for teams (try Clan at the top). Every screen is clickable; the duel and the kata drill play for real. Data is the fictional FlowDesk team.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Mode"><button class="tog" data-mode="solo" aria-pressed="true">Solo</button><button class="tog" data-mode="clan" aria-pressed="false" id="clanbtn">Clan, locked</button></div><button class="tog" id="snd" aria-pressed="false">Sound off</button></div>
+<p class="modenote" id="modenote"></p></div>
+<div class="band stage"><div class="app" id="app"><nav class="side" id="side"></nav><main class="main" id="main"></main><div class="slash" id="slash"></div></div></div>
+
+<script>
+{
+const NAV=[["dojo","道","Dojo","Home"],["path","将","Road","to Shogun"],["lesson","型","Lesson","and kata"],["spar","試","Duels","Role-play"],["scrolls","巻","Scrolls","Objections"],["sensei","評","Council","Manager"]];
+const RANKS=[["Ashigaru","足軽","Foot soldier","Enlist","Finish the Beginner track basics","done"],["Samurai","侍","Sworn retainer","Build your base","Five duels scored 40+; form your first alliance with a master","done"],["Hatamoto","旗本","Bannerman","Build your base","4 retainers (skills at level 3), 3 provinces held, 3,000 koku","now"],["Samurai-taishō","侍大将","General","Win decisive battles","Defeat 4 of the 8 rival clans; win Battle 1 (Discovery grading)","next"],["Daimyō","大名","Domain lord","Win the court's favour","Defeat all 8 clans; win Battle 3 (Objection grading); 75+ across your last 10 duels","lock"],["Shōgun","将軍","Supreme commander","Imperial appointment","Win the council battle against a full buying committee; appointed by your sales leader","lock",1]];
+const CLANS=[["AUT","Not my call",1],["CMP","Comparing options",0],["CONF","Need to think",0],["ECON","Price",0],["EFF","Too complicated",1],["PRI","Not now",0],["SAFE","We're fine",0],["TRU","Trust",0]];
+function mon(i){const g=[
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="22" r="7" fill="currentColor"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="14" r="5" fill="currentColor"/><circle cx="15" cy="27" r="5" fill="currentColor"/><circle cx="29" cy="27" r="5" fill="currentColor"/>',
+ '<path d="M22 4 L40 22 L22 40 L4 22Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 14 L30 22 L22 30 L14 22Z" fill="currentColor"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="13" width="24" height="4" fill="currentColor"/><rect x="10" y="20" width="24" height="4" fill="currentColor"/><rect x="10" y="27" width="24" height="4" fill="currentColor"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><rect x="13" y="13" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(45 22 22)"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 9 L34 31 L10 31Z" fill="currentColor"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 18 q6.5 -6 13 0 t13 0 M9 27 q6.5 -6 13 0 t13 0" fill="none" stroke="currentColor" stroke-width="3"/>',
+ '<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="22" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 3 V41 M3 22 H41" stroke="currentColor" stroke-width="2"/>'][i];
+ return `<svg viewBox="0 0 44 44" aria-hidden="true">${g}</svg>`}
+function rank(k,cls=""){return `<span class="rank ${k.length===3?"s3":""} ${cls}">${k}</span>`}
+function koku(n=2340,max=3000){return `<div class="bar"><i style="width:${n/max*100}%;background:var(--gold)"></i></div>`}
+let scr="dojo",sound=false,mode="solo",unlocked=false;const solo=()=>mode==="solo";
+try{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))scr=h}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* sound: a soft taiko hit, synthesized, only after the viewer turns it on */
+let ac,nb;
+function ctx(){ac=ac||new AudioContext();if(!nb){nb=ac.createBuffer(1,ac.sampleRate*1.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}
+function hiss(t,dur,f0,f1,v,q=1.2,type="bandpass"){const n=ac.createBufferSource();n.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+dur*.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(g).connect(ac.destination);n.start(t);n.stop(t+dur+.05)}
+function ring(t,freqs,v,dur){freqs.forEach((fr,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v/(i+1),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(1-i*.15));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)})}
+function thump(t,f,v,dur=.08){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+dur);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}
+/* sword sounds, synthesized: slice = fast air cut + steel ring; sheathe = blade sliding into the saya + the tsuba click */
+function sfx(kind){if(!sound)return;try{ctx();const t=ac.currentTime+.01;
+ if(kind==="slice"){hiss(t,.22,1800,9000,.5,.9);ring(t+.05,[2950,4420,6210],.06,.9)}
+ else if(kind==="draw"){hiss(t,.5,2600,6800,.22,2.5);ring(t+.42,[3300,5150],.05,1.1)}
+ else if(kind==="sheathe"){hiss(t,.45,5200,1600,.25,2.2);thump(t+.46,240,.5,.06);hiss(t+.46,.04,4000,3000,.25,1,"highpass")}
+ else if(kind==="swish"){hiss(t,.16,900,3200,.18,.8)}
+ else if(kind==="miss"){hiss(t,.18,700,300,.2,.7,"lowpass")}
+ else if(kind==="stamp"){thump(t,110,.6,.12)}
+}catch(e){}}
+$("#snd").onclick=e=>{sound=!sound;e.currentTarget.setAttribute("aria-pressed",sound);e.currentTarget.textContent=sound?"Sound on":"Sound off";sfx("sheathe")};
+
+function side(){
+ $("#side").innerHTML=`<div class="logo"><span class="seal">成約</span><span>Seiyaku</span></div>`+NAV.filter(n=>!(solo()&&n[0]==="sensei")).map(([k,j,n,s])=>`<button class="nav" data-s="${k}" aria-current="${k===scr}"><span class="k">${j}</span><span><b>${n}</b><small>${s}</small></span></button>`).join("")+
+ `<div class="me"><span>Sam Okafor · Hatamoto 旗本</span>${koku()}<span>2,340 of 3,000 koku</span><span>${solo()?"Rōnin · solo":"Mid-Market clan (sample)"}</span></div>`;$("#clanbtn").textContent=unlocked?"Clan":"Clan, locked";$("#modenote").textContent=solo()?(unlocked?"":"Clan mode is locked until you enter a clan code. ")+"Solo: you are a rōnin, a samurai with no lord. Same road, same duels; Seiyaku plans your practice, you run your own campaign, and the final appointment comes from the Seiyaku court after a trial.":"Clan: your team is a clan. Your manager gives orders, approves battles, appoints stewards and sets campaigns; your sales leader grants the shogun title.";document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+}
+function cut(){const s=$("#slash");if(reduce)return;s.classList.remove("go");void s.offsetWidth;s.classList.add("go")}
+function go(k){if(k===scr)return;scr=k;cut();sfx("swish");setTimeout(render,reduce?0:230);try{history.replaceState(null,"","#"+k)}catch(e){}}
+function splash(txt,el){if(reduce)return;const a=$("#app").getBoundingClientRect(),r=el.getBoundingClientRect();const d=document.createElement("div");d.className="splash";d.textContent=txt;d.style.left=(r.left-a.left+r.width/2-30)+"px";d.style.top=(r.top-a.top-10)+"px";$("#app").appendChild(d);setTimeout(()=>d.remove(),950)}
+function call(j,en,ms=1000,snd="draw"){if(reduce)return;const d=document.createElement("div");d.className="call";d.innerHTML=`<div><span>${j}</span><em>${en}</em></div>`;$("#main").appendChild(d);sfx(snd);setTimeout(()=>d.remove(),ms)}
+
+const V={};
+/* ---------- Dojo (home) ---------- */
+const CAL=[1,1,0,1,1,2,1, 1,1,1,0,1,2,1, 1,0,1,1,1,2,1, 1,1,1,"t",0,0,0];
+V.dojo=()=>`
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><div><p class="eyebrow">Wednesday, 2 December</p><h2 class="h1 brush"><span class="jp">稽古</span>Today's practice</h2></div><span class="pill">6 weeks of steady practice</span></div>
+ <div class="row c2">
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <span class="pill" style="align-self:start">${solo()?"Your plan · chosen for your weakest skill":"Orders from Priya · due Friday"}</span>
+   <div class="opp"><div class="mon">受</div><div><h3 class="h2" style="font-size:22px;margin:0">Duel: get past the gatekeeper</h3><p class="muted" style="margin:4px 0 0">Marta, office manager at a 200-person logistics firm. Guarded stance. Five minutes, text.</p></div></div>
+   <p class="sm" style="margin:0">Strikes to land: honest reason · use her name · turn the email brush-off · leave with a name and a time</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="spar">Step onto the mat</button><button class="btn ghost" data-go="lesson">Warm up with a kata</button></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px;align-content:start"><h3 class="h2" style="margin:0">Your rank</h3><div class="rankrow">${rank("旗本","now")}<div><b style="font-size:18px">Hatamoto</b><br><span class="muted">Bannerman · stage: build your base</span></div></div>${koku()}<p class="sm muted" style="margin:0">2,340 of 3,000 koku, the measure of your domain. Every duel adds its score.</p><p class="sm" style="margin:0">Next: <b>Samurai-taishō</b>. Defeat 2 more rival clans and win Battle 1.</p><p class="sm" style="margin:0"><a href="#path" data-go="path" style="color:var(--shut)">See the road to shogun</a></p></div>
+ </div>
+ <div class="row c3">
+  <div class="card" style="grid-column:span 2"><h3 class="h2"><span class="jp">印</span>Practice log</h3><div class="cal" id="cal">${CAL.map((v,i)=>`<div class="day ${v===1?"done":v===2?"rest":v==="t"?"today":""}" style="--r:${(i*37%9)-5}deg">${v==="t"?"today":""}</div>`).join("")}</div>
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px"><span class="sm muted">One stamp per day you practice. Rest days (休) keep the run alive: one per week.</span><button class="btn ghost" id="stampbtn" style="padding:6px 12px;font-size:13px">Stamp today (demo)</button></div></div>
+  <div class="card"><h3 class="h2"><span class="jp">問</span>Today's phrase</h3><p style="margin:0 0 8px;font:600 18px/1.35 'Shippori Mincho',serif">“We already have a vendor.”</p><p class="sm muted" style="margin:0 0 12px">Answer in 60 seconds. One phrase a day, from the scrolls.</p><button class="btn ghost" data-go="scrolls">Answer it</button></div>
+ </div>
+ ${solo()?`<div class="card banner"><div class="nobori">修<br>行</div><div><h3 class="h2" style="margin:0 0 4px">Your pilgrimage: 4 of 5 duels this week</h3><p class="sm muted" style="margin:0 0 8px">Musha shugyō, the warrior's journey. You set your own weekly campaign; finish it and your stamps turn gold.</p><div class="bar"><i style="width:80%;background:var(--gold)"></i></div></div></div>`:`<div class="card banner"><div class="nobori">中<br>堅</div><div><h3 class="h2" style="margin:0 0 4px">Mid-Market clan campaign: 38 of 50 duels this week</h3><p class="sm muted" style="margin:0 0 8px">A shared campaign, not a leaderboard. When the banner fills, everyone's log gets a gold stamp.</p><div class="bar"><i style="width:76%;background:var(--gold)"></i></div></div></div>`}`;
+
+/* ---------- Path ---------- */
+V.path=()=>`<p class="eyebrow">Rank follows the domain you build and the battles you win, never time served</p><h2 class="h1 brush"><span class="jp">天下</span>The road to shogun</h2>
+ <div class="row c2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+  <div class="road">${RANKS.slice().reverse().map(([n,k,en,stg,req,st,sh])=>`<div class="step ${st==="now"?"now":st==="lock"?"lock":""}">${rank(k,st==="now"?"now":"")}<div><span class="stage">${stg}</span><br><b>${n}</b> · ${en}<br><span class="sm muted">${sh&&solo()?"Win the council battle; pass the appointment trial (85+ against every strike), granted by the Seiyaku court":req}</span></div><div>${st==="done"?'<span class="pill">Earned</span>':st==="now"?'<span class="pill" style="background:var(--shu);color:#fff">You are here</span>':st==="next"?'<button class="btn" data-promo="taisho" style="padding:7px 12px;font-size:13px">Preview promotion</button>':n==="Shōgun"?'<button class="btn ghost" data-promo="shogun" style="padding:7px 12px;font-size:13px">Preview</button>':'<span class="sm muted">Locked</span>'}</div></div>`).join("")}
+   <div class="step lock" style="opacity:.8"><span class="rank s3">幕府</span><div><span class="stage">${solo()?"When you are ready":"For managers and leaders"}</span><br><b>${solo()?"Found your own clan":"Establish a shogunate"}</b><br><span class="sm muted">${solo()?"Invite your team: you become its first daimyō and keep your rank.":"Run the clan: appoint stewards, approve battles, set campaigns. See the Council."}</span></div>${solo()?'<button class="btn ghost" data-mode="clan" style="padding:7px 12px;font-size:13px">Found a clan</button>':'<button class="btn ghost" data-go="sensei" style="padding:7px 12px;font-size:13px">Council</button>'}</div></div>
+  <div style="display:grid;gap:16px;align-content:start">
+   <div class="card"><h3 class="h2"><span class="jp">領地</span>Your domain</h3><div class="domain">
+    <div class="dm"><h4>Retainers · 4 of 4</h4><div class="dots">${[1,1,1,1,0,0].map(v=>`<i class="${v?"on":""}"></i>`).join("")}</div><p class="sm muted" style="margin:6px 0 0">Skills sworn to you at level 3</p></div>
+    <div class="dm"><h4>Allies · 2</h4><p class="sm" style="margin:0">Jeb Blount, Chris Voss</p><p class="sm muted" style="margin:6px 0 0">Masters whose school you joined</p></div>
+    <div class="dm" style="grid-column:1/-1"><h4>Provinces · 3 of 9 held</h4><div class="prov">${["Prospecting","Openings","Discovery","Not now","Price","Next steps","Value","Committee","Closing"].map((p,i)=>`<span class="${i<3?"on":""}">${p}</span>`).join("")}</div><p class="sm muted" style="margin:6px 0 0">A province is a module: hold it by passing its lesson and its duel</p></div>
+    <div class="dm" style="grid-column:1/-1"><h4>Koku · 2,340 of 3,000</h4>${koku()}</div></div></div>
+   <div class="card"><h3 class="h2"><span class="jp">敵</span>Rival clans · 2 of 8 defeated</h3><div class="clans">${CLANS.map(([c,n,w],i)=>`<div class="clan ${w?"won":""}">${mon(i)}<b>${n}</b>${w?"Defeated":""}</div>`).join("")}</div><p class="sm muted" style="margin:10px 0 0">Each clan is one root objection. Defeat it by handling it cleanly in three duels.</p></div>
+  </div></div>`;
+const DEMO_CODE="CLAN-DEMO-2026";
+function unlockPanel(){$(".promo")?.remove();const d=document.createElement("div");d.className="promo";d.innerHTML=`<div class="inner" style="text-align:left;justify-items:stretch"><div class="rankrow"><span class="rank s3">一族</span><div><h3 class="h1" style="font-size:26px">Join your clan</h3><p class="muted" style="margin:0">Clan mode unlocks with the code your manager or company gave you.</p></div></div>
+ <form id="unlock" class="compose" style="flex-wrap:wrap"><label for="code" class="sm" style="flex-basis:100%">Clan code</label><input id="code" autocomplete="off" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:.08em"><button class="btn">Unlock</button></form>
+ <p class="sm" id="codeerr" style="margin:0;color:var(--shut)" aria-live="polite"></p>
+ <p class="sm muted" style="margin:0">Demo code for this mockup: <b>${DEMO_CODE}</b> (sample). Without a code Seiyaku stays in solo mode, with everything you have earned.</p>
+ <button class="btn ghost" id="unlockclose" style="justify-self:start">Stay solo</button></div>`;$("#main").appendChild(d);sfx("swish");setTimeout(()=>$("#code")?.focus(),50)}
+function tryCode(){const v=$("#code").value.trim().toUpperCase();if(v===DEMO_CODE){unlocked=true;mode="clan";$(".promo")?.remove();sfx("draw");cut();setTimeout(()=>{render();const d=document.createElement("div");d.className="promo";d.innerHTML=`<div class="inner"><div class="hanko">入門</div><h3 class="h1" style="font-size:26px">Welcome to the Mid-Market clan</h3><p class="muted" style="margin:0">Your rank, koku and history came with you. Priya is your daimyō. The Council is open to managers.</p><button class="btn ghost" id="unlockclose">Bow in</button></div>`;$("#main").appendChild(d)},reduce?0:230)}else{$("#codeerr").textContent="That code doesn't match a clan. Check it with your manager.";sfx("miss")}}
+function promo(which){const sh=which==="shogun";const m=$("#main"),d=document.createElement("div");d.className="promo";d.innerHTML=`<div class="inner"><p class="eyebrow">${sh?(solo()?"Appointment trial passed · all gradings won":"Council battle won · all gradings passed"):"Battle 1 won · Discovery grading 78/100"}</p><div style="width:100%"><div class="rod"></div><div class="appoint"><span class="sm muted">${sh?"Appointment as":(solo()?"By your own sword, promoted to":"By order of the clan, promoted to")}</span><span class="big">${sh?"征夷大将軍":"侍大将"}</span><div class="hanko">${sh?"任命":"昇進"}</div></div><div class="rod"></div></div><h3 class="h1" style="font-size:26px">${sh?"Shōgun, supreme commander":"Samurai-taishō, general"}</h3><p class="muted" style="margin:0">${sh?(solo()?"Granted by the Seiyaku court after your appointment trial: 88/100.":"Appointed by Dana Cole, your sales leader (sample)."):(solo()?"Battle won. Your rank is recorded on your scroll.":"Priya has been told. Your rank shows on the clan roll.")}</p><button class="btn ghost" id="promoclose">Bow out</button></div>`;m.appendChild(d);sfx("draw");setTimeout(()=>{sfx("stamp");sfx("sheathe")},700)}
+
+/* ---------- Lesson + kata ---------- */
+const KATA=[["Acknowledge","“Totally fair.”"],["Ask first","“What changes next quarter?”"],["Show the cost","“If it continues, what does that cost?”"],["Set a date","“Let's put 15 minutes in now.”"]];
+let kata=[],kshuffle=[2,0,3,1];
+V.lesson=()=>`<p class="eyebrow">Rep track · Module 4 · Objection intelligence</p><h2 class="h1 brush">Turn “not now” into a dated next step</h2>
+ <div class="row c2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <div><div class="rod"></div><div class="card scroll-open" style="border-radius:0;display:grid;gap:14px">
+   <div><h3 class="h2">It sounds like</h3><p style="margin:0;font:600 17px/1.4 'Shippori Mincho',serif">“Reach out next quarter.” · “Circle back in a few months.” · “Maybe next year.”</p></div>
+   <div><h3 class="h2">What's under it</h3><p style="margin:0">Root friction: <b>Not now</b>. The buyer feels no urgency, usually because no pain was confirmed in their own words earlier in the call.</p></div>
+   <div><h3 class="h2">Ask first, then</h3><p style="margin:0">“What changes between now and then?” Then make the cost of waiting visible, and put a date in while you're both still on the call.</p></div>
+  </div><div class="rod"></div></div>
+  <div class="card" style="display:grid;gap:12px;align-content:start"><h3 class="h2" style="margin:0"><span class="jp">型</span>Kata: the four moves</h3><p class="sm muted" style="margin:0">Tap the moves in the right order. Kata are short drills you repeat until the order is automatic.</p>
+   <div class="slots">${[0,1,2,3].map(i=>{const m=kata[i];const ok=m!=null&&m===i;return `<div class="slot ${m==null?"":ok?"ok":"bad"}"><span class="n">${"一二三四"[i]}</span>${m!=null?`<b>${KATA[m][0]}</b><span class="muted">${KATA[m][1]}</span>`:""}</div>`}).join("")}</div>
+   <div class="moves">${kshuffle.map(i=>`<button class="mv" data-k="${i}" ${kata.includes(i)?"disabled":""}>${KATA[i][0]}</button>`).join("")}</div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost" id="kreset" style="padding:6px 12px;font-size:13px">Reset</button><span class="sm" id="kout">${kata.length===4?(kata.every((m,i)=>m===i)?"Clean kata. +12 koku.":"Not quite. Ask before you show the cost."):""}</span></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:4px 0"><button class="btn" data-go="spar">Fight it in a duel</button></div>
+ </div>`;
+
+/* ---------- Sparring ---------- */
+const SCRIPT=[
+ {b:"Good morning, Hartwell Logistics, this is Marta. What is this regarding?",o:[
+  {t:"Hi Marta, it's Sam from FlowDesk. Honest reason: I help ops teams stop rebuilding shift schedules every week. Who looks after scheduling there?",d:2,hit:["name","reason"],c:"Two strikes landed: her name and a real reason, in one breath."},
+  {t:"Hi, is the person in charge of operations available?",d:-1,hit:[],c:"You stepped in with no reason. A gatekeeper blocks a vague ask every time."}]},
+ {b:"Hm. Can you just send an email?",o:[
+  {t:"Happy to. So it lands with the right person, what do you hear the ops team complain about most?",d:2,hit:["email"],c:"Clean counter. You kept the email and turned it into a question."},
+  {t:"Sure, what's the email address?",d:-1,hit:[],c:"You let the brush-off land. Turn it into a question about what the owner cares about."}]},
+ {b:"Honestly? Shift scheduling. They grumble about it every Monday.",o:[
+  {t:"That's exactly what we fix. Who owns scheduling, and when's the best time to catch them?",d:1,hit:["owner"],c:"You asked for the name and the time together. That was the point of the duel."},
+  {t:"Great, can you put me through to whoever handles that?",d:-1,hit:[],c:"Asking to be put through skips the name. If the transfer fails, you leave empty-handed."}]}];
+const STRIKES=[["name","Use her name, treat her as an ally"],["reason","Give an honest one-sentence reason"],["email","Turn “send an email” into a question"],["owner","Leave with the owner's name and best time"]];
+let sp;function spReset(){sp={phase:"brief",step:0,ki:4,hit:new Set(),log:[],note:"Watch her stance. Earn trust before you ask for anything."}}spReset();
+function kiBar(){return `<div class="ki ${sp.ki<5?"low":""}">${Array.from({length:10},(_,i)=>`<i class="${i<sp.ki?"on":""}"></i>`).join("")}</div>`}
+V.spar=()=>{
+ if(sp.phase==="brief")return `<p class="eyebrow">Duel · RP-01 · Guided · Text · 5 min</p><h2 class="h1 brush"><span class="jp">試合</span>Get past the gatekeeper</h2>
+  <div class="row c2"><div class="card" style="display:grid;gap:14px"><div class="opp"><div class="mon">受</div><div><b style="font-size:18px">Marta</b><br><span class="muted">Office manager · Hartwell Logistics (sample) · screens about 20 sales calls a week</span></div></div>
+   <div><h3 class="h2">Her stance</h3>${kiBar()}<p class="sm muted" style="margin:6px 0 0">Guarded. Polite and protective. She helps people who treat her as a person and give a real reason.</p></div>
+   <div><h3 class="h2">Win the duel</h3><p style="margin:0">Leave with the decision-maker's name and the best time to call.</p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bow">Bow and begin</button><span class="sm muted" style="align-self:center">Difficulty: Guided · Standard · Tough</span></div></div>
+   <div class="card"><h3 class="h2">Strikes to land</h3><div style="display:grid;gap:10px">${STRIKES.map(s=>`<div class="strike"><span class="sk"></span><span>${s[1]}</span></div>`).join("")}</div><p class="sm muted" style="margin:12px 0 0">Experts for this duel: Jeb Blount, Mike Weinberg, Aaron Ross</p></div></div>`;
+ if(sp.phase==="hansei"){let sc=Math.round(20+sp.hit.size*14+sp.ki*2);if(!sp.hit.has("owner"))sc=Math.min(sc,62);const end=Math.round(520-(sc/100)*470);const miss=STRIKES.filter(s=>!sp.hit.has(s[0]));
+  return `<p class="eyebrow">Reflection after the duel</p><h2 class="h1 brush"><span class="jp">反省</span>${sc>=75?"A strong round":sc>=60?"A solid round":"A round to learn from"}</h2>
+  <div class="row c2"><div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div class="enso" style="--end:${end}"><svg viewBox="0 0 170 170"><path d="M118 22 C70 6 22 40 20 88 C18 136 64 158 104 150 C140 143 160 112 156 78 C153 52 140 36 126 28" stroke-width="11"/></svg><b>${sc}</b></div>
+   <div style="flex:1;min-width:200px;display:grid;gap:10px"><p style="margin:0"><b>${sp.hit.size} of 4 strikes landed.</b> ${sp.hit.has("owner")?"You won the duel: name and time.":"You left without the owner's name."}</p>${sp.hit.size?`<p class="sm" style="margin:0"><span class="jp">良</span>Best moment: “${esc(sp.log.find(m=>m.k==="me"&&m.good)?.t||"")}”</p>`:""}
+   <p class="sm muted" style="margin:0">+${sc} koku to your domain. Score band: ${sc>=90?"Elite":sc>=75?"Strong":sc>=60?"Solid":sc>=40?"Developing":"Beginner"}. Every number links to the line behind it.</p></div></div>
+   <div class="card"><h3 class="h2">Work on next</h3>${miss.length?miss.slice(0,2).map(s=>`<div class="sensei" style="margin-bottom:8px">${s[1]}</div>`).join(""):'<p style="margin:0">Nothing missed. Try it on Tough.</p>'}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="again">Duel again</button><button class="btn ghost" data-go="lesson">Drill the kata</button></div></div></div>
+  <div class="card"><h3 class="h2">Replay from a moment</h3><p class="sm muted" style="margin:-4px 0 10px">Pick one of your moves to restart the duel from there, with Marta in the same stance.</p><div style="display:grid;gap:8px">${sp.log.filter(m=>m.k==="me").map((m,i)=>`<button class="opt" style="display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center"><span class="jp" style="font-size:20px">${"一二三四"[i]}</span><span>${esc(m.t)}</span><span class="pill" style="${m.good?"background:color-mix(in srgb,var(--good) 20%,transparent)":"background:color-mix(in srgb,var(--shu) 18%,transparent)"}">${m.good?"Landed":"Missed"}</span></button>`).join("")}</div></div>`}
+ const s=SCRIPT[sp.step];
+ return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end"><div><p class="eyebrow">Duel · RP-01 · Guided</p><h2 class="h1">Get past the gatekeeper</h2></div><span class="pill">4:12 left</span></div>
+ <div class="rp"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <div class="chat" id="chat">${sp.log.map(m=>`<div class="msg ${m.k}">${m.k==="buyer"?'<span class="who">Marta</span>':""}${esc(m.t)}</div>`).join("")}</div>
+   <div class="opts">${(s?s.o:[]).map((o,i)=>`<button class="opt" data-o="${i}">${esc(o.t)}</button>`).join("")}</div>
+   <form class="compose" id="compose" ${s?"":"hidden"}><input id="say" placeholder="Or type your own move…" autocomplete="off"><button class="btn">Send</button></form></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+   <div class="card"><h3 class="h2">Her stance</h3>${kiBar()}<p class="sm muted" style="margin:6px 0 0">${sp.ki>=6?"Open. She'll share names now.":"Guarded. She needs a real reason."} Shown on Guided only.</p></div>
+   <div class="card"><h3 class="h2">Strikes</h3><div style="display:grid;gap:10px">${STRIKES.map(([id,t])=>`<div class="strike"><span class="sk ${sp.hit.has(id)?"on":""}" id="sk-${id}"><svg viewBox="0 0 34 34"><path d="M6 28 L28 6"/></svg></span><span>${t}</span></div>`).join("")}</div></div>
+   <div class="sensei"><b><span class="jp">師</span>Sensei</b><br>${esc(sp.note)}</div>
+  </div></div>`};
+function bow(){sp.phase="bout";sp.log=[{k:"sys",t:"You bow. Marta picks up the phone."},{k:"buyer",t:SCRIPT[0].b}];call("礼","Bow",900,"none");setTimeout(()=>{render();call("始め","Begin",1000)},reduce?0:850)}
+function move(i,typed){
+ const s=SCRIPT[sp.step],o=typed?null:s.o[i];
+ sp.log.push({k:"me",t:typed||o.t,good:o&&o.d>0});
+ let newHits=[];
+ if(o){sp.ki=Math.max(0,Math.min(10,sp.ki+o.d));newHits=o.hit.filter(h=>!sp.hit.has(h));o.hit.forEach(h=>sp.hit.add(h));sp.note=o.c}else sp.note="In the real app your own words are scored live against the strikes. In this mockup they get a neutral reply.";
+ sp.step++;
+ if(sp.step<SCRIPT.length){sp.log.push({k:"buyer",t:SCRIPT[sp.step].b});render()}
+ else{sp.log.push({k:"buyer",t:(o&&o.d>0)||typed?"That's Daniel, our operations manager. He's at his desk before 9.":"He's in meetings all day, sorry."});render();
+  setTimeout(()=>{call("止め","Stop",1000,"sheathe");setTimeout(()=>{sp.phase="hansei";cut();setTimeout(render,reduce?0:230)},reduce?0:900)},reduce?0:900)}
+ const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;
+ newHits.forEach((h,j)=>setTimeout(()=>{const el=$("#sk-"+h);if(el){splash("一本",el);sfx("slice")}},120+j*200));
+ if(o&&o.d<0)sfx("miss");
+}
+
+/* ---------- Scrolls ---------- */
+const FR=[["AUT","Not my call"],["CMP","Comparing options"],["CONF","Need to think"],["ECON","Price"],["EFF","Too complicated"],["PRI","Not now"],["SAFE","We're fine"],["TRU","Trust"]];
+const MS=[["Jeb Blount","#2d5b8d","Ledge, disrupt, ask for a specific time.","Totally fair. Most people say that before they see how much time they lose each week. How about 15 minutes on Thursday?"],["Chris Voss","#6a4b9c","Label the pressure.","It sounds like there's a lot on your plate right now."],["Sandler","#2f6b4f","Negative reverse.","Sounds like this probably isn't a priority. Should I just close the file?"],["Dixon & Adamson","#a35a1f","Teach the cost of waiting with an insight.","Teams that waited a quarter typically lost another 60 hours to rework. Is that a risk for you?"]];
+let fr="PRI",picked=new Set([0,1]);
+V.scrolls=()=>`<p class="eyebrow">Scroll of objections · 37 of 120 written</p><h2 class="h1 brush">“Reach out next quarter.”</h2>
+ <div class="ftabs" role="tablist">${FR.map(([c,n])=>`<button class="ftab" role="tab" aria-selected="${c===fr}" data-f="${c}">${n}</button>`).join("")}</div>
+ ${fr!=="PRI"?`<div class="card muted">The ${esc(FR.find(f=>f[0]===fr)[1])} scroll works the same way. This mockup only fills in “Not now”.</div>`:`
+ <div class="row c2"><div class="card scroll-open"><p class="sm muted" style="margin:0 0 8px">Also sounds like: “Circle back in a few months.” · “Maybe next year.”</p><h3 class="h2">Ask first</h3><p style="margin:0 0 12px;font:600 17px 'Shippori Mincho',serif">“What changes next quarter?”</p><h3 class="h2">Example reply</h3><p style="margin:0">Happy to. What changes between now and then? If the problem continues until then, what does that cost? Let's put a date in now.</p></div>
+  <div class="card"><h3 class="h2">Mistakes to avoid</h3><ul class="sm" style="margin:0 0 12px;padding-left:18px"><li>Accepting the delay without a date</li><li>Fake urgency through pressure</li></ul><h3 class="h2">Resolved when</h3><ul class="sm" style="margin:0 0 12px;padding-left:18px"><li>The buyer talks about the impact</li><li>The buyer commits to a date</li></ul><button class="btn" data-go="lesson">Drill this kata</button></div></div>
+ <h3 class="h2" style="margin:4px 0 0"><span class="jp">流派</span>How each master handles it</h3><p class="sm muted" style="margin:-6px 0 0">Each master leads a school (ryū). Ally with the ones that fit you: their style shows up in your duel hints, and each counts as an ally in your domain.</p>
+ <div class="masters">${MS.map(([n,c,m,q],i)=>`<div class="ms" style="--mc:${c}"><div class="nm"><span class="crest">${n[0]}</span>${n}</div><span class="sm muted">${m}</span><blockquote>“${q}”</blockquote><span class="sm muted" style="margin-top:auto">Illustrative</span><button class="btn ${picked.has(i)?"":"ghost"}" data-m="${i}" style="padding:6px 12px;font-size:13px;align-self:start">${picked.has(i)?"Allied":"Form an alliance"}</button></div>`).join("")}</div>`}`;
+
+/* ---------- Sensei ---------- */
+const REPS=[["Sam","旗本"],["Lena","侍大将"],["Diego","侍"],["Aiko","侍大将"],["Ravi","侍"],["Jo","旗本"]];
+const DOM=["Control","Discovery","Psychology","Value","Objections","Commitment","Listening","Prospecting"];
+const LV=[[3,2,3,3,2,3,3,4],[4,4,3,4,3,4,4,3],[2,1,2,2,1,2,2,3],[3,3,4,3,4,3,4,2],[2,2,2,3,2,1,3,3],[4,3,3,4,3,3,3,4]];
+V.sensei=()=>`<p class="eyebrow">Council (評定) · Mid-Market clan (sample) · Priya Raman, daimyō</p><h2 class="h1 brush">Who needs you this week?</h2>
+ <div class="row c2"><div class="card"><h3 class="h2">Retainers by skill <span class="sm muted" style="font-weight:400;font-family:'Zen Kaku Gothic New'">level 0 to 5</span></h3><div class="scroll"><table class="heat"><thead><tr><th></th><th>Rank</th>${DOM.map(d=>`<th>${d.slice(0,5)}</th>`).join("")}</tr></thead><tbody>${REPS.map(([r,c],i)=>`<tr><th>${r}</th><td style="font:400 13px 'Yuji Syuku',serif;color:var(--ink)">${c}</td>${LV[i].map(v=>`<td style="background:color-mix(in srgb,var(--shu) ${v*19}%,var(--soft));color:${v>=3?"#fff":"var(--ink)"}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><h3 class="h2">Coaching queue</h3>${[["Diego","Pitches by minute 3, skips discovery","4 of 5 duels"],["Ravi","Accepts “not now” with no date","3 of 4 duels"],["Sam","Vague reason for the call","2 of 3 duels"]].map(([n,t,e],i)=>`<div class="q"><span class="seal" style="width:28px;height:28px;font-size:14px">${"一二三"[i]}</span><div><b>${n}</b> · ${t}<br><span class="sm muted">${e}</span></div><button class="btn ghost" style="padding:6px 10px;font-size:13px">Assign kata</button></div>`).join("")}</div></div>
+ <div class="row c2"><div class="card"><h3 class="h2">Battles and appointments</h3><div class="q">${rank("旗本","sm")}<div><b>Sam</b> ready for Battle 1 (Discovery grading)<br><span class="sm muted">3 of 4 requirements met</span></div><button class="btn" style="padding:6px 10px;font-size:13px">Approve</button></div><div class="q">${rank("侍大将","sm")}<div><b>Aiko</b> ready for Battle 3 (Objection grading)<br><span class="sm muted">All requirements met</span></div><button class="btn" style="padding:6px 10px;font-size:13px">Approve</button></div><div class="q"><span class="rank sm">奉行</span><div><b>Lena</b> as steward of discovery<br><span class="sm muted">Coaches Diego and Ravi on discovery duels</span></div><button class="btn ghost" style="padding:6px 10px;font-size:13px">Appoint</button></div></div>
+  <div class="card banner"><div class="nobori">中<br>堅</div><div><h3 class="h2" style="margin:0 0 4px">Clan campaign: 38 of 50 duels</h3><p class="sm muted" style="margin:0 0 8px">Set by you. Visible to the whole clan.</p><div class="bar"><i style="width:76%;background:var(--gold)"></i></div></div></div></div>`;
+
+function render(){side();$("#main").innerHTML=V[scr]();}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,a[data-go]");if(!t)return;
+ if(t.dataset.mode==="clan"&&!unlocked){unlockPanel();return}
+ if(t.id==="unlockclose"){t.closest(".promo").remove();return}
+ if(t.dataset.mode){$(".promo")?.remove();mode=t.dataset.mode;if(solo()&&scr==="sensei")scr="dojo";cut();sfx("swish");setTimeout(render,reduce?0:230);return}
+ if(t.dataset.go){e.preventDefault();go(t.dataset.go);return}
+ if(t.dataset.s){go(t.dataset.s);return}
+ if(t.id==="bow")bow();
+ else if(t.id==="again"){spReset();bow()}
+ else if(t.dataset.o!=null)move(+t.dataset.o);
+ else if(t.dataset.promo)promo(t.dataset.promo);
+ else if(t.id==="promoclose")t.closest(".promo").remove();
+ else if(t.dataset.k!=null){kata.push(+t.dataset.k);const i=kata.length-1;render();const sl=document.querySelectorAll(".slot")[i];if(kata[i]===i){splash("良",sl);sfx("swish")}else sfx("miss");if(kata.length===4&&kata.every((m,j)=>m===j)){setTimeout(()=>{splash("一本",$("#kout"));sfx("slice")},300)}}
+ else if(t.id==="kreset"){kata=[];render()}
+ else if(t.dataset.f){fr=t.dataset.f;render()}
+ else if(t.dataset.m!=null){const i=+t.dataset.m;picked.has(i)?picked.delete(i):picked.add(i);render()}
+ else if(t.id==="stampbtn"){const d=document.querySelector(".day.today");if(d&&!d.classList.contains("done")){d.classList.remove("today");d.textContent="";d.classList.add("done","stamp-in");sfx("stamp");t.disabled=true;t.textContent="Stamped"}}
+});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="unlock"){tryCode();return}const v=$("#say").value.trim();if(v)move(0,v)});
+render();
+}
+</script>
