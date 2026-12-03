@@ -1,0 +1,143 @@
+# RP-02: Cold call a busy ops manager
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-02
+title: Cold call a busy ops manager
+status: draft
+marker: research
+track: beginner
+level: beginner
+call_type: cold_call
+stage_scope:
+- opening
+- objection_handling
+- next_step
+goal: Book a 20-minute discovery meeting at a specific day and time
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- agenda_framing
+- objection_isolation
+- next_step_conversion
+time_limit_min: 5
+expert_ids:
+- jeb_blount
+- sandler
+- chris_voss
+- jeremy_miner
+- jordan_belfort
+coaching_triggers_targeted:
+- T1.1
+- T1.3
+- T5.1
+- T8.2
+must_hit_moments:
+- id: fast_open
+  description: Opens in under 15 seconds (two short messages) with name and company
+  skill_id: agenda_framing
+- id: specific_reason
+  description: 'Gives a specific reason: a trigger or a pain for his role'
+  skill_id: value_alignment
+- id: one_question
+  description: Asks one question, then stops
+  skill_id: question_pacing
+  evidence: No second question in the same message
+- id: brush_off
+  description: Handles the brush-off with Ledge, Mirror, Diagnose, Ask
+  skill_id: objection_isolation
+- id: specific_time
+  description: Asks for a specific day and time, never 'Is now a good time?'
+  skill_id: next_step_conversion
+  evidence: Learner proposes a concrete slot
+meddpicc:
+  metrics:
+    truth: Daniel spends 4 hours a week fixing schedule conflicts
+    revealed_by_fact: four_hours
+  economic_buyer:
+    truth: The COO signs anything over 10,000 USD
+    revealed_by_fact: coo
+  identified_pain:
+    truth: Overtime and missed shifts every week
+    revealed_by_fact: four_hours
+  competition:
+    truth: Signed with a competitor 2 years ago and regrets it; spreadsheets fill the gaps
+    revealed_by_fact: regret
+personas:
+- persona_id: daniel
+  name: Daniel
+  role: Operations manager
+  company: 200-person logistics firm
+  buying_group_role: champion
+  personality: Busy, between meetings, gives you 30 seconds
+  public_brief: Daniel picks up between meetings. You've never spoken before.
+  hidden_profile:
+    pains:
+    - Schedule conflicts eat his week
+    facts:
+    - id: four_hours
+      fact: Spends about 4 hours a week fixing schedule conflicts
+      revealed_when:
+        topic: time spent on scheduling
+        min_question_depth: 2
+    - id: regret
+      fact: Signed with a competitor 2 years ago and regrets it, but won't say so first
+      revealed_when:
+        topic: current tool satisfaction
+        min_question_depth: 3
+        min_trust: 0.5
+    - id: coo
+      fact: The COO signs anything over 10,000 USD
+      revealed_when:
+        topic: who approves purchases
+        min_question_depth: 2
+  objections:
+  - friction_code: PRI
+    text: Not interested.
+    fires_when: learner opens with a pitch
+  - friction_code: EFF
+    text: Just send me something.
+    fires_when: learner has not given a specific reason
+  - friction_code: CMP
+    text: We already have a tool.
+    fires_when: learner names the product category
+  starting_state:
+    trust: 0.3
+    urgency: 0.2
+    problem_ownership: 0.3
+    commitment_stage: 1
+  hang_up:
+    trust_below: 0.2
+    pressure_moves: 3
+  variants:
+  - variant_id: day1
+    description: 'Cadence day 1: never heard of FlowDesk'
+    cadence_ref:
+      cadence_code: CAD-01
+      day: 1
+      step_order: 1
+  - variant_id: day14
+    description: 'Cadence day 14: says he''s happy with what he has'
+    main_friction: CMP
+    cadence_ref:
+      cadence_code: CAD-01
+      day: 14
+      step_order: 15
+  - variant_id: day17
+    description: 'Cadence day 17: guarded and short'
+    starting_state_overrides:
+      trust: 0.2
+    cadence_ref:
+      cadence_code: CAD-01
+      day: 17
+      step_order: 17
+stage_weight_profile: cold_call
+notes_for_editors: 'Valid outcomes: discovery booked with day, time and agenda; referral to the right owner with
+  best time; dated follow-up tied to a renewal; clear disqualification with reason. ''Send me information'' only
+  counts if a follow-up is booked.'
+expert_lenses:
+- jeb_blount
+- sandler
+- chris_voss
+- jeremy_miner
+- jordan_belfort

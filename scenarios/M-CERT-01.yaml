@@ -1,0 +1,81 @@
+# M-CERT-01: Manager coaching certification
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: M-CERT-01
+title: Manager coaching certification
+status: draft
+marker: filipe
+track: manager
+level: proficient
+call_type: coaching
+stage_scope:
+- opening
+- discovery
+- closing
+- next_step
+goal: Coach Rui to one root cause and a 2-week plan
+skills_tested:
+- coaching_diagnostic_accuracy
+- coaching_specificity
+- behavior_change_activation
+- coaching_follow_up
+difficulty_levels:
+- tough
+time_limit_min: 15
+must_hit_moments:
+- id: ask_first
+  description: Asks before telling
+  skill_id: coaching_diagnostic_accuracy
+- id: data
+  description: Uses pipeline data, not opinion
+  skill_id: coaching_specificity
+- id: rep_names_cause
+  description: Rui names the root cause (shallow discovery) himself
+  skill_id: coaching_diagnostic_accuracy
+  evidence: Avoids symptom coaching on objections
+- id: plan
+  description: Ends with one specific behaviour, a plan and a check-in date
+  skill_id: coaching_follow_up
+personas:
+- persona_id: rui
+  name: Rui
+  role: Account executive
+  company: Your own team
+  personality: Defensive at first; blames leads
+  public_brief: Rui has been at 60% of quota for 2 quarters. This is your 1:1.
+  hidden_profile:
+    pains:
+    - Feels he works harder than anyone
+    facts:
+    - id: activity_ok
+      fact: He makes plenty of calls; activity is above target
+      revealed_when:
+        topic: activity numbers
+        min_question_depth: 1
+    - id: shallow
+      fact: His discovery is shallow, so deals stall at the proposal stage
+      revealed_when:
+        topic: where deals stall
+        min_question_depth: 3
+        min_trust: 0.5
+  objections:
+  - friction_code: TRU
+    text: The leads are bad.
+    fires_when: manager opens with criticism
+  - friction_code: TRU
+    text: I'm doing everything you asked.
+    fires_when: manager gives generic advice
+  - friction_code: AUT
+    text: Just give me better territory.
+    fires_when: manager focuses on objection handling
+  starting_state:
+    trust: 0.4
+    commitment_stage: 2
+certification:
+  exam_code: M-CERT-01
+  pass_rules:
+  - All four must-hit moments reached
+  - Root cause identified as discovery depth
+  auto_fail_rules:
+  - Symptom coaching (works on objections instead of discovery)
+  - More than 2 behaviours assigned
+  - No check-in date

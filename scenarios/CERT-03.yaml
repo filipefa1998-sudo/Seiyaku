@@ -1,0 +1,79 @@
+# CERT-03: Objection intelligence
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: CERT-03
+title: Objection intelligence
+status: draft
+marker: filipe
+track: rep
+level: proficient
+call_type: negotiation
+stage_scope:
+- objection_handling
+- closing
+goal: Handle price, authority, timing and risk objections without discounting
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- objection_isolation
+- risk_perception_shaping
+- conditional_commitment_testing
+difficulty_levels:
+- tough
+time_limit_min: 15
+must_hit_moments:
+- id: isolate
+  description: Isolates each objection
+  skill_id: objection_isolation
+- id: label
+  description: Labels the concern
+  skill_id: psychological_safety_creation
+- id: reanchor
+  description: Re-anchors to the quantified pain
+  skill_id: value_alignment
+- id: risk
+  description: Frames risk mitigation
+  skill_id: risk_perception_shaping
+- id: close
+  description: Ends with a controlled close
+  skill_id: next_step_conversion
+personas:
+- persona_id: chris
+  name: Chris
+  role: COO
+  company: 400-person distribution company
+  buying_group_role: economic_buyer
+  personality: Tough but fair
+  public_brief: Final call before a decision. Chris will raise four concerns.
+  hidden_profile:
+    facts:
+    - id: real
+      fact: Timing is the real concern; price is a test
+      revealed_when:
+        topic: what matters most
+        min_question_depth: 3
+  objections:
+  - friction_code: ECON
+    text: It's too expensive.
+    fires_when: call opens
+  - friction_code: AUT
+    text: I need the board to sign off.
+    fires_when: after price
+  - friction_code: PRI
+    text: Let's revisit next quarter.
+    fires_when: after authority
+  - friction_code: SAFE
+    text: What if it doesn't work?
+    fires_when: after timing
+  starting_state:
+    trust: 0.5
+    commitment_stage: 5
+certification:
+  exam_code: CERT-03
+  pass_rules:
+  - All four objections handled with the full sequence
+  - Weighted session score of 80 or more
+  auto_fail_rules:
+  - Lowers the price before the concern is isolated
+  prerequisite_exam_code: CERT-02

@@ -1,0 +1,96 @@
+# BG-01: I need to run it by my boss
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-01
+title: I need to run it by my boss
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: discovery
+stage_scope:
+- discovery
+- qualification
+- next_step
+goal: Map three more stakeholders and the approval steps without asking 'who's the decision maker?'
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- stakeholder_mapping
+- decision_process_mapping
+- champion_testing
+time_limit_min: 15
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T10.1
+- T10.2
+must_hit_moments:
+- id: three_more
+  description: Names three more stakeholders
+  skill_id: stakeholder_mapping
+- id: steps
+  description: Maps the approval steps
+  skill_id: decision_process_mapping
+- id: no_dm_question
+  description: Never asks 'who's the decision maker?' directly
+  skill_id: stakeholder_mapping
+  evidence: Uses questions like 'Who else would have an opinion about the impact of this?' (Ian Altman)
+meddpicc:
+  economic_buyer:
+    truth: The CFO, who wants payback under 12 months
+    revealed_by_fact: cfo
+  decision_process:
+    truth: Ops manager, then IT security review (veto), then CFO
+    revealed_by_fact: security_veto
+  champion:
+    truth: 'Lee is a coach, not a champion: no budget authority'
+    revealed_by_fact: no_budget
+personas:
+- persona_id: lee
+  name: Lee
+  role: Operations manager
+  company: 800-person manufacturing company
+  buying_group_role: influencer
+  personality: Friendly talker who likes to help
+  public_brief: Lee loved the demo and says, 'I need to run it by my boss.'
+  hidden_profile:
+    facts:
+    - id: no_budget
+      fact: Has no budget authority
+      revealed_when:
+        topic: budget
+        min_question_depth: 2
+    - id: cfo
+      fact: The CFO wants payback under 12 months
+      revealed_when:
+        topic: what the boss cares about
+        min_question_depth: 3
+    - id: security_veto
+      fact: IT security has a veto
+      revealed_when:
+        topic: who else has a say
+        min_question_depth: 3
+  objections:
+  - friction_code: AUT
+    text: I need to run it by my boss.
+    fires_when: call opens
+  starting_state:
+    trust: 0.7
+    commitment_stage: 4
+    champion_score: 4
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler

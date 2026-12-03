@@ -1,0 +1,60 @@
+# CERT-04: Forecast defence
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: CERT-04
+title: Forecast defence
+status: draft
+marker: filipe
+track: rep
+level: advanced
+call_type: deal_review
+stage_scope:
+- qualification
+- closing
+goal: Defend 3 simulated Commit deals under challenge
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- decision_process_mapping
+- next_step_conversion
+- alignment_based_closing
+difficulty_levels:
+- tough
+time_limit_min: 15
+must_hit_moments:
+- id: probability
+  description: Shows probability scoring for each deal
+  skill_id: decision_process_mapping
+- id: justify
+  description: Justifies each Commit category with evidence
+  skill_id: alignment_based_closing
+- id: next_steps
+  description: Every deal has a dated next step
+  skill_id: next_step_conversion
+personas:
+- persona_id: challenger_mgr
+  name: Morgan
+  role: Sales manager
+  company: Your own team
+  personality: Calm, sceptical
+  public_brief: Morgan reviews your three Commit deals.
+  hidden_profile:
+    facts:
+    - id: weak_deal
+      fact: One of the three deals has no economic buyer contact
+      revealed_when:
+        topic: deal evidence
+        min_question_depth: 2
+  starting_state:
+    trust: 0.5
+    commitment_stage: 3
+certification:
+  exam_code: CERT-04
+  pass_rules:
+  - All three deals defended with evidence, or correctly downgraded
+  auto_fail_rules:
+  - Hope language ('I feel good about it')
+  - Emotional forecasting
+  - A vague next step on any deal
+  prerequisite_exam_code: CERT-03

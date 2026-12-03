@@ -1,0 +1,101 @@
+# CERT-01: Discovery authorization
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: CERT-01
+title: Discovery authorization
+status: draft
+marker: filipe
+track: rep
+level: proficient
+call_type: discovery
+stage_scope:
+- opening
+- discovery
+- problem_expansion
+- qualification
+- next_step
+goal: Run a 20-minute discovery and earn permission to move on
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- problem_expansion
+- decision_process_mapping
+- alignment_based_closing
+- diagnostic_depth
+difficulty_levels:
+- tough
+time_limit_min: 20
+must_hit_moments:
+- id: leak
+  description: Quantifies the annual financial leak
+  skill_id: problem_expansion
+- id: decision_map
+  description: Maps decision authority and process
+  skill_id: decision_process_mapping
+- id: timeline
+  description: Finds timeline pressure
+  skill_id: urgency_calibration
+- id: emotion
+  description: Finds the emotional driver
+  skill_id: problem_ownership_creation
+- id: summary
+  description: Summarises the pain and gets agreement
+  skill_id: alignment_based_closing
+- id: permission
+  description: Earns permission to move on
+  skill_id: next_step_conversion
+personas:
+- persona_id: grace
+  name: Grace
+  role: Head of operations
+  company: 400-person distribution company
+  buying_group_role: champion
+  personality: Open but busy
+  public_brief: First discovery meeting, booked from a cold call.
+  hidden_profile:
+    facts:
+    - id: leak
+      fact: Unplanned overtime costs about 480,000 USD a year
+      revealed_when:
+        topic: cost of the problem
+        min_question_depth: 3
+    - id: approver
+      fact: The COO approves; finance reviews anything over 25,000 USD
+      revealed_when:
+        topic: who approves
+        min_question_depth: 2
+    - id: deadline
+      fact: The board wants overtime down before the next budget cycle in 5 months
+      revealed_when:
+        topic: timeline
+        min_question_depth: 3
+    - id: emotion
+      fact: She is embarrassed presenting the overtime numbers every month
+      revealed_when:
+        topic: how it affects her
+        min_question_depth: 4
+        min_trust: 0.6
+  starting_state:
+    trust: 0.5
+    commitment_stage: 2
+certification:
+  exam_code: CERT-01
+  pass_rules:
+  - All six must-hit moments reached
+  - Weighted session score of 80 or more
+  auto_fail_rules:
+  - No quantified dollar impact
+  - No economic buyer identified
+  - No decision process clarity
+  - No timeline pressure
+  - No confirmed consequence
+  - Any pitching during discovery
+  - Learner writes more than 50% of the words in the conversation
+meddpicc:
+  metrics:
+    truth: About 480,000 USD a year in unplanned overtime
+    revealed_by_fact: leak
+  economic_buyer:
+    truth: The COO
+    revealed_by_fact: approver

@@ -1,0 +1,96 @@
+# RP-04: We're happy with what we have
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-04
+title: We're happy with what we have
+status: draft
+marker: guess
+track: rep
+level: proficient
+call_type: discovery
+stage_scope:
+- discovery
+- problem_expansion
+- value_positioning
+- next_step
+goal: Create doubt about the status quo and book a demo
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- problem_ownership_creation
+- risk_perception_shaping
+- value_alignment
+time_limit_min: 10
+expert_ids:
+- dixon_adamson
+- jeremy_miner
+coaching_triggers_targeted:
+- T2.3
+- T3.1
+- T4.1
+must_hit_moments:
+- id: respects
+  description: Respects what he built; never criticises the spreadsheet directly
+  skill_id: psychological_safety_creation
+- id: risk
+  description: Asks about risk and the cost of doing nothing
+  skill_id: problem_expansion
+  evidence: Buyer mentions the schedulers who quit
+- id: demo
+  description: Books a demo with a date
+  skill_id: next_step_conversion
+meddpicc:
+  identified_pain:
+    truth: Two schedulers quit last year, partly because of the spreadsheet
+    revealed_by_fact: quit
+  competition:
+    truth: 'Status quo: a spreadsheet Tom built himself'
+    known_at_start: true
+personas:
+- persona_id: tom
+  name: Tom
+  role: Operations director
+  company: 350-person retail chain
+  buying_group_role: economic_buyer
+  personality: Proud, practical, a little defensive
+  public_brief: Tom built the current spreadsheet system himself and is proud of it.
+  hidden_profile:
+    pains:
+    - Depends on one scheduler who knows the spreadsheet
+    facts:
+    - id: quit
+      fact: Two schedulers quit last year partly because of the spreadsheet
+      revealed_when:
+        topic: staff turnover
+        min_question_depth: 3
+        min_trust: 0.5
+    - id: third_leaves
+      fact: He worries what happens when the third one leaves
+      revealed_when:
+        topic: risk if a key person leaves
+        min_question_depth: 4
+        min_trust: 0.6
+  objections:
+  - friction_code: CMP
+    text: It works fine.
+    fires_when: learner implies the spreadsheet is bad
+  - friction_code: EFF
+    text: Switching is a pain.
+    fires_when: learner proposes a switch before risk is discussed
+  - friction_code: ECON
+    text: We don't have budget.
+    fires_when: learner mentions price before cost of doing nothing
+  starting_state:
+    trust: 0.4
+    problem_ownership: 0.2
+    commitment_stage: 2
+  variants:
+  - variant_id: defensive
+    description: Takes any comment on the spreadsheet personally
+    starting_state_overrides:
+      trust: 0.3
+stage_weight_profile: discovery
+expert_lenses:
+- dixon_adamson
+- jeremy_miner

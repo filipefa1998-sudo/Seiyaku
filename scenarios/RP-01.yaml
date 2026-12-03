@@ -1,0 +1,106 @@
+# RP-01: Get past the gatekeeper
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-01
+title: Get past the gatekeeper
+status: draft
+marker: guess
+track: beginner
+level: beginner
+call_type: cold_call
+stage_scope:
+- prospecting
+- opening
+- next_step
+goal: Get transferred, or get the decision-maker's name and best time to call
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- agenda_framing
+- psychological_safety_creation
+- next_step_conversion
+time_limit_min: 5
+expert_ids:
+- jeb_blount
+- mike_weinberg
+- aaron_ross
+coaching_triggers_targeted:
+- T1.3
+- T3.2
+must_hit_moments:
+- id: uses_name
+  description: Uses her name and treats her as an ally
+  skill_id: psychological_safety_creation
+- id: honest_reason
+  description: Gives an honest one-sentence reason for the call
+  skill_id: agenda_framing
+  evidence: No pretending to know the executive, no hiding the purpose
+- id: email_to_question
+  description: Turns 'just send an email' into a question about what the owner cares about
+  skill_id: priority_detection
+- id: owner_and_time
+  description: Leaves with the owner's name and best time to call
+  skill_id: next_step_conversion
+personas:
+- persona_id: marta
+  name: Marta
+  role: Office manager
+  company: 200-person logistics firm
+  buying_group_role: gatekeeper
+  personality: Polite and protective; screens about 20 sales calls a week
+  public_brief: You're calling the main line. Marta answers.
+  hidden_profile:
+    pains:
+    - The ops team complains to her about shift scheduling
+    facts:
+    - id: helps_real_people
+      fact: She helps anyone who treats her as a person and gives a real reason
+      revealed_when:
+        topic: reason for the call
+        min_question_depth: 1
+        min_trust: 0.5
+    - id: ops_complaints
+      fact: The ops team complains about shift scheduling every week
+      revealed_when:
+        topic: what the team struggles with
+        min_question_depth: 2
+    - id: owner
+      fact: Daniel, the operations manager, owns scheduling; best reached before 9am
+      revealed_when:
+        topic: who owns scheduling
+        min_question_depth: 2
+        min_trust: 0.5
+  objections:
+  - friction_code: PRI
+    text: What is this regarding?
+    fires_when: call opens
+  - friction_code: EFF
+    text: Can you just send an email?
+    fires_when: learner gives a vague reason
+  - friction_code: AUT
+    text: He's not available.
+    fires_when: learner asks to be put through without a reason
+  - friction_code: CMP
+    text: We already have a vendor.
+    fires_when: learner mentions the product category
+  starting_state:
+    trust: 0.4
+    commitment_stage: 1
+  hang_up:
+    trust_below: 0.2
+    pressure_moves: 2
+  variants:
+  - variant_id: busy
+    description: Phones ringing; she gives 20 seconds
+    starting_state_overrides:
+      trust: 0.3
+  - variant_id: friendly
+    description: Chatty and curious about the call
+    starting_state_overrides:
+      trust: 0.55
+stage_weight_profile: cold_call
+expert_lenses:
+- jeb_blount
+- mike_weinberg
+- aaron_ross

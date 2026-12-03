@@ -1,0 +1,93 @@
+# BG-03: Ten minutes with the CFO
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-03
+title: Ten minutes with the CFO
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: demo
+stage_scope:
+- value_positioning
+- objection_handling
+- closing
+goal: Present the business case in the CFO's numbers, handle 'why now', and leave with a priority decision or a
+  clear no
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- economic_buyer_access
+- value_alignment
+- cognitive_simplicity
+time_limit_min: 10
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T4.1
+- T4.3
+must_hit_moments:
+- id: his_numbers
+  description: Presents the case in payback and risk terms
+  skill_id: value_alignment
+- id: why_now
+  description: Handles 'why now' with the cost of delay
+  skill_id: risk_perception_shaping
+- id: decision
+  description: Leaves with a priority decision or a clear no
+  skill_id: next_step_conversion
+meddpicc:
+  economic_buyer:
+    truth: Paul, the CFO
+    known_at_start: true
+  metrics:
+    truth: Cares only about payback and risk
+    revealed_by_fact: payback_risk
+  competition:
+    truth: A competing project wants the same budget
+    revealed_by_fact: competing_project
+personas:
+- persona_id: paul
+  name: Paul
+  role: CFO
+  company: 800-person manufacturing company
+  buying_group_role: economic_buyer
+  personality: Time-poor and direct
+  public_brief: You have 10 minutes with Paul, the CFO.
+  hidden_profile:
+    facts:
+    - id: payback_risk
+      fact: Cares only about payback and risk
+      revealed_when:
+        topic: what he needs to decide
+        min_question_depth: 1
+    - id: competing_project
+      fact: A competing project wants the same budget
+      revealed_when:
+        topic: other priorities
+        min_question_depth: 2
+  objections:
+  - friction_code: PRI
+    text: Why now?
+    fires_when: learner presents features
+  - friction_code: ECON
+    text: What's the payback?
+    fires_when: call opens
+  starting_state:
+    trust: 0.3
+    commitment_stage: 3
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler

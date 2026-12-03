@@ -1,0 +1,108 @@
+# RP-06: Demo to a champion and a sceptical CFO
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-06
+title: Demo to a champion and a sceptical CFO
+status: draft
+marker: guess
+track: rep
+level: advanced
+call_type: demo
+stage_scope:
+- discovery
+- value_positioning
+- objection_handling
+- closing
+- next_step
+goal: Win the CFO's agreement to a 60-day pilot
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- value_alignment
+- alignment_based_closing
+- objection_isolation
+- economic_buyer_access
+time_limit_min: 15
+expert_ids:
+- dixon_adamson
+- john_mcmahon
+coaching_triggers_targeted:
+- T4.1
+- T6.2
+- T10.1
+turn_order: addressed_first
+must_hit_moments:
+- id: recap_late
+  description: Recaps for the late joiner
+  skill_id: alignment_based_closing
+  persona_id: mark
+- id: bring_in_cfo
+  description: Brings Mark in with a question
+  skill_id: buyer_led_reasoning
+  persona_id: mark
+- id: pilot
+  description: Proposes a pilot with success criteria
+  skill_id: next_step_conversion
+  persona_id: mark
+meddpicc:
+  economic_buyer:
+    truth: Mark, the CFO
+    known_at_start: true
+  metrics:
+    truth: Mark approves if payback is under 6 months
+    revealed_by_fact: payback
+  champion:
+    truth: Sofia, who oversells and annoys Mark
+    known_at_start: true
+personas:
+- persona_id: sofia
+  name: Sofia
+  role: Head of operations
+  company: 500-person healthcare group
+  buying_group_role: champion
+  personality: Enthusiastic; oversells
+  public_brief: Sofia loves FlowDesk and set up this demo.
+  hidden_profile:
+    facts:
+    - id: oversell
+      fact: Her enthusiasm annoys Mark if she oversells
+      revealed_when:
+        topic: how Mark sees the project
+        min_question_depth: 2
+  starting_state:
+    trust: 0.8
+    commitment_stage: 4
+    champion_score: 6
+- persona_id: mark
+  name: Mark
+  role: CFO
+  company: 500-person healthcare group
+  buying_group_role: economic_buyer
+  personality: Sceptical, wants numbers
+  joins_at_min: 5
+  public_brief: Mark, the CFO, may join part-way through.
+  hidden_profile:
+    facts:
+    - id: payback
+      fact: He will approve a 60-day pilot if payback is under 6 months
+      revealed_when:
+        topic: what he needs to approve
+        min_question_depth: 2
+  objections:
+  - friction_code: ECON
+    text: What's the ROI?
+    fires_when: joins the call
+  - friction_code: PRI
+    text: Why now?
+    fires_when: learner presents features without a cost of delay
+  - friction_code: SAFE
+    text: What if adoption fails?
+    fires_when: learner proposes a full rollout
+  starting_state:
+    trust: 0.3
+    commitment_stage: 3
+stage_weight_profile: demo
+expert_lenses:
+- dixon_adamson
+- john_mcmahon

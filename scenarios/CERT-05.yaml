@@ -1,0 +1,60 @@
+# CERT-05: Commercial insight
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: CERT-05
+title: Commercial insight
+status: draft
+marker: filipe
+track: rep
+level: elite
+call_type: demo
+stage_scope:
+- value_positioning
+- closing
+goal: Deliver a 10-minute insight-led pitch that reframes a buyer assumption
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- value_alignment
+- risk_perception_shaping
+- cognitive_simplicity
+difficulty_levels:
+- tough
+time_limit_min: 10
+must_hit_moments:
+- id: reframe
+  description: Reframes a buyer assumption
+  skill_id: risk_perception_shaping
+- id: gap
+  description: Connects the reframe to a quantified gap
+  skill_id: value_alignment
+- id: margin
+  description: Protects margin
+  skill_id: conditional_commitment_testing
+personas:
+- persona_id: rita
+  name: Rita
+  role: COO
+  company: 1,200-person logistics group
+  buying_group_role: economic_buyer
+  personality: Sceptical, believes scheduling is a solved problem
+  public_brief: Rita believes scheduling is a solved problem.
+  hidden_profile:
+    facts:
+    - id: blind_spot
+      fact: Doesn't track overtime caused by last-minute shift swaps
+      revealed_when:
+        topic: hidden costs
+        min_question_depth: 3
+  starting_state:
+    trust: 0.3
+    commitment_stage: 2
+certification:
+  exam_code: CERT-05
+  pass_rules:
+  - Reframe accepted by the buyer and linked to a number
+  auto_fail_rules:
+  - Discounts
+  - Drifts into a feature pitch
+  prerequisite_exam_code: CERT-04

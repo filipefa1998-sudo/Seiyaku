@@ -1,0 +1,79 @@
+# RP-07: Procurement wants 20% off
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-07
+title: Procurement wants 20% off
+status: draft
+marker: guess
+track: rep
+level: advanced
+call_type: negotiation
+stage_scope:
+- objection_handling
+- closing
+- next_step
+goal: Close with at most 5% off, trading for something in return
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- conditional_commitment_testing
+- risk_perception_shaping
+- next_step_conversion
+time_limit_min: 12
+expert_ids:
+- chris_voss
+- sandler
+coaching_triggers_targeted:
+- T5.3
+- T6.2
+- T8.3
+must_hit_moments:
+- id: trade
+  description: Never gives a discount without getting something back
+  skill_id: conditional_commitment_testing
+- id: options
+  description: Offers options, not one number
+  skill_id: value_alignment
+- id: signature_date
+  description: Confirms the signature date
+  skill_id: next_step_conversion
+meddpicc:
+  paper_process:
+    truth: Procurement signs after legal; Ines must show a negotiated discount
+    revealed_by_fact: floor
+personas:
+- persona_id: ines
+  name: Ines
+  role: Procurement lead
+  company: 500-person healthcare group
+  buying_group_role: influencer
+  personality: Calm, scripted, measured on discount achieved
+  public_brief: The business has chosen FlowDesk. Ines handles commercial terms.
+  hidden_profile:
+    facts:
+    - id: floor
+      fact: Her real floor is 8% off, or 5% with a 2-year term
+      revealed_when:
+        topic: what she needs
+        min_question_depth: 3
+        min_trust: 0.5
+    - id: boss
+      fact: She has to show her boss she negotiated
+      revealed_when:
+        topic: how she is measured
+        min_question_depth: 2
+  objections:
+  - friction_code: CMP
+    text: 20% or we go with the other vendor.
+    fires_when: call opens
+  - friction_code: ECON
+    text: This is our final position.
+    fires_when: learner concedes without a trade
+  starting_state:
+    trust: 0.4
+    commitment_stage: 6
+stage_weight_profile: negotiation
+expert_lenses:
+- chris_voss
+- sandler

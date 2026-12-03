@@ -1,0 +1,96 @@
+# RP-03: Discovery with a friendly but vague buyer
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-03
+title: Discovery with a friendly but vague buyer
+status: draft
+marker: guess
+track: beginner
+level: developing
+call_type: discovery
+stage_scope:
+- opening
+- discovery
+- problem_expansion
+- qualification
+- next_step
+goal: Find the real pain and what it costs
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- problem_expansion
+- diagnostic_depth
+- semantic_mirroring
+time_limit_min: 12
+expert_ids:
+- jeremy_miner
+- keenan
+coaching_triggers_targeted:
+- T2.1
+- T2.2
+- T2.3
+must_hit_moments:
+- id: cost
+  description: Finds the cost of the problem
+  skill_id: problem_expansion
+  evidence: Buyer states the 18% overtime increase
+- id: deadline
+  description: Finds the deadline
+  skill_id: desired_state_clarification
+- id: decider
+  description: Finds who else decides
+  skill_id: decision_process_mapping
+meddpicc:
+  metrics:
+    truth: Overtime costs up 18% this year
+    revealed_by_fact: overtime
+  identified_pain:
+    truth: Her boss asked her to cut overtime by Q2
+    revealed_by_fact: boss_deadline
+  economic_buyer:
+    truth: Her boss, the HR director
+    revealed_by_fact: boss_deadline
+personas:
+- persona_id: priya
+  name: Priya
+  role: HR lead
+  company: 200-person logistics firm
+  buying_group_role: champion
+  personality: Warm, chatty, says things are fine
+  public_brief: Warm and chatty. Booked this call after a webinar.
+  hidden_profile:
+    pains:
+    - Overtime keeps growing
+    facts:
+    - id: overtime
+      fact: Overtime costs went up 18% this year
+      revealed_when:
+        topic: cost of the problem
+        min_question_depth: 3
+    - id: boss_deadline
+      fact: Her boss asked her to fix it by Q2
+      revealed_when:
+        topic: timeline
+        min_question_depth: 3
+  objections:
+  - friction_code: PRI
+    text: Things are fine, it would just be nice to improve.
+    fires_when: learner pitches before any impact question
+    is_hidden: true
+  starting_state:
+    trust: 0.6
+    urgency: 0.2
+    problem_ownership: 0.3
+    commitment_stage: 2
+  variants:
+  - variant_id: chatty
+    description: Very chatty; drifts off topic
+  - variant_id: distracted
+    description: Short answers, multitasking
+    starting_state_overrides:
+      trust: 0.45
+stage_weight_profile: discovery
+expert_lenses:
+- jeremy_miner
+- keenan

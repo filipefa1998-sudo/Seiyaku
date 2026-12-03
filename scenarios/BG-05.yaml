@@ -1,0 +1,81 @@
+# BG-05: The 11th-hour stakeholder
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-05
+title: The 11th-hour stakeholder
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: negotiation
+stage_scope:
+- qualification
+- objection_handling
+- next_step
+goal: Stay calm, map the paper process, and get the champion to defend the criteria
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- decision_process_mapping
+- opponent_handling
+- mutual_plan
+time_limit_min: 15
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T6.3
+- T10.1
+must_hit_moments:
+- id: calm
+  description: Stays calm; no defensive reply
+  skill_id: psychological_safety_creation
+- id: paper
+  description: Maps the paper process and the three-bid rule
+  skill_id: decision_process_mapping
+- id: champion_defends
+  description: Gets the champion to defend the decision criteria
+  skill_id: champion_testing
+meddpicc:
+  paper_process:
+    truth: Three-bid rule and a vendor-risk checklist
+    revealed_by_fact: three_bid
+  competition:
+    truth: Two more bids required
+    revealed_by_fact: three_bid
+personas:
+- persona_id: omar
+  name: Omar
+  role: Procurement lead
+  company: 800-person manufacturing company
+  buying_group_role: influencer
+  personality: Polite, rule-bound
+  public_brief: Week 8 of the deal. Omar from procurement joins for the first time.
+  hidden_profile:
+    facts:
+    - id: three_bid
+      fact: Has a three-bid rule and a vendor-risk checklist
+      revealed_when:
+        topic: purchasing rules
+        min_question_depth: 2
+  objections:
+  - friction_code: CMP
+    text: We need two more bids before we can sign.
+    fires_when: call opens
+  starting_state:
+    trust: 0.4
+    commitment_stage: 5
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler

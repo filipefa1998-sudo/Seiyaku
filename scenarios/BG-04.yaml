@@ -1,0 +1,157 @@
+# BG-04: The committee call
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-04
+title: The committee call
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: demo
+stage_scope:
+- value_positioning
+- objection_handling
+- closing
+- next_step
+goal: Give each person their own reason, surface the hidden objection, and agree a group up-front contract with
+  next steps
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- tailored_value
+- opponent_handling
+- mutual_plan
+- stakeholder_mapping
+time_limit_min: 15
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T3.3
+- T5.1
+- T10.1
+must_hit_moments:
+- id: cfo_reason
+  description: Gives the CFO his own reason
+  skill_id: tailored_value
+  persona_id: paul
+- id: security_reason
+  description: Gives IT security its own proof
+  skill_id: tailored_value
+  persona_id: noor
+- id: user_reason
+  description: Gives the end-user lead their own reason
+  skill_id: tailored_value
+  persona_id: sam
+- id: blocker
+  description: Asks why the VP opposes before answering
+  skill_id: opponent_handling
+  persona_id: vera
+- id: group_contract
+  description: Agrees a group up-front contract with dated next steps
+  skill_id: mutual_plan
+meddpicc:
+  decision_criteria:
+    truth: Payback (CFO), data security (IT), ease of use (users)
+    revealed_by_fact: criteria
+  competition:
+    truth: Vera prefers building in-house
+    revealed_by_fact: build_in_house
+personas:
+- persona_id: paul
+  name: Paul
+  role: CFO
+  company: 800-person manufacturing company
+  buying_group_role: economic_buyer
+  personality: Numbers first
+  public_brief: CFO.
+  hidden_profile:
+    facts:
+    - id: criteria
+      fact: Wants payback under 12 months
+      revealed_when:
+        topic: what each person needs
+        min_question_depth: 2
+  starting_state:
+    trust: 0.4
+    commitment_stage: 3
+- persona_id: noor
+  name: Noor
+  role: IT security lead
+  company: 800-person manufacturing company
+  buying_group_role: influencer
+  personality: Careful, process-driven
+  public_brief: IT security lead.
+  hidden_profile:
+    facts:
+    - id: sso
+      fact: Needs SSO and a data processing agreement before anything else
+      revealed_when:
+        topic: security requirements
+        min_question_depth: 2
+  objections:
+  - friction_code: SAFE
+    text: Where is our data stored?
+    fires_when: learner skips security
+  starting_state:
+    trust: 0.4
+    commitment_stage: 3
+- persona_id: sam
+  name: Sam
+  role: Shift supervisors' lead
+  company: 800-person manufacturing company
+  buying_group_role: user
+  personality: Practical, worried about extra work
+  public_brief: Leads the shift supervisors who would use FlowDesk.
+  hidden_profile:
+    facts:
+    - id: adoption
+      fact: Last tool failed because nobody trained the supervisors
+      revealed_when:
+        topic: past rollouts
+        min_question_depth: 3
+  objections:
+  - friction_code: EFF
+    text: My team doesn't have time to learn another tool.
+    fires_when: learner ignores users
+  starting_state:
+    trust: 0.5
+    commitment_stage: 3
+- persona_id: vera
+  name: Vera
+  role: VP of operations
+  company: 800-person manufacturing company
+  buying_group_role: blocker
+  personality: Sceptical, quiet until challenged
+  public_brief: VP of operations.
+  hidden_profile:
+    facts:
+    - id: build_in_house
+      fact: Prefers building in-house with her own team
+      revealed_when:
+        topic: why she hesitates
+        min_question_depth: 3
+        min_trust: 0.5
+  objections:
+  - friction_code: CMP
+    text: We could build this ourselves.
+    fires_when: learner asks what concerns her
+    is_hidden: true
+  starting_state:
+    trust: 0.2
+    commitment_stage: 2
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+turn_order: addressed_first
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler

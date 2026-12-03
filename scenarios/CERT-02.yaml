@@ -1,0 +1,60 @@
+# CERT-02: Qualification authorization (MEDDPICC)
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: CERT-02
+title: Qualification authorization (MEDDPICC)
+status: draft
+marker: filipe
+track: rep
+level: proficient
+call_type: deal_review
+stage_scope:
+- qualification
+goal: Defend a simulated deal's MEDDPICC under questioning
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- decision_process_mapping
+- economic_buyer_access
+- champion_testing
+difficulty_levels:
+- tough
+time_limit_min: 15
+must_hit_moments:
+- id: eb
+  description: Names economic buyer access
+  skill_id: economic_buyer_access
+- id: champion
+  description: Shows champion strength with evidence
+  skill_id: champion_testing
+- id: criteria
+  description: States decision criteria clearly
+  skill_id: decision_process_mapping
+- id: timeline
+  description: Shows a committed timeline
+  skill_id: next_step_conversion
+personas:
+- persona_id: interrogator
+  name: Morgan
+  role: Sales manager
+  company: Your own team
+  personality: Direct, asks follow-ups until satisfied
+  public_brief: Morgan will question you on the FlowDesk deal file you were given.
+  hidden_profile:
+    facts:
+    - id: gap
+      fact: The deal file is missing the paper process; Morgan will probe it
+      revealed_when:
+        topic: paper process
+        min_question_depth: 2
+  starting_state:
+    trust: 0.5
+    commitment_stage: 3
+certification:
+  exam_code: CERT-02
+  pass_rules:
+  - Answers every MEDDPICC question with evidence from the deal file
+  auto_fail_rules:
+  - Any MEDDPICC element left incomplete
+  prerequisite_exam_code: CERT-01

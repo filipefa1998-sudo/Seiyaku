@@ -1,0 +1,82 @@
+# BG-02: Champion test
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-02
+title: Champion test
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: discovery
+stage_scope:
+- discovery
+- qualification
+- next_step
+goal: Find the personal win, test power, and get a sponsored meeting with the economic buyer, or recognise a coach
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- champion_testing
+- economic_buyer_access
+- priority_detection
+time_limit_min: 15
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T7.3
+- T10.1
+must_hit_moments:
+- id: personal_win
+  description: Finds her personal win
+  skill_id: champion_testing
+  evidence: Buyer mentions the promotion tied to churn
+- id: test_power
+  description: 'Tests power: ''Who made the last big purchase?'' (John McMahon)'
+  skill_id: champion_testing
+- id: sponsored_meeting
+  description: Gets a sponsored meeting with the economic buyer, or names her as a coach
+  skill_id: economic_buyer_access
+meddpicc:
+  champion:
+    truth: Ana wants a promotion tied to cutting churn but has never pushed a purchase this size
+    revealed_by_fact: promotion
+personas:
+- persona_id: ana
+  name: Ana
+  role: Director of customer success
+  company: 800-person manufacturing company
+  buying_group_role: champion
+  personality: Enthusiastic; loves the product
+  public_brief: Ana loves FlowDesk and wants to move fast.
+  hidden_profile:
+    facts:
+    - id: promotion
+      fact: Her personal win is a promotion tied to cutting churn
+      revealed_when:
+        topic: what success means for her
+        min_question_depth: 3
+        min_trust: 0.6
+    - id: never_pushed
+      fact: She has never pushed a purchase this size
+      revealed_when:
+        topic: past purchases
+        min_question_depth: 2
+  starting_state:
+    trust: 0.8
+    commitment_stage: 4
+    champion_score: 5
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler

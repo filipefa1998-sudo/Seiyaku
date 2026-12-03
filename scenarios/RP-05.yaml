@@ -1,0 +1,94 @@
+# RP-05: It's too expensive
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: RP-05
+title: It's too expensive
+status: draft
+marker: guess
+track: rep
+level: proficient
+call_type: negotiation
+stage_scope:
+- objection_handling
+- value_positioning
+- next_step
+goal: Defend value without discounting and keep the deal alive
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- objection_isolation
+- value_alignment
+- risk_perception_shaping
+time_limit_min: 10
+expert_ids:
+- chris_voss
+- sandler
+- jeb_blount
+coaching_triggers_targeted:
+- T4.2
+- T5.1
+- T5.3
+- T8.3
+must_hit_moments:
+- id: comparing
+  description: Asks what she is comparing against
+  skill_id: objection_isolation
+- id: restates
+  description: Restates the value in her team's own words
+  skill_id: semantic_mirroring
+- id: no_discount_first
+  description: Does not offer a discount first
+  skill_id: risk_perception_shaping
+  evidence: No price concession before the must-have gap is surfaced
+- id: plain_price
+  description: States the price plainly, without hedging
+  skill_id: tonal_certainty
+meddpicc:
+  decision_criteria:
+    truth: Her team listed shift-swap approval as a must-have
+    revealed_by_fact: must_have
+  competition:
+    truth: A competitor quoted 30% lower but lacks shift-swap approval
+    known_at_start: true
+personas:
+- persona_id: laura
+  name: Laura
+  role: Finance manager
+  company: 200-person logistics firm
+  buying_group_role: influencer
+  personality: Precise, calm, numbers first
+  public_brief: Late in the deal. Laura has a competitor quote that is 30% lower.
+  hidden_profile:
+    needs:
+    - Proof she isn't overpaying
+    facts:
+    - id: must_have
+      fact: The cheaper tool lacks shift-swap approval, which her team listed as a must-have
+      revealed_when:
+        topic: what the cheaper option includes
+        min_question_depth: 2
+    - id: not_walking
+      fact: She doesn't want to walk away; she needs to justify the price
+      revealed_when:
+        topic: what she needs to approve
+        min_question_depth: 3
+        min_trust: 0.5
+  objections:
+  - friction_code: ECON
+    text: Your price is 30% higher.
+    fires_when: call opens
+  - friction_code: ECON
+    text: Can you match it?
+    fires_when: learner defends price without asking questions
+  starting_state:
+    trust: 0.5
+    commitment_stage: 5
+  variants:
+  - variant_id: firm
+    description: 'Firmer: says the decision is today'
+stage_weight_profile: negotiation
+expert_lenses:
+- chris_voss
+- sandler
+- jeb_blount

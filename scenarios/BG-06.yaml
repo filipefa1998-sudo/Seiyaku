@@ -1,0 +1,77 @@
+# BG-06: The champion leaves
+# Seiyaku role-play scenario. Validated against schemas/scenario.schema.json.
+code: BG-06
+title: The champion leaves
+status: draft
+marker: research
+track: rep
+level: elite
+call_type: discovery
+stage_scope:
+- discovery
+- problem_expansion
+- next_step
+goal: Rebuild the case in the new person's terms and find a second contact
+product:
+  name: FlowDesk
+  summary: Team scheduling software
+  price: about 40 USD per user per month
+skills_tested:
+- stakeholder_mapping
+- value_alignment
+- champion_testing
+time_limit_min: 15
+expert_ids:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
+coaching_triggers_targeted:
+- T3.1
+- T10.1
+must_hit_moments:
+- id: their_terms
+  description: Rebuilds the case in the new manager's terms
+  skill_id: value_alignment
+- id: second_thread
+  description: Finds a second contact
+  skill_id: stakeholder_mapping
+meddpicc:
+  champion:
+    truth: No champion yet; Beth may become one if the case is hers
+    revealed_by_fact: pet_project
+personas:
+- persona_id: beth
+  name: Beth
+  role: New operations manager
+  company: 800-person manufacturing company
+  buying_group_role: influencer
+  personality: Cautious, no history with the deal
+  public_brief: Your champion left. Beth replaced them last month.
+  hidden_profile:
+    facts:
+    - id: pet_project
+      fact: Thinks the project was the old manager's pet idea
+      revealed_when:
+        topic: her view of the project
+        min_question_depth: 2
+        min_trust: 0.4
+  objections:
+  - friction_code: PRI
+    text: I'm not sure this is a priority for me.
+    fires_when: learner repeats the old pitch
+  starting_state:
+    trust: 0.3
+    commitment_stage: 2
+    champion_score: 2
+notes_for_editors: 'Buying-group pack: set up now, to discuss with Filipe later. Also scores a 1 to 10 champion
+  score.'
+expert_lenses:
+- ian_altman
+- john_mcmahon
+- jill_konrath
+- anthony_iannarino
+- miller_heiman
+- sandler
