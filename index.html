@@ -682,14 +682,18 @@ const tag = document.createElement("style"); tag.textContent = css; document.hea
 
 // ---------- connection
 const cfg = () => st.get("seiyaku.ai", { url: "", pass: "", who: "" });
-const ready = () => { const a = cfg(); return !!(a.url && a.pass); };
-const me = () => String(cfg().who || "").trim();
+const ready = () => { const a = cfg(); return !!(a.url && (a.pass || a.session)); };
+const user = () => cfg().user || null;
+const me = () => String((user() && user().name) || cfg().who || "").trim();
+const setCfg = o => st.set("seiyaku.ai", Object.assign(cfg(), o));
+const site = () => location.href.split("#")[0];
 async function call(path, body, method) {
   const a = cfg(); let res;
   try {
-    res = await fetch(a.url.replace(/\/+$/, "") + path, { method: method || (body ? "POST" : "GET"), headers: { "content-type": "application/json", "x-seiyaku-pass": a.pass }, body: body ? JSON.stringify(body) : undefined });
+    res = await fetch(a.url.replace(/\/+$/, "") + path, { method: method || (body ? "POST" : "GET"), headers: Object.assign({ "content-type": "application/json" }, a.session ? { "x-seiyaku-session": a.session } : { "x-seiyaku-pass": a.pass || "" }), body: body ? JSON.stringify(body) : undefined });
   } catch (e) { throw new Error("Can't reach your AI server. Check the address in AI settings."); }
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && a.session && !/^\/auth\//.test(path)) { setCfg({ session: "", user: null }); }
   if (!res.ok) throw new Error(data.error || `The AI server answered with error ${res.status}.`);
   return data;
 }
@@ -699,7 +703,7 @@ const LOG = () => st.get("seiyaku.log", []);
 function logRound(e) { const l = LOG(); l.push(Object.assign({ t: Date.now() }, e)); st.set("seiyaku.log", l.slice(-3000)); kick(); }
 
 // ---------- progress saved across devices
-const SYNC = ["seiyaku.learn", "seiyaku.defeat", "seiyaku.log", "seiyaku.calls", "seiyaku.lines", "seiyaku.saved", "seiyaku.box", "seiyaku.industry", "seiyaku.industryCustom", "seiyaku.process"];
+const SYNC = ["seiyaku.learn", "seiyaku.defeat", "seiyaku.log", "seiyaku.calls", "seiyaku.lines", "seiyaku.saved", "seiyaku.box", "seiyaku.industry", "seiyaku.industryCustom", "seiyaku.process", "seiyaku.kpi", "seiyaku.review", "seiyaku.branch", "seiyaku.drill", "seiyaku.best"];
 const uniq = (a, key) => { const m = new Map(); a.forEach(x => m.set(key(x), x)); return [...m.values()]; };
 function merge(k, a, b) {
   if (a == null || (typeof a === "string" && !a)) return b; if (b == null) return a;
@@ -707,6 +711,7 @@ function merge(k, a, b) {
   if (k === "seiyaku.defeat") { const o = Object.assign({}, b); for (const [i, v] of Object.entries(a)) o[i] = [...new Set([...(o[i] || []), ...v])]; return o; }
   if (k === "seiyaku.log" || k === "seiyaku.calls") return uniq([...b, ...a], x => `${x.t}|${x.r || ""}|${x.m || ""}`).sort((x, y) => x.t - y.t).slice(-3000);
   if (Array.isArray(a) && Array.isArray(b)) return [...new Set([...b, ...a])];
+  if (typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) return Object.assign({}, b, a); // per-day or per-item records: union, this device wins on a tie
   return a; // settings: this device wins
 }
 const syncState = { at: st.get("seiyaku.syncAt", 0), msg: "", busy: false, last: "" };
@@ -714,10 +719,11 @@ const snapshot = () => JSON.stringify(SYNC.map(k => localStorage.getItem(k)));
 async function syncNow(manual) {
   if (!ready() || !me() || syncState.busy) return; syncState.busy = true;
   try {
-    const who = encodeURIComponent(me());
+    const who = encodeURIComponent(user() ? "" : me());
     const remote = (await call("/sync?who=" + who)).data || {};
     const before = snapshot(); const out = {};
     for (const k of SYNC) { const v = merge(k, st.get(k, null), remote[k] ?? null); out[k] = v; if (v != null) st.set(k, v); }
+    try { const sm = window.SEIYAKU_TRAIN?.summary?.(); if (sm) out.summary = sm; } catch (e) {}
     await call("/sync?who=" + who, { data: out }, "PUT");
     syncState.at = Date.now(); st.set("seiyaku.syncAt", syncState.at); syncState.msg = ""; syncState.last = snapshot();
     if (snapshot() !== before && !document.querySelector("textarea:focus,input:focus")) redraw();
@@ -730,20 +736,42 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setTimeout(() => syncNow().catch(() => {}), 800);
 
 // ---------- AI settings
-let setMsg = "";
+let setMsg = "", devLink = "";
 function settingsView() {
-  const a = cfg();
-  return `<p class="note"><a href="#home">Home</a> › AI settings</p><h1>AI settings</h1>
-  <p class="lede">Connect your private Seiyaku server once. Then the rōnin fight back, a strict judge scores every round, real calls get scored, your progress follows you to every device, and you can duel your brother.</p>
-  <div class="panel block"><div style="display:grid;gap:10px;max-width:520px">
+  const a = cfg(), u = user();
+  const head = `<p class="note"><a href="#home">Home</a> › ${u ? "Your account" : "Sign in"}</p>`;
+  const syncPanel = ready() && me() ? `<div class="panel block"><h3>Progress across devices</h3><p class="muted" style="margin:6px 0 10px">${syncState.at ? `Last saved ${new Date(syncState.at).toLocaleString()}. Seiyaku saves on its own every minute while you train.` : "Not saved yet."}${syncState.msg ? ` <b>${esc(syncState.msg)}</b>` : ""}</p><button class="btn ghost" data-ai="sync">Save and load now</button></div>` : "";
+  if (u) return head + `<h1>${esc(u.name)}</h1><p class="lede">Signed in as ${esc(u.email)}${u.role === "owner" ? ", owner of this dojo" : u.role === "manager" ? ", manager" : ""}. Your duels, drills, KPIs and progress follow you to every device.</p>
+  <div class="panel block"><h3>Sign in on another device</h3><p class="muted" style="margin:6px 0 10px">Get a one-tap link, then open it on your phone or other computer within 20 minutes. It works once.</p>
+   <div class="row" style="justify-content:flex-start"><button class="btn" data-ai="devlink">Get a sign-in link</button>${devLink ? `<button class="btn ghost" data-ai="sharelink">Share or copy it</button>` : ""}</div>${devLink ? `<p class="note" style="word-break:break-all;margin:10px 0 0">${esc(devLink)}</p>` : ""}</div>
+  ${syncPanel}
+  ${u.role !== "member" ? `<p><a href="#lead=sensei">Invite people and assign training in Sensei mode →</a></p>` : ""}
+  <p class="note" id="a-msg">${esc(setMsg)}</p><button class="btn ghost" data-ai="logout">Sign out on this device</button>`;
+  return head + `<h1>Sign in to your dojo</h1>
+  <p class="lede">Sign in once and the rōnin fight back, a strict judge scores every round, your KPIs and progress follow you to every device, and you can train alongside your brother or your team.</p>
+  <div class="grid2 block">
+  <div class="panel"><h3>First time: use your passcode</h3><p class="muted" style="margin:6px 0 10px">For you and anyone you've given the dojo's passcode. The first person to sign in becomes the dojo's owner.</p><div style="display:grid;gap:10px">
    <label class="note">Server address<input class="in" id="a-url" placeholder="https://seiyaku-ai.your-name.workers.dev" value="${esc(a.url)}"></label>
-   <label class="note">Passcode<input class="in" id="a-pass" type="password" placeholder="Passcode" value="${esc(a.pass)}"></label>
-   <label class="note">Your name (use the same one on every device; your brother uses his own)<input class="in" id="a-who" placeholder="Filipe" value="${esc(a.who || "")}"></label>
-   <div class="row" style="justify-content:flex-start"><button class="btn" data-ai="save">Save and test</button>${a.url ? '<button class="btn ghost" data-ai="forget">Forget on this device</button>' : ""}</div>
-   <p class="note" id="a-msg" style="margin:0">${esc(setMsg)}</p></div></div>
-  ${ready() ? `<div class="panel block"><h3>Progress across devices</h3><p class="muted" style="margin:6px 0 10px">${!me() ? "Add your name above to save your progress across devices." : syncState.at ? `Last saved ${new Date(syncState.at).toLocaleString()}. Seiyaku saves on its own every minute while you train.` : "Not saved yet."}${syncState.msg ? ` <b>${esc(syncState.msg)}</b>` : ""}</p>${me() ? '<button class="btn ghost" data-ai="sync">Save and load now</button>' : ""}</div>` : ""}
-  <p class="note">Setup steps are in SETUP.md, which came with your server file. Your passcode stays in this browser and is only sent to your own server.</p>`;
+   <label class="note">Passcode<input class="in" id="a-pass" type="password" autocomplete="current-password" value="${esc(a.pass)}"></label>
+   <label class="note">Your name<input class="in" id="a-who" autocomplete="name" placeholder="Filipe" value="${esc(a.who || "")}"></label>
+   <label class="note">Your email<input class="in" id="a-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+   <button class="btn" data-ai="signin">Sign in</button></div></div>
+  <div class="panel"><h3>Been here before: email me a link</h3><p class="muted" style="margin:6px 0 10px">We email you a one-tap link. No password. (Your dojo's owner has to turn email on first. Otherwise, open a sign-in link from a device you're already signed in on.)</p><div style="display:grid;gap:10px">
+   <label class="note">Server address<input class="in" id="e-url" placeholder="https://seiyaku-ai.your-name.workers.dev" value="${esc(a.url)}"></label>
+   <label class="note">Your email<input class="in" id="e-email" type="email" autocomplete="email"></label>
+   <button class="btn ghost" data-ai="emailme">Email me a link</button></div></div></div>
+  <p class="note" id="a-msg">${esc(setMsg)}</p>
+  <p class="note">Got an invite link? Just tap it. Setup steps for the server are in SETUP.md.</p>`;
 }
+// one-tap sign-in links look like #login=<token>~<server address>
+async function redeem(v) {
+  const [token, srv] = String(v || "").split("~"); const url = decodeURIComponent(srv || "") || cfg().url;
+  if (!/^https:\/\//.test(url) || !token) { setMsg = "That sign-in link looks incomplete."; location.hash = "ai"; return; }
+  setCfg({ url });
+  try { const r = await call("/auth/redeem", { token }); setCfg({ session: r.session, user: r.user, who: r.user.name }); setMsg = ""; history.replaceState(null, "", "#home"); await syncNow().catch(() => {}); A().route(); }
+  catch (e) { setMsg = e.message; location.hash = "ai"; }
+}
+function loginView(v) { setTimeout(() => redeem(v), 0); return `<div class="flash block"><div class="buyer"><span class="aiwait">Opening the dojo doors…</span></div></div>`; }
 
 // ---------- AI duel round: the rōnin plays the buyer and fights back, then a strict judge decides
 const MAX_SELLER = 4;
@@ -789,7 +817,7 @@ async function judge() {
   R.busy = true; R.verdict = "judging"; redraw();
   try {
     const v = await call("/judge", { messages: R.msgs, ronin: roninFor(c.x, c.t), step: stepFor(c.s), move: moveFor(c.mv) });
-    R.verdict = v; logRound({ r: c.x.id, s: c.s.id, m: c.mv.id, sc: v.score, w: v.won, ai: 1 });
+    R.verdict = v; logRound({ r: c.x.id, s: c.s.id, m: c.mv.id, sc: v.score, w: v.won, ai: 1, ln: (R.msgs.find(m => m.role === "user") || {}).content || "" });
     if (v.won) { A().winRound(c.x.id, c.s.id, true); A().sfx?.("slice"); } else A().sfx?.("miss");
   } catch (e) { R.verdict = null; R.err = e.message; }
   R.busy = false; redraw();
@@ -879,7 +907,7 @@ async function loadBoard() { BD.busy = true; try { BD.board = await call("/board
 function brotherView() {
   const head = `<p class="note"><a href="#home">Home</a> › Brother duel</p><h1>Brother duel</h1><p class="lede">One moment of the call each day. You both write your line without seeing the other's, then a strict judge scores both and names a winner.</p>`;
   if (!ready()) return head + needAI();
-  if (!me()) return head + `<div class="panel"><p style="margin:0">Add your name in <a href="#ai">AI settings</a> first, so your line is saved under your name.</p></div>`;
+  if (!me()) return head + `<div class="panel"><p style="margin:0"><a href="#ai">Sign in</a> first, so your line is saved under your name.</p></div>`;
   if (BD.day !== dayKey() && !BD.busy) setTimeout(loadBoard, 0);
   const { s, m } = todayMove(); const b = BD.board || { lines: {} }; const mine = b.lines[me().toLowerCase().replace(/[^a-z0-9-]/g, "")];
   const others = Object.entries(b.lines).filter(([k]) => k !== me().toLowerCase().replace(/[^a-z0-9-]/g, ""));
@@ -912,28 +940,38 @@ function finalView() {
 }
 
 // ---------- shared bits
-const needAI = () => `<div class="panel block"><h3>Connect your AI server first</h3><p class="muted" style="margin:6px 0 10px">This needs your private Seiyaku server. Set it up once with SETUP.md, then add the address, passcode and your name.</p><a class="btn" href="#ai" style="text-decoration:none">Open AI settings</a></div>`;
+const needAI = () => `<div class="panel block"><h3>Sign in to your dojo first</h3><p class="muted" style="margin:6px 0 10px">This needs your private Seiyaku server. Sign in once and it's on, on every device.</p><a class="btn" href="#ai" style="text-decoration:none">Sign in</a></div>`;
 function roadHTML() {
   return `<h2 class="block">Your road to the 100th</h2><div class="road">
   <a href="#progress"><div class="panel"><span class="k">進</span><h3>Your progress</h3><p class="muted" style="margin:0">See your lines get better week over week, not just stamps.</p></div></a>
   <a href="#calls"><div class="panel"><span class="k">録</span><h3>Your real calls</h3><p class="muted" style="margin:0">Paste a transcript, get scored on the five steps.</p></div></a>
   <a href="#brother"><div class="panel"><span class="k">兄</span><h3>Brother duel</h3><p class="muted" style="margin:0">Same moment, two lines, one winner. Every day.</p></div></a>
   <a href="#seiyaku"><div class="panel"><span class="k">百</span><h3>The ${A().V.experts.length + 1}th duel</h3><p class="muted" style="margin:0">Seiyaku himself, after all ${A().V.experts.length} rōnin fall.</p></div></a>
-  </div><p class="note">${ready() ? `AI on${me() ? ` · signed in as ${esc(me())}` : ""} · <a href="#ai">AI settings</a>` : `The rōnin fight back once you <a href="#ai">connect your AI server</a>. Until then, you judge your own rounds.`}</p>`;
+  </div><p class="note">${ready() ? `${user() ? `Signed in as ${esc(me())}` : "AI on"} · <a href="#ai">${user() ? "Your account" : "Sign in"}</a>` : `The rōnin fight back once you <a href="#ai">sign in to your dojo</a>. Until then, you judge your own rounds.`}</p>`;
 }
 
 // ---------- clicks
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-ai]"); if (!b) return; const k = b.dataset.ai;
-  if (k === "save") {
-    const url = $id("a-url").value.trim(), pass = $id("a-pass").value, who = $id("a-who").value.trim();
-    if (!/^https:\/\//.test(url)) { $id("a-msg").textContent = "The address must start with https://"; return; }
-    st.set("seiyaku.ai", { url, pass, who }); $id("a-msg").textContent = "Testing…";
-    try { const h = await call("/health"); setMsg = "Connected." + (h.sync ? "" : " Progress sync and the brother duel need the DATA storage on your server (SETUP.md, step 4)."); if (h.sync && who) await syncNow(true).catch(er => { setMsg += " " + er.message; }); }
+  if (k === "signin") {
+    const url = $id("a-url").value.trim().replace(/\/+$/, ""), pass = $id("a-pass").value, who = $id("a-who").value.trim(), email = $id("a-email").value.trim();
+    if (!/^https:\/\//.test(url)) { $id("a-msg").textContent = "The server address must start with https://"; return; }
+    if (!who || !email) { $id("a-msg").textContent = "Add your name and email."; return; }
+    setCfg({ url, pass, who, session: "", user: null }); $id("a-msg").textContent = "Signing in…";
+    try { const r = await call("/auth/passcode", { email, name: who }); setCfg({ session: r.session, user: r.user, pass: "" }); setMsg = ""; await syncNow(true).catch(er => { setMsg = er.message; }); }
     catch (er) { setMsg = er.message; }
     redraw();
   }
-  else if (k === "forget") { st.set("seiyaku.ai", { url: "", pass: "", who: "" }); setMsg = "Forgotten on this device."; redraw(); }
+  else if (k === "emailme") {
+    const url = $id("e-url").value.trim().replace(/\/+$/, ""), email = $id("e-email").value.trim();
+    if (!/^https:\/\//.test(url)) { $id("a-msg").textContent = "The server address must start with https://"; return; }
+    setCfg({ url }); $id("a-msg").textContent = "Sending…";
+    try { await call("/auth/email", { email, site: site() }); setMsg = "Check your email for the sign-in link."; } catch (er) { setMsg = er.message; }
+    redraw();
+  }
+  else if (k === "devlink") { try { devLink = (await call("/auth/device", { site: site() })).link; } catch (er) { setMsg = er.message; } redraw(); }
+  else if (k === "sharelink") { if (navigator.share) navigator.share({ title: "Seiyaku sign-in", url: devLink }).catch(() => {}); else navigator.clipboard?.writeText(devLink).then(() => { b.textContent = "Copied"; }); }
+  else if (k === "logout") { try { await call("/auth/logout", {}); } catch (er) {} setCfg({ session: "", user: null, pass: "" }); devLink = ""; setMsg = "Signed out on this device. Your progress is saved on the server."; redraw(); }
   else if (k === "sync") { try { await syncNow(true); } catch (er) {} redraw(); }
   else if (k === "strike") strike();
   else if (k === "judge") judge();
@@ -954,10 +992,663 @@ document.addEventListener("click", async e => {
 
 // ---------- routes and API for the main app
 const EXT = window.SEIYAKU_EXT = window.SEIYAKU_EXT || { tabs: [], routes: {}, home: () => "" };
-Object.assign(EXT.routes, { ai: settingsView, calls: callsView, progress: progressView, brother: brotherView, seiyaku: finalView });
+Object.assign(EXT.routes, { ai: settingsView, login: loginView, calls: callsView, progress: progressView, brother: brotherView, seiyaku: finalView });
 // a won round stays on screen until the learner presses Next, even though the win is already saved
 const held = id => R.ctx && R.ctx.x.id === id && R.verdict && R.verdict.won ? R.ctx : null;
-window.SEIYAKU_AI = { ready, round, logRound, roadHTML, syncNow, held };
+window.SEIYAKU_AI = { ready, round, logRound, roadHTML, syncNow, held, call, user, me, kick };
+})();
+
+</script>
+<script>
+/* Seiyaku branching duels: written buyer replies, two decisions, a coaching note on every ending, and a rematch.
+   ind: "home" = home and trade services, "screen" = B2B background screening.
+   Each ending: g = win | ok | miss, sig = the buyer signal you caught or missed, fix = one thing to try in the rematch. */
+window.SEIYAKU_BRANCH = [
+{
+  id: "h-quotes", ind: "home", title: "Two more quotes", step: "close",
+  setting: "Kitchen table, 7 pm. You've inspected a leaking 14-year-old water heater and presented a replacement at $2,850, installed tomorrow.",
+  lesson: { situation: "The homeowner likes you but wants to shop around before spending real money.", principle: "\"I want more quotes\" is usually fear of overpaying, not a plan. Find out what a quote would tell them that they don't know yet, then answer that.", question: "What would another quote need to show you to be worth the wait?" },
+  open: "This all sounds good, but I think we're going to get two more quotes before we decide.",
+  first: [
+    { t: "Totally fair. I'll leave my card, call me when you've seen the others.", r: "Great, thanks. We'll be in touch.", next: [
+      { t: "Ask if they'd like you to follow up Friday.", r: "Sure, Friday's fine. (Friday, they don't pick up.)", g: "miss", sig: "Missed: you never learned what they were worried about, so the other quotes decide on price alone.", fix: "Before you leave, ask what a second quote would need to show them. That's the real objection." },
+      { t: "Mention the price is only good today.", r: "Hmm. That feels like pressure. We'll pass for now.", g: "miss", sig: "Missed: a deadline you invent at the door reads as a trick, and it confirms their fear of being overcharged.", fix: "Swap pressure for a question: \"What would make you feel sure the price is fair?\"" },
+      { t: "Stop at the door: \"Before I go, can I ask what you're hoping the other quotes show you?\"", r: "Honestly? Just that we're not getting ripped off. It's a lot of money.", g: "ok", sig: "Caught it late: the real worry is overpaying, but you nearly walked out before finding it.", fix: "Ask the question at the table, before you stand up. Then show how the price is built." }
+    ]},
+    { t: "Makes sense. What would another quote need to show you to be worth waiting for?", r: "I guess that we're not overpaying. And that whoever does it won't disappear if something goes wrong.", next: [
+      { t: "Walk them through the price line by line: tank, code-required expansion tank, permit, haul-away, 6-year parts and labor warranty.", r: "Oh, the permit and the expansion tank are in there? The other guy last time didn't include those.", g: "win", sig: "Caught: two fears, price and abandonment. You answered both with facts they can check.", fix: "Close the loop: \"If the other quotes leave those out, would you want us to go ahead tomorrow?\"" },
+      { t: "Offer 10% off if they sign tonight.", r: "So the first price wasn't real? Now I definitely want other quotes.", g: "miss", sig: "Missed: they told you they fear overpaying, and a sudden discount proved them right.", fix: "Defend the price with what's included instead of cutting it. Discounting right after \"overpaying\" confirms the fear." },
+      { t: "Tell them about your warranty and that you answer the phone on weekends.", r: "That helps. I still want to see what others charge though.", g: "ok", sig: "Half caught: you answered the abandonment fear but skipped the price fear.", fix: "Answer both worries they named. Show how the price is built, then the warranty." }
+    ]},
+    { t: "Other quotes are smart. Most people I see are comparing on price. Is that the main thing for you?", r: "Price, sure. But mostly we just had a bad experience with the last plumber. He never came back.", next: [
+      { t: "Ask what happened with the last plumber and what they'd need to trust someone this time.", r: "He left a leak and stopped answering. If you'd put it in writing that you come back free for a year, we'd probably just do it.", g: "win", sig: "Caught: the real objection was trust, not price. You let them tell you the exact condition to close.", fix: "Put their condition in writing on the spot, then ask for the install time: \"Morning or afternoon tomorrow?\"" },
+      { t: "Say \"We're not like that guy\" and move on to price.", r: "Everyone says that.", g: "miss", sig: "Missed: they handed you their real fear and you brushed past it with a claim.", fix: "When a buyer tells you about a bad experience, ask what happened and what they'd need this time. Don't defend yet." },
+      { t: "Share three local reviews that mention your callback service.", r: "Okay, that's reassuring. Let us talk tonight and we'll call you.", g: "ok", sig: "Half caught: proof helps, but you didn't find their exact condition, so they still need time.", fix: "Ask what would make them comfortable deciding tonight, then meet that condition." }
+    ]}
+  ],
+  two: [
+    { e: "chris_voss", q: "It sounds like you've been burned before and you don't want to get stuck with a mess again.", when: "When the buyer sounds guarded or mentions a bad past experience. Label the fear and let them say more." },
+    { e: "sam_taggart", q: "Totally fair. Out of curiosity, what would the other quotes have to show you for you to go with them instead?", when: "When the homeowner is friendly but stalling. Find the comparison they're really making." }
+  ]
+},
+{
+  id: "h-price", ind: "home", title: "Way more than the other guy", step: "close",
+  setting: "A homeowner needs a new 3-ton HVAC system. You quoted $11,400. They have another quote in hand.",
+  lesson: { situation: "The buyer waves a cheaper quote at you.", principle: "Never argue the number before you know what's in the other quote. Most cheaper quotes leave things out, and the buyer often doesn't know it.", question: "Can we look at the other quote together, line by line?" },
+  open: "Honestly, you're way more than the other guy. He's at $8,900.",
+  first: [
+    { t: "We use better equipment, that's why. You get what you pay for.", r: "That's what everyone says. His is a good brand too.", next: [
+      { t: "Drop to $9,500 to stay in the running.", r: "Hm. Let me think about it. (He'll call the other guy and ask him to go lower.)", g: "miss", sig: "Missed: you started a bidding war without knowing what you were bidding against.", fix: "Ask to see the other quote before you touch your price." },
+      { t: "Ask what brand and model he quoted and whether it includes the new pad, line set and permit.", r: "I'm not sure about the line set. Let me get it. (He reads it.) No permit listed, and it says 'reuse existing lines'.", g: "ok", sig: "Recovered: you found the gap, but only after a claim that sounded defensive.", fix: "Open with the question, not the brand claim. Curiosity first earns you the look at the quote." },
+      { t: "Stay quiet and let them talk.", r: "So... can you do better or not?", g: "miss", sig: "Missed: silence works after a strong ask, not after a weak claim. You left them with no reason to pay more.", fix: "Ask a question that gets you inside the other quote." }
+    ]},
+    { t: "Thanks for telling me. Would you be open to putting the two side by side? Sometimes they're not quoting the same job.", r: "Sure, here. (He hands you the other quote.)", next: [
+      { t: "Point out it reuses the old line set, skips the permit, and has a 1-year labor warranty versus your 10. Then ask which job they want.", r: "I didn't realize the lines matter. If those are 20 years old... okay, yours makes more sense.", g: "win", sig: "Caught: the gap was scope, not price. You let the buyer see it with their own eyes.", fix: "Now confirm and ask: \"Do you want the install Thursday or Friday?\"" },
+      { t: "Tell them the other company is known for cutting corners.", r: "Well, my neighbor used them and was happy.", g: "miss", sig: "Missed: trashing a competitor makes the buyer defend them.", fix: "Compare the paper, never the company. Let the line items speak." },
+      { t: "Ask what matters most: lowest price today, or the lowest cost over the next 15 years?", r: "Over 15 years, obviously. But I need to see why.", g: "ok", sig: "Half caught: good reframe, but you had the quote in hand and didn't use it.", fix: "Use the paper in front of you. Show the missing line items, then reframe." }
+    ]},
+    { t: "Is the price the only thing standing between us and getting this done?", r: "Pretty much. That and timing. He can't start for three weeks.", next: [
+      { t: "Point out you can install Thursday, before the cold snap, and ask what three weeks without heat would cost them.", r: "My wife's been sleeping with a space heater. Thursday would be huge.", g: "win", sig: "Caught: they mentioned timing almost in passing, and that was your edge. You made the cost of waiting real.", fix: "Lock it in: \"I'll hold Thursday for you. Morning works?\"" },
+      { t: "Offer to match his price.", r: "Okay, if you match it, deal. (You just gave away $2,500 you didn't need to.)", g: "ok", sig: "Won the job, lost the margin. They told you timing mattered and you paid with price anyway.", fix: "When the buyer hands you a non-price reason, sell that before you touch price." },
+      { t: "Say you'll check with your manager.", r: "Sure. Call me tomorrow. (He books the other guy tonight.)", g: "miss", sig: "Missed: the \"manager\" move delays the deal and invites them to shop.", fix: "Use what they told you: faster install. Sell the cost of three weeks of waiting." }
+    ]}
+  ],
+  two: [
+    { e: "todd_caponi", q: "Can we put the two quotes side by side? I'd rather you pick the right job than the cheaper piece of paper.", when: "When the buyer has a competing quote in hand. Make the comparison transparent." },
+    { e: "alex_hormozi", q: "If price weren't a factor, which one would you pick? ... So it's just the money. What's the cost of waiting three weeks?", when: "When the buyer already prefers you and is using price as the last brake." }
+  ]
+},
+{
+  id: "h-incumbent", ind: "home", title: "We already have a plumber", step: "intro",
+  setting: "You're calling a property manager who runs 140 rental units, hoping to become their restoration and plumbing vendor.",
+  lesson: { situation: "The buyer has an existing vendor and isn't looking.", principle: "Don't attack the incumbent. Find the gap they quietly live with: after-hours response, water damage, or how fast they get units back to rent.", question: "When something happens at 2 am, how does that usually go?" },
+  open: "We already have a plumber we use. We're good, thanks.",
+  first: [
+    { t: "No problem. If anything changes, keep my number.", r: "Will do. Bye. (Click.)", next: [
+      { t: "Email a brochure afterward.", r: "(No reply.)", g: "miss", sig: "Missed: you accepted the brush-off and learned nothing.", fix: "Get one question in before you go: ask about after-hours emergencies." },
+      { t: "Call back next month with the same opener.", r: "I told you, we have someone.", g: "miss", sig: "Missed: the same opener gets the same answer.", fix: "Lead with a problem they probably have, not with your company." },
+      { t: "Call back with: \"Quick question I should have asked: who handles water damage when your plumber can't dry out a unit?\"", r: "Huh. Honestly, that's a mess every time. We call around.", g: "ok", sig: "Recovered on the second call: restoration was the gap. You could have found it on the first.", fix: "Ask the gap question before you accept the brush-off." }
+    ]},
+    { t: "Glad you've got someone. Out of curiosity, when a pipe bursts at 2 am, how fast do they usually get there?", r: "Usually next morning. Sometimes it's a few hours of water on the floor first.", next: [
+      { t: "Ask what a few hours of water does to the unit and how long it stays off the market.", r: "Last one was down five weeks. Drywall, flooring, mold test. Lost rent, angry tenant.", g: "win", sig: "Caught: next-morning response was costing them weeks of rent. They said it themselves.", fix: "Ask for a small yes: \"Would it be worth trying us as the after-hours backup on one property?\"" },
+      { t: "Tell them you're 24/7 with a 60-minute response and ask for the business.", r: "Okay... send something over, I'll look at it.", g: "ok", sig: "Half caught: you found the gap but pitched before they felt the cost of it.", fix: "Before you pitch, ask what that delay costs them in downtime and lost rent." },
+      { t: "Say their plumber sounds slow and you're better.", r: "He's been with us eight years. He's fine.", g: "miss", sig: "Missed: you attacked the relationship instead of exploring the gap.", fix: "Never criticize the incumbent. Make the cost of the gap visible instead." }
+    ]},
+    { t: "Totally fair. Can I ask what you'd change about how repairs get handled today, if anything?", r: "Not much. Maybe the paperwork. We never know what got done until the invoice shows up.", next: [
+      { t: "Ask how they report repairs to owners today, and what happens when they can't explain a bill.", r: "That's the worst part. Owners question everything. I spend hours chasing photos.", g: "win", sig: "Caught: the pain wasn't the plumbing, it was proving the work to owners. You followed it.", fix: "Offer the fix as a test: photo reports on every job for one property for 30 days." },
+      { t: "Pivot back to your response times.", r: "Like I said, we're fine on that.", g: "miss", sig: "Missed: they gave you a real pain, reporting, and you went back to your script.", fix: "Follow the buyer's pain, not your pitch." },
+      { t: "Mention you send photo reports with every invoice.", r: "Oh, that would actually help. What do you charge?", g: "ok", sig: "Half caught: right answer, but they're already comparing on price because you didn't let them feel the pain first.", fix: "One more question first: how many hours a month go into chasing paperwork?" }
+    ]}
+  ],
+  two: [
+    { e: "mike_weinberg", q: "I'm not calling to replace anyone. I'm calling because most property managers tell me after-hours water damage is where the real money leaks out.", when: "Cold call to a busy manager. Lead with the problem, not the company." },
+    { e: "jeb_blount", q: "Makes sense, most managers I talk to have someone. I'd just like to be your backup for the nights your guy can't get there in time. Fair enough?", when: "When the buyer is loyal to the incumbent. Ask to be the backup, not the replacement." }
+  ]
+},
+{
+  id: "s-incumbent", ind: "screen", title: "Happy with our current provider", step: "discovery",
+  setting: "Discovery call with the HR director of a 600-person logistics company that hires about 900 drivers and warehouse staff a year.",
+  lesson: { situation: "The buyer is satisfied with their background screening provider.", principle: "Satisfied buyers are protecting something: usually their team's time or a painful past implementation. Find what they value before you offer anything better.", question: "What does your team value most about the current setup?" },
+  open: "We're happy with our current background screening provider.",
+  first: [
+    { t: "We're about 30% faster on turnaround than most providers.", r: "That hasn't been an issue for us.", next: [
+      { t: "Keep going: share your 1.8-day average and integration list.", r: "Okay. Like I said, we're happy. Send me something.", g: "miss", sig: "Missed: they told you speed isn't the problem and you kept selling speed.", fix: "When a feature doesn't land, stop and ask what they value about what they have." },
+      { t: "Push for a demo next week.", r: "I don't think we need a demo.", g: "miss", sig: "Missed: you asked for time before you earned a reason.", fix: "Earn the demo with discovery: what would make switching worth it?" },
+      { t: "\"Fair. What does your team value most about how it works today?\"", r: "Our recruiters know how to use it. I don't want to put them through another implementation.", g: "ok", sig: "Recovered: you found the real concern, implementation pain, after a feature pitch cost you some trust.", fix: "Open with this question. It gets you to implementation pain without the detour." }
+    ]},
+    { t: "Glad it's working. What does your team value most about the current setup?", r: "Our recruiters know how to use it. I don't want to put them through another implementation.", next: [
+      { t: "Ask what made the last rollout difficult.", r: "It took four months. Recruiters ran two systems in parallel and we lost candidates during peak season.", g: "win", sig: "Caught: the buyer is protecting their team from disruption. You found the exact scar: four months and lost candidates in peak season.", fix: "In the next step, show how a rollout would avoid peak season and run without parallel systems." },
+      { t: "Promise your implementation is easy, only two weeks.", r: "Everyone says that. Ours said six weeks.", g: "ok", sig: "Half caught: right concern, but a promise isn't proof, especially to someone who's been burned.", fix: "Ask what made the last rollout hard first. Then answer that specific thing." },
+      { t: "Push for a demo to show how easy it is.", r: "Maybe next year. Now's not the time.", g: "miss", sig: "Missed: they told you they're protecting their team and you asked for more of their time.", fix: "Dig into the last implementation before asking for anything." }
+    ]},
+    { t: "Makes sense. Most teams I talk to stay put unless something breaks. Has anything come close to breaking this year?", r: "Not really. Well, adjudication on drivers is slow. Our ops team complains when a hire sits for a week.", next: [
+      { t: "Ask how many hires sat for a week last quarter and what that cost in open routes.", r: "Probably 40. Each open route costs us overtime. That's real money in peak.", g: "win", sig: "Caught: a small complaint about adjudication was a real cost in open routes. You turned it into a number.", fix: "Next, ask who else feels this cost (ops) and get them on the next call." },
+      { t: "Say your platform does auto-adjudication.", r: "Interesting. How long does it take to set up?", g: "ok", sig: "Half caught: you found the gap but pitched before it had a dollar figure, so the buyer jumped to implementation fear.", fix: "Size the cost first: how many hires sat, and what that cost." },
+      { t: "Accept that they're happy and ask to check back in six months.", r: "Sure, six months.", g: "miss", sig: "Missed: they handed you a real complaint and you let it go.", fix: "When a buyer says \"well...\", stop and dig. That's the gap." }
+    ]}
+  ],
+  two: [
+    { e: "chris_voss", q: "It sounds like the last implementation cost your team a lot, and you're not going to put them through that again lightly.", when: "When the buyer is protective of their team. Label it so they feel understood, not sold." },
+    { e: "ian_altman", q: "If you could change one thing about how screening works today, what would it be, and what would that be worth?", when: "When there's a small complaint under the surface. Test whether there's a reason to revisit the decision." }
+  ]
+},
+{
+  id: "s-price", ind: "screen", title: "Your price per report is higher", step: "pitch",
+  setting: "Proposal review with the talent acquisition lead and a finance partner at a 2,000-employee healthcare staffing firm.",
+  lesson: { situation: "Finance compares your price per report against what they pay now.", principle: "Price per report hides the real cost: rework, candidate drop-off and recruiter time. Move the comparison to cost per hire.", question: "What does a candidate who drops out during screening cost you?" },
+  open: "Your price per report is $6 higher than what we pay now. Across 9,000 reports that's $54,000.",
+  first: [
+    { t: "We can probably match that if you sign a two-year deal.", r: "Okay, send the revised pricing. (Finance now expects you to cut more.)", next: [
+      { t: "Send the matched price.", r: "Thanks. We'll compare it with the incumbent's renewal offer. (The incumbent matches too.)", g: "miss", sig: "Missed: you turned it into a price fight with a provider who already has the relationship.", fix: "Don't cut until you know what the $6 buys them. Cost per hire is the real comparison." },
+      { t: "Ask what the incumbent's turnaround and drop-off rate are before revising.", r: "I don't know the drop-off rate. Maybe 8%?", g: "ok", sig: "Recovered: you found the lever, drop-off, after you'd already signaled a discount.", fix: "Start with drop-off. Discounting first teaches finance to wait for the next cut." },
+      { t: "Hold the price and stay silent.", r: "So that's a no on price?", g: "miss", sig: "Missed: you offered a discount, then pulled it back. That costs trust.", fix: "Don't offer what you won't give. Reframe the cost before talking price." }
+    ]},
+    { t: "That's a fair number to raise. Can I ask what a candidate who drops out during screening costs you?", r: "We've never calculated it. Recruiter time, re-sourcing, the open shift... maybe $1,200?", next: [
+      { t: "Ask what their current drop-off is, then do the math together: if you cut it from 8% to 4%, how many hires does that save?", r: "8% of 9,000 is 720. Half is 360 candidates times $1,200... that's $432,000. Okay, $54K looks different now.", g: "win", sig: "Caught: you moved the comparison from price per report to cost per hire, and finance did the math themselves.", fix: "Close the loop: \"If we can show the drop-off drop in a 60-day pilot, would you move forward?\"" },
+      { t: "Say your drop-off is half the industry average.", r: "Says who? Do you have data from staffing firms our size?", g: "ok", sig: "Half caught: right lever, but a claim without their numbers invites doubt.", fix: "Use their numbers, not yours. Ask for the current drop-off and do the math together." },
+      { t: "Move on to the integration features.", r: "Okay, but we still need to address the $54K.", g: "miss", sig: "Missed: you opened the cost-of-drop-off door and walked away from it.", fix: "Finish the math before changing topics." }
+    ]},
+    { t: "Before we talk price, is it the price itself, or is it whether it's worth the switch?", r: "Honestly, whether it's worth the hassle. $54K needs a reason.", next: [
+      { t: "Ask what would have to be true for the switch to be worth it.", r: "If it cut time-to-start by a few days, nurses would start sooner, and that's billable hours for us.", g: "win", sig: "Caught: they told you the value they'd pay for, billable days. Now you sell days, not reports.", fix: "Quantify it: days saved times placements times billable rate. Let finance own the number." },
+      { t: "List your five best features.", r: "Nice features. Still $54K.", g: "miss", sig: "Missed: they asked for a reason and you gave a list.", fix: "Ask what would make it worth it, then answer only that." },
+      { t: "Offer a pilot at the current price.", r: "A pilot could work. What would we measure?", g: "ok", sig: "Half caught: a good step, but without knowing their value you can't say what to measure.", fix: "Find what they'd pay for first, then design the pilot around it." }
+    ]}
+  ],
+  two: [
+    { e: "todd_caponi", q: "You're right, we're $6 more per report. Let's look at what that $6 buys you in drop-off and recruiter hours, and you tell me if it's worth it.", when: "When finance is in the room. Own the price openly, then show the math." },
+    { e: "neil_rackham", q: "What happens to a shift when a nurse is still waiting on screening? How often does that happen?", when: "When the buyer hasn't felt the cost of the problem. Implication questions make it real." }
+  ]
+},
+{
+  id: "s-stall", ind: "screen", title: "Send me some info", step: "end",
+  setting: "End of a good first call with a VP of People at a 300-person SaaS company growing to 450 this year.",
+  lesson: { situation: "The buyer liked the call but wants to \"think it over\" with some info.", principle: "\"Send me info\" ends deals quietly. Book the next step before you hang up, and agree on what the info is for.", question: "When you look at it, what will you be looking for?" },
+  open: "This was helpful. Send me some info and I'll think it over.",
+  first: [
+    { t: "Absolutely, I'll send it over today.", r: "Great, talk soon. (Two weeks of silence.)", next: [
+      { t: "Follow up with \"Just checking in.\"", r: "(No reply.)", g: "miss", sig: "Missed: no next step was booked, and \"checking in\" gives them nothing new.", fix: "Before hanging up, book a time on the calendar. Book a meeting from the meeting." },
+      { t: "Follow up with one specific idea: \"You mentioned hiring 150 this year, here's how two teams your size cut time-to-offer by 3 days.\"", r: "This is relevant. Can we talk Thursday?", g: "ok", sig: "Recovered: a specific follow-up tied to their words revived it. You still lost two weeks.", fix: "Book the follow-up on the first call so you don't need to revive it." },
+      { t: "Call their CEO directly.", r: "(The VP finds out and stops replying.)", g: "miss", sig: "Missed: going over your contact's head when they're just quiet burns the relationship.", fix: "Re-engage your contact with something useful first." }
+    ]},
+    { t: "Happy to. So I send the right thing, what will you be looking for when you read it?", r: "Mainly how long setup takes and whether it plugs into Greenhouse.", next: [
+      { t: "Answer both now, then say: \"Let's look at it together. Does Tuesday at 10 work for 20 minutes?\"", r: "Tuesday at 10 works. Send the invite.", g: "win", sig: "Caught: you turned a stall into a booked meeting with a clear agenda: setup time and the Greenhouse link.", fix: "Send the invite while you're still on the phone and confirm who else should join." },
+      { t: "Send a full deck about everything.", r: "(They skim it and don't find the Greenhouse answer.)", g: "miss", sig: "Missed: they told you exactly what they needed and you sent everything else.", fix: "Send only what they asked for, and book the meeting to review it." },
+      { t: "Promise a short summary on setup and Greenhouse by tomorrow.", r: "Perfect, thanks. (No meeting booked.)", g: "ok", sig: "Half caught: right content, but no next step on the calendar.", fix: "Never send info without a booked time to discuss it." }
+    ]},
+    { t: "Of course. Usually when someone says that, there's one thing that isn't sitting right. Is there something?", r: "Honestly, I'm not sure our recruiting team has bandwidth for a switch before Q2.", next: [
+      { t: "Ask what Q2 looks like and when a switch would be least painful, then book a planning call for that window.", r: "Mid-January is quiet. Let's talk the second week of January.", g: "win", sig: "Caught: the stall was about bandwidth, not interest. You found the window and booked it.", fix: "Get a specific date and invite the recruiting lead so the plan includes them." },
+      { t: "Say setup only takes a week, so bandwidth isn't an issue.", r: "That's what our last vendor said.", g: "ok", sig: "Half caught: you found the bandwidth concern but argued with it.", fix: "Respect the timing they gave you. Plan around it instead of arguing." },
+      { t: "Offer a discount if they sign this month.", r: "That doesn't change our bandwidth.", g: "miss", sig: "Missed: you answered a time problem with a money offer.", fix: "Answer the concern they named. Bandwidth calls for timing, not a discount." }
+    ]}
+  ],
+  two: [
+    { e: "alex_hormozi", q: "Totally. Let's grab 20 minutes Tuesday to go through it together. Does 10 or 2 work better?", when: "When the buyer is warm. Book a meeting from the meeting, and give them two times to choose from." },
+    { e: "josh_braun", q: "Happy to send it. Can I ask, is that a polite way of saying no, or is there something specific you want to check?", when: "When you sense a soft no. Give them an easy way to tell you the truth." }
+  ]
+}
+];
+
+</script>
+<script>
+/* Seiyaku training floor: three-minute daily drill with spaced review, branching duels, pre-call warm-up,
+   line book, weekly rōnin challenge, KPI tracker, trophy wall, ink scroll map of the 99, Sensei mode,
+   seasonal backgrounds, hanko stamps and brush reveals. Uses window.SEIYAKU_APP, SEIYAKU_LEARN, SEIYAKU_BRANCH, SEIYAKU_AI. */
+(function () {
+const A = () => window.SEIYAKU_APP;
+const L = () => window.SEIYAKU_LEARN || { steps: [] };
+const AI = () => window.SEIYAKU_AI;
+const BR = window.SEIYAKU_BRANCH || [];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const st = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} AI()?.kick?.(); } };
+const $id = id => document.getElementById(id);
+const redraw = () => A().rerender();
+const DAYMS = 864e5, WEEK = 7 * DAYMS;
+const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const dayOf = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
+const weekStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+const weekNo = () => Math.floor((weekStart(Date.now()) - weekStart(new Date(2026, 0, 5).getTime())) / WEEK + 1e6) % 1e6;
+const pct = x => x == null || !isFinite(x) ? "–" : Math.round(x * 100) + "%";
+const money = x => x == null || !isFinite(x) ? "–" : "$" + Math.round(x).toLocaleString();
+const xname = id => (A().X[id] || { name: id }).name;
+const first = n => String(n || "").split(" ")[0];
+const words = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+const LOG = () => st.get("seiyaku.log", []);
+const reduceMo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const crumbs = (...p) => `<p class="note"><a href="#home">Home</a> › ${p.map((x, i) => i < p.length - 1 ? x : esc(x)).join(" › ")}</p>`;
+
+// ---------------------------------------------------------------- look: css, stamps, seasons, brush reveals
+const css = `
+@keyframes brushIn{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.ans,.verdict,.way,.brushin{-webkit-mask-image:linear-gradient(100deg,#000 46%,rgba(0,0,0,.25) 52%,transparent 58%);mask-image:linear-gradient(100deg,#000 46%,rgba(0,0,0,.25) 52%,transparent 58%);-webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:0 0;mask-position:0 0;animation:brushIn .75s cubic-bezier(.3,.7,.2,1) both}
+.stampfx{position:fixed;inset:0;display:grid;place-items:center;z-index:90;pointer-events:none}
+.stampfx .hk{font:900 120px/1 "Shippori Mincho B1",serif;color:#fbf3e7;background:#b4321f;width:200px;height:200px;border-radius:22px;display:grid;place-items:center;box-shadow:0 0 0 6px #b4321f inset,0 0 0 10px #fbf3e7 inset;transform:rotate(-8deg) scale(2.4);opacity:0;animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) forwards,stampOut .5s 1.1s ease-in forwards}
+.stampfx.small .hk{width:110px;height:110px;font-size:64px;border-radius:14px}
+.stampfx .cap{position:absolute;margin-top:270px;font:700 20px/1.2 "Shippori Mincho B1",serif;color:#141110;background:#fbf3e7;padding:6px 14px;border-radius:10px;opacity:0;animation:capIn .3s .35s forwards,stampOut .5s 1.1s forwards}
+@keyframes stampIn{60%{opacity:1;transform:rotate(-8deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes stampOut{to{opacity:0}}@keyframes capIn{to{opacity:1}}
+.season{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.season i{position:absolute;top:-40px;display:block;opacity:.38;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.season{display:none}.ans,.verdict,.way,.brushin{animation:none;-webkit-mask-image:none;mask-image:none}.stampfx .hk,.stampfx .cap{animation:none;opacity:1;transform:rotate(-8deg)}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.hub a{text-decoration:none;color:inherit}.hub .panel{height:100%;position:relative}
+.hub .k{font:800 30px/1 "Shippori Mincho B1",serif;color:#b4321f;float:right;margin-left:8px}.hub h3{margin:0 0 4px}.hub .st{font-size:13px;margin-top:8px}
+.choices{display:grid;gap:8px;margin-top:12px}.choices button{text-align:left;width:100%;font:inherit;background:#fff;border:1.5px solid #141110;border-radius:12px;padding:12px 14px;cursor:pointer;color:#141110}.choices button:hover{background:#141110;color:#fbf3e7}
+.bline{text-align:left;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #d9cdb8;margin:8px 0;line-height:1.5}.bline.me{background:#141110;color:#fbf3e7;border-color:#141110}.bline b{display:block;font-size:12px;opacity:.7;font-weight:600}
+.grade{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:12px;font:900 36px/1 "Shippori Mincho B1",serif;transform:rotate(-6deg)}
+.grade.win{background:#b4321f;color:#fbf3e7}.grade.ok{border:3px solid #141110;color:#141110}.grade.miss{border:3px dashed #8a8078;color:#8a8078}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(#141110 var(--p,0%),#e5dccb 0);display:grid;place-items:center}.ring span{width:50px;height:50px;border-radius:50%;background:#fbf3e7;display:grid;place-items:center;font-weight:700}
+.wbar{height:6px;border-radius:3px;background:#e5dccb;overflow:hidden;margin:10px 0}.wbar i{display:block;height:100%;background:#141110;transition:width .25s linear}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpis .panel{padding:14px}.kpis b{display:block;font:800 28px/1.1 "Shippori Mincho B1",serif}.kpis span{font-size:13px;color:#6b6259}
+.kform{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.kform label{font-size:13px;color:#6b6259;display:grid;gap:4px}
+.dip{border-left:4px solid #b4321f}
+.chart{max-width:760px}
+.tw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}.tw a{text-decoration:none;color:inherit;text-align:center;font-size:12px}
+.tw .hk{width:72px;height:72px;margin:0 auto 6px;border-radius:12px;background:#b4321f;color:#fbf3e7;display:grid;place-items:center;font:900 22px/1 "Shippori Mincho B1",serif;transform:rotate(-5deg);box-shadow:0 0 0 3px #b4321f inset,0 0 0 5px #fbf3e7 inset}
+.tw .hk.off{background:none;color:#c9bfb0;box-shadow:0 0 0 2px #d9cdb8 inset;transform:none}
+.scroll{position:relative;background:#f6ead7;border-radius:14px;padding:14px 8px;border:1px solid #d9cdb8}.scroll svg{width:100%;height:auto;display:block}
+.scroll a:focus-visible circle{stroke:#b4321f;stroke-width:4}
+.tbl{overflow-x:auto}.tbl table{min-width:560px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t td,table.t th{padding:6px 8px;border-bottom:1px solid #e5dccb;text-align:left;vertical-align:top}
+.assign{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select.in{height:42px}
+`;
+const tag = document.createElement("style"); tag.textContent = css; document.head.appendChild(tag);
+
+function stamp(text, cap, big) {
+  try { A().sfx?.("sheath"); } catch (e) {}
+  const d = document.createElement("div"); d.className = "stampfx" + (big ? "" : " small"); d.setAttribute("aria-hidden", "true");
+  d.innerHTML = `<div class="hk">${esc(text || "勝")}</div>${cap ? `<div class="cap">${esc(cap)}</div>` : ""}`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1800);
+}
+const SEASONS = {
+  winter: { name: "Winter", shape: `<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#c9d3dc"/></svg>` },
+  spring: { name: "Spring", shape: `<svg width="16" height="12" viewBox="0 0 16 12"><ellipse cx="8" cy="6" rx="7" ry="4" fill="#e8b4b8"/></svg>` },
+  summer: { name: "Summer", shape: `<svg width="22" height="8" viewBox="0 0 22 8"><path d="M1 4 Q11 -2 21 4 Q11 10 1 4Z" fill="#8a9a74"/></svg>` },
+  autumn: { name: "Autumn", shape: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 L10 6 L15 5 L11 9 L13 15 L8 11 L3 15 L5 9 L1 5 L6 6Z" fill="#b5652f"/></svg>` },
+};
+const season = () => { const m = new Date().getMonth(); return m === 11 || m < 2 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn"; };
+function seasonLayer() {
+  const old = document.querySelector(".season"); if (old) old.remove();
+  if (st.get("seiyaku.fx", {}).noseason || reduceMo) return;
+  const s = SEASONS[season()]; const el = document.createElement("div"); el.className = "season"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = [...Array(14)].map((_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;animation-duration:${18 + (i * 5) % 16}s;animation-delay:-${(i * 3.7) % 20}s">${s.shape}</i>`).join("");
+  document.body.prepend(el);
+}
+seasonLayer();
+document.addEventListener("click", e => { if (e.target.closest("[data-fx2]")) setTimeout(seasonLayer, 0); });
+
+// ---------------------------------------------------------------- activity and streak
+function activeDays() {
+  const s = new Set(LOG().map(e => dayKey(e.t)));
+  Object.keys(st.get("seiyaku.drill", {})).forEach(k => { if ((st.get("seiyaku.drill", {})[k].done || []).length) s.add(k); });
+  Object.values(st.get("seiyaku.branch", {})).forEach(b => (b.days || []).forEach(d => s.add(d)));
+  return s;
+}
+function streak() {
+  const s = activeDays(); let n = 0; let d = Date.now(); if (!s.has(dayKey(d))) d -= DAYMS;
+  while (s.has(dayKey(d))) { n++; d -= DAYMS; } return n;
+}
+const markToday = () => { const b = st.get("seiyaku.branch", {}); b._days = b._days || { days: [] }; if (!b._days.days.includes(dayKey())) b._days.days.push(dayKey()); st.set("seiyaku.branch", b); };
+
+// ---------------------------------------------------------------- 1. three-minute daily drill + spaced review
+const deck = () => A().V.entries.filter(e => (e.k === "objection" || e.k === "technique" || e.k === "script") && (e.q || []).length && e.b);
+const REVIEW = () => st.get("seiyaku.review", {});
+const GAPS = [1, 3, 7, 16, 35];
+let DR = { day: null, queue: [], i: 0, phase: "read", t0: 0 };
+function drillQueue() {
+  const today = dayKey(), log = st.get("seiyaku.drill", {}), done = (log[today] || {}).done || [];
+  const due = Object.entries(REVIEW()).filter(([, r]) => r.due <= Date.now()).sort((a, b) => a[1].due - b[1].due).map(([id]) => id).filter(id => A().E[id]).slice(0, 2);
+  const seen = new Set([...Object.keys(REVIEW()), ...Object.values(log).flatMap(x => x.done || [])]);
+  const d = deck(); const fresh = []; let k = Math.floor(Date.now() / DAYMS) * 7;
+  for (let n = 0; fresh.length < 3 - due.length && n < d.length; n++) { const e = d[(k + n * 37) % d.length]; if (!seen.has(e.id) && !fresh.includes(e.id)) fresh.push(e.id); }
+  return { queue: [...due, ...fresh], done, due: due.length };
+}
+function drillView() {
+  const q = drillQueue();
+  if (DR.day !== dayKey()) DR = { day: dayKey(), queue: q.queue, i: 0, phase: "read" };
+  const done = q.done; const left = DR.queue.filter(id => !done.includes(id));
+  const head = crumbs(`<a href="#train">Train</a>`, "Daily drill") + `<h1>Three-minute drill</h1><p class="lede">One situation, one principle, one question. Say your answer out loud before you look. Lines you miss come back tomorrow, then in 3, 7 and 16 days until they stick.</p>`;
+  const reviewN = Object.keys(REVIEW()).length;
+  if (!left.length) return head + `<div class="flash block"><span class="hanko" style="justify-self:center">済</span><div class="buyer">Today's drill is done.</div><p class="muted" style="margin:0">${streak()}-day streak. ${reviewN ? `${reviewN} line${reviewN === 1 ? "" : "s"} in your review pile.` : "Nothing in your review pile."}</p><div class="row"><a class="btn" href="#train=branch" style="text-decoration:none">Warm up with a branching duel</a><a class="btn ghost" href="#duel" style="text-decoration:none">Face a rōnin</a></div></div>`;
+  const id = left[0]; const e = A().E[id]; const isRev = !!REVIEW()[id];
+  const n = DR.queue.length - left.length + 1;
+  const sit = e.k === "objection" ? `The buyer says: ${e.t}` : `Situation: ${e.t}`;
+  let body;
+  if (DR.phase === "read") body = `<p style="margin:0"><b>Principle.</b> ${esc(e.b)}</p>${e.ask ? `<p style="margin:0"><b>Ask yourself.</b> ${esc(e.ask)}</p>` : ""}
+   <div class="row"><button class="btn" data-tr="say">I'm ready to say it</button></div>`;
+  else if (DR.phase === "say") body = `<div style="display:flex;gap:14px;align-items:center"><div class="ring" id="dr-ring"><span id="dr-sec">20</span></div><p style="margin:0"><b>Say your answer out loud now.</b> Full sentences, the way you'd say it to the buyer. Twenty seconds.</p></div>
+   <div class="row"><button class="btn" data-tr="reveal">I said it. Reveal</button></div>`;
+  else body = `<div class="ans"><div class="way"><b>The line</b><q>${esc(e.q[0])}</q></div>${(e.ex || []).length ? `<div class="takes">${e.ex.slice(0, 2).map(t => `<div class="take"><b>${esc(xname(t.e))}</b>${t.q ? `<q>${esc(t.q)}</q>` : ""}<small>${esc(t.n || "")}</small></div>`).join("")}</div>` : ""}</div>
+   <p class="note" style="margin:0">Be honest: did yours do what the line does?</p><div class="row"><button class="btn ghost" data-tr="miss">Missed it</button><button class="btn" data-tr="nail">Nailed it</button></div>`;
+  return head + `<div class="flash block"><div class="note">Card ${n} of ${DR.queue.length}${isRev ? " · review" : " · new"} · ${streak()}-day streak</div><div class="buyer">${esc(sit)}</div>${body}</div>`;
+}
+let drTimer;
+function startSay() {
+  DR.phase = "say"; redraw(); clearInterval(drTimer); const t0 = Date.now();
+  drTimer = setInterval(() => { const s = Math.max(0, 20 - Math.floor((Date.now() - t0) / 1000)); const r = $id("dr-ring"), x = $id("dr-sec"); if (!r) { clearInterval(drTimer); return; } r.style.setProperty("--p", ((20 - s) / 20 * 100) + "%"); x.textContent = s; if (!s) clearInterval(drTimer); }, 250);
+}
+function gradeDrill(ok) {
+  const q = drillQueue(); const id = DR.queue.find(x => !q.done.includes(x)); if (!id) return;
+  const rv = REVIEW(); const r = rv[id];
+  if (ok) { if (r) { r.n = (r.n || 0) + 1; if (r.n >= GAPS.length) delete rv[id]; else r.due = Date.now() + GAPS[r.n] * DAYMS - 36e5; } }
+  else rv[id] = { n: 0, due: Date.now() + DAYMS - 36e5, miss: ((r && r.miss) || 0) + 1 };
+  st.set("seiyaku.review", rv);
+  const log = st.get("seiyaku.drill", {}); const t = log[dayKey()] || { done: [] }; t.done.push(id); log[dayKey()] = t; st.set("seiyaku.drill", log);
+  DR.phase = "read"; if (ok) A().sfx?.("slice"); else A().sfx?.("miss"); redraw();
+}
+
+// ---------------------------------------------------------------- 2. branching duels
+const BST = () => st.get("seiyaku.branch", {});
+const IND = { home: "Home and trade services", screen: "Background screening (B2B)" };
+const GR = { win: ["勝", "Won"], ok: ["分", "Draw"], miss: ["負", "Lost"] };
+const rank = g => ({ win: 2, ok: 1, miss: 0 })[g] ?? -1;
+let BD = { id: null, a: null, b: null, seed: 0, started: false };
+const shuffle = (arr, seed) => arr.map((x, i) => [x, Math.sin(seed * 97 + i * 13) * 1e4 % 1]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+function branchList() {
+  const s = BST();
+  return crumbs(`<a href="#train">Train</a>`, "Branching duels") + `<h1>Branching duels</h1><p class="lede">The warm-up before the rōnin. A buyer says something real. You choose, they react, you choose again. Every ending tells you which buyer signal you caught or missed, and one thing to try in the rematch.</p>` +
+  Object.entries(IND).map(([k, name]) => `<h2 class="block">${esc(name)}</h2><div class="hub">${BR.filter(d => d.ind === k).map(d => { const r = s[d.id]; return `<a href="#branch=${d.id}"><div class="panel">${r ? `<span class="k" title="Best result: ${GR[r.best][1]}">${GR[r.best][0]}</span>` : ""}<h3>${esc(d.title)}</h3><p class="muted" style="margin:0">“${esc(d.open)}”</p><div class="st note">${r ? `Best: ${GR[r.best][1]} · played ${r.plays}×` : "Not played yet"}</div></div></a>`; }).join("")}</div>`).join("");
+}
+function branchView(id) {
+  const d = BR.find(x => x.id === id); if (!d) return branchList();
+  if (BD.id !== id) BD = { id, a: null, b: null, seed: Date.now() % 1000, started: false };
+  const head = crumbs(`<a href="#train">Train</a>`, `<a href="#train=branch">Branching duels</a>`, d.title) + `<h1>${esc(d.title)}</h1><p class="note">${esc(IND[d.ind])} · step: ${esc((L().steps.find(s => s.id === d.step) || {}).name || "")}</p>`;
+  if (!BD.started) return head + `<div class="panel block brushin"><div class="note">Three-minute lesson</div><p><b>Situation.</b> ${esc(d.lesson.situation)}</p><p><b>Principle.</b> ${esc(d.lesson.principle)}</p><p style="margin:0"><b>The question to carry in.</b> ${esc(d.lesson.question)}</p></div>
+   <div class="flash"><div class="note">The setting</div><p style="margin:0">${esc(d.setting)}</p><div class="row"><button class="btn" data-tr="bstart">Start the duel</button></div></div>`;
+  const A1 = BD.a != null ? d.first[BD.a] : null, B1 = A1 && BD.b != null ? A1.next[BD.b] : null;
+  let html = `<div class="flash block"><div class="note">${esc(d.setting)}</div><div class="bline"><b>Buyer</b>${esc(d.open)}</div>`;
+  if (!A1) html += `<p style="margin:8px 0 0"><b>What do you say?</b></p><div class="choices">${shuffle(d.first.map((c, i) => [c, i]), BD.seed).map(([c, i]) => `<button data-tr="ba" data-i="${i}">${esc(c.t)}</button>`).join("")}</div>`;
+  else {
+    html += `<div class="bline me"><b>You</b>${esc(A1.t)}</div><div class="bline"><b>Buyer</b>${esc(A1.r)}</div>`;
+    if (!B1) html += `<p style="margin:8px 0 0"><b>Now what?</b></p><div class="choices">${shuffle(A1.next.map((c, i) => [c, i]), BD.seed + 1).map(([c, i]) => `<button data-tr="bb" data-i="${i}">${esc(c.t)}</button>`).join("")}</div>`;
+    else html += `<div class="bline me"><b>You</b>${esc(B1.t)}</div><div class="bline"><b>Buyer</b>${esc(B1.r)}</div>
+      <div class="verdict ${B1.g === "win" ? "won" : ""}"><div style="display:flex;gap:14px;align-items:center"><span class="grade ${B1.g}">${GR[B1.g][0]}</span><div><b>${B1.g === "win" ? "You won the duel." : B1.g === "ok" ? "A draw. You got part of it." : "The buyer won this one."}</b></div></div>
+       <p style="margin:0"><b>The signal.</b> ${esc(B1.sig)}</p><p style="margin:0"><b>One fix for the rematch.</b> ${esc(B1.fix)}</p></div>
+      <h3 style="margin:18px 0 8px">Two rōnin, two approaches to this buyer</h3><div class="takes">${d.two.map(t => `<div class="take"><b>${esc(xname(t.e))}</b><q>${esc(t.q)}</q><small>${esc(t.when)}</small></div>`).join("")}</div>
+      <div class="row"><button class="btn" data-tr="brematch">Rematch</button>${nextBranch(d)}<a class="btn ghost" href="#duel=${d.two[0].e}" style="text-decoration:none">Duel ${esc(first(xname(d.two[0].e)))}</a></div>`;
+  }
+  return head + html + `</div>`;
+}
+const nextBranch = d => { const i = BR.indexOf(d); const n = BR[(i + 1) % BR.length]; return `<a class="btn ghost" href="#branch=${n.id}" style="text-decoration:none">Next: ${esc(n.title)}</a>`; };
+function finishBranch(d, end) {
+  const s = BST(); const r = s[d.id] || { plays: 0, best: "miss", days: [] };
+  r.plays++; r.last = end.g; r.t = Date.now(); if (rank(end.g) > rank(r.best)) r.best = end.g; if (!r.days.includes(dayKey())) r.days.push(dayKey()); r.days = r.days.slice(-60);
+  s[d.id] = r; st.set("seiyaku.branch", s);
+  if (end.g === "win") stamp("勝", "Duel won"); else A().sfx?.(end.g === "ok" ? "slice" : "miss");
+}
+
+// ---------------------------------------------------------------- 3. sixty-second pre-call warm-up
+const BUYERS = [
+  { id: "owner", name: "Owner-operator", mind: "Busy, practical, spends their own money. Wants to know it works and won't create headaches.", opener: "I'll keep this tight. I work with owners like you on {thing}. Can I ask two quick questions to see if it's even worth your time?", qs: ["What's the one thing in the business you'd fix first if you had the time?", "What's that costing you right now, roughly?", "Who else has a say before you'd change anything?"], obj: "\"Just send me something.\"", reply: "Happy to. So I send the right thing, what would you look at first? And let's grab 15 minutes Thursday to go through it.", ronin: "sam_taggart" },
+  { id: "homeowner", name: "Homeowner", mind: "Worried about being overcharged and about who will be in their house. Trust first, price second.", opener: "Before I quote anything, can you show me what's been going on and how long it's been happening?", qs: ["What made you call now instead of waiting?", "What did you have done before, and how did that go?", "If we fix this, what does that make possible for you?"], obj: "\"I want to get a few more quotes.\"", reply: "Totally fair. What would another quote need to show you to be worth waiting for?", ronin: "sam_taggart" },
+  { id: "hr", name: "HR or talent leader", mind: "Protects their team's time and the candidate experience. Has been burned by implementations.", opener: "I'm not here to pitch a switch. I'd like to understand how hiring flows today and where it slows down.", qs: ["Where does a hire usually get stuck between offer and start?", "What did your last rollout teach you?", "Who feels the pain when a start date slips?"], obj: "\"We're happy with our current provider.\"", reply: "Glad it's working. What does your team value most about the current setup?", ronin: "chris_voss" },
+  { id: "finance", name: "Finance or CFO", mind: "Thinks in cost, risk and payback. Will compare unit prices unless you change the comparison.", opener: "I'll keep it to numbers. Can I check one assumption about what this costs you today?", qs: ["How do you measure the cost of this problem today?", "What payback period does a project like this need?", "What would make this a clear yes for you?"], obj: "\"Your price is higher than what we pay now.\"", reply: "Fair to raise. Can we look at what the difference buys in cost per result, and you tell me if it's worth it?", ronin: "todd_caponi" },
+  { id: "ops", name: "Operations or procurement", mind: "Process-driven, compares vendors on paper, hates surprises. Needs clear scope and a plan.", opener: "So I respect your process, can you walk me through how you'll evaluate this and who's involved?", qs: ["What criteria will you score vendors on?", "What went wrong with a vendor in the past?", "What's the timeline, and what drives it?"], obj: "\"We need to run an RFP.\"", reply: "Makes sense. Can I ask what problem the RFP is meant to solve, so my response is useful to you?", ronin: "john_mcmahon" },
+];
+let WU = { b: null, t0: 0 };
+function warmupView() {
+  const head = crumbs(`<a href="#train">Train</a>`, "Pre-call warm-up") + `<h1>Sixty-second warm-up</h1><p class="lede">Right before a call, pick who you're about to talk to. Read each card out loud: the opener, your three questions, then the objection you're most likely to hear and your answer.</p>`;
+  const chips = `<div class="row" style="justify-content:flex-start;flex-wrap:wrap">${BUYERS.map(b => `<button class="chip" data-tr="wb" data-b="${b.id}" aria-pressed="${WU.b === b.id}">${esc(b.name)}</button>`).join("")}</div>`;
+  const b = BUYERS.find(x => x.id === WU.b); if (!b) return head + chips;
+  const ind = (() => { try { return st.get("seiyaku.industryResolved", null); } catch (e) { return null; } })();
+  const el = WU.t0 ? Math.min(60, (Date.now() - WU.t0) / 1000) : 0; const ph = WU.t0 ? Math.min(2, Math.floor(el / 20)) : -1;
+  const cards = [
+    `<div class="note">0 to 20 seconds · Open</div><div class="buyer">${esc(b.opener.replace("{thing}", ind ? ind.name.toLowerCase() : "problems like yours"))}</div>${ind && ind.lines && ind.lines.intro ? `<p class="note" style="margin:0">For ${esc(ind.name)}: ${esc(ind.lines.intro)}</p>` : ""}`,
+    `<div class="note">20 to 40 seconds · Three questions</div><ol style="margin:0;padding-left:20px">${b.qs.map(q => `<li>${esc(q)}</li>`).join("")}</ol>`,
+    `<div class="note">40 to 60 seconds · The likely objection</div><div class="buyer">${esc(b.obj)}</div><p style="margin:0"><b>You:</b> ${esc(b.reply)}</p>`,
+  ];
+  return head + chips + `<div class="panel block"><p style="margin:0"><b>${esc(b.name)}.</b> ${esc(b.mind)}</p><p class="note" style="margin:6px 0 0">Channel ${esc(xname(b.ronin))} on this call. <a href="#x=${b.ronin}">Their teachings</a></p></div>
+   <div class="flash"><div class="wbar"><i id="wu-bar" style="width:${el / 60 * 100}%"></i></div>${ph < 0 ? cards.map(c => `<div style="display:grid;gap:6px">${c}</div>`).join("<hr style='border:0;border-top:1px solid #e5dccb;width:100%'>") : `<div class="brushin" style="display:grid;gap:6px">${cards[ph]}</div>`}
+   <div class="row">${WU.t0 && el < 60 ? `<button class="btn ghost" data-tr="wstop">Stop</button>` : `<button class="btn" data-tr="wgo">${el >= 60 ? "Run it again" : "Start the 60 seconds"}</button>`}</div>${el >= 60 ? `<p class="note" style="margin:0">Warmed up. Go make the call.</p>` : ""}</div>`;
+}
+let wuTimer;
+function wuStart() { WU.t0 = Date.now(); clearInterval(wuTimer); let lastPh = 0; redraw(); wuTimer = setInterval(() => { const el = (Date.now() - WU.t0) / 1000; const bar = $id("wu-bar"); if (!bar) { clearInterval(wuTimer); return; } bar.style.width = Math.min(100, el / 60 * 100) + "%"; const ph = Math.min(3, Math.floor(el / 20)); if (ph !== lastPh) { lastPh = ph; if (ph >= 3) clearInterval(wuTimer); redraw(); } }, 250); }
+
+// ---------------------------------------------------------------- 4. line book
+const BEST = () => st.get("seiyaku.best", []);
+function linesView() {
+  const log = LOG().filter(e => e.ln && (e.w || (e.sc || 0) >= 4)); const best = new Set(BEST()); const saved = st.get("seiyaku.lines", []);
+  const steps = L().steps;
+  const txt = steps.map(s => { const r = log.filter(e => e.s === s.id); return r.length ? `${s.name}\n` + r.map(e => `- ${e.ln}`).join("\n") : ""; }).filter(Boolean).join("\n\n");
+  return crumbs(`<a href="#train">Train</a>`, "Line book") + `<h1>Your line book</h1><p class="lede">Every line that won a round, filed by step. Star your best so they rise to the top. Read them before a call.</p>
+  ${log.length ? `<div class="row block" style="justify-content:flex-start"><button class="btn ghost" data-copy="${esc(txt)}">Copy all</button></div>` : `<div class="panel"><p class="muted" style="margin:0">Win a duel round and your winning line lands here. <a href="#duel">Face a rōnin</a></p></div>`}
+  ${steps.map(s => { const r = log.filter(e => e.s === s.id).sort((a, b) => (best.has(b.t) - best.has(a.t)) || ((b.sc || 0) - (a.sc || 0))); return r.length ? `<h2 class="block">${esc(s.kanji)} ${esc(s.name)}</h2><div class="list">${r.map(e => `<div class="panel" style="display:flex;gap:12px;align-items:flex-start"><button class="chip" data-tr="star" data-t="${e.t}" aria-pressed="${best.has(e.t)}" aria-label="Star this line">${best.has(e.t) ? "★" : "☆"}</button><div><q>${esc(e.ln)}</q><div class="note">vs ${esc(xname(e.r))}${e.sc != null ? ` · ${e.sc}/5` : ""} · ${new Date(e.t).toLocaleDateString()}</div></div></div>`).join("")}</div>` : ""; }).join("")}
+  ${saved.length ? `<h2 class="block">Rōnin lines you saved</h2><div class="list">${saved.map(l => `<div class="panel"><q>${esc(l)}</q></div>`).join("")}</div>` : ""}`;
+}
+
+// ---------------------------------------------------------------- 5. weekly rōnin challenge
+const weekRonin = () => { const xs = A().V.experts; return xs[(weekNo() * 37) % xs.length]; };
+function weekly() {
+  const x = weekRonin(), w0 = weekStart(Date.now()); const r = LOG().filter(e => e.r === x.id && e.t >= w0);
+  const scores = r.filter(e => typeof e.sc === "number").map(e => e.sc);
+  return { ronin: x.id, wins: r.filter(e => e.w).length, rounds: r.length, best: scores.length ? Math.max(...scores) : null, avg: scores.length ? +(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : null };
+}
+let TEAM = { at: 0, data: null, err: "", busy: false };
+async function loadTeam(force) {
+  if (!AI()?.user?.()) return; if (TEAM.busy || (!force && Date.now() - TEAM.at < 60000)) return;
+  TEAM.busy = true; try { await AI().syncNow().catch(() => {}); TEAM.data = await AI().call("/team"); TEAM.err = ""; } catch (e) { TEAM.err = e.message; } TEAM.busy = false; TEAM.at = Date.now(); redraw();
+}
+function weekView() {
+  const x = A().X[weekRonin().id]; const w = weekly(); const u = AI()?.user?.();
+  if (u) setTimeout(() => loadTeam(), 0);
+  const days = 7 - Math.floor((Date.now() - weekStart(Date.now())) / DAYMS);
+  const rows = u && TEAM.data ? TEAM.data.members.map(m => ({ name: m.name, me: m.email === u.email, w: m.email === u.email ? w : (m.summary && m.summary.weekly && m.summary.weekly.ronin === w.ronin ? m.summary.weekly : { wins: 0, rounds: 0, best: null }) })).sort((a, b) => (b.w.wins - a.w.wins) || ((b.w.best || 0) - (a.w.best || 0))) : null;
+  return crumbs(`<a href="#train">Train</a>`, "Rōnin of the week") + `<h1>Rōnin of the week</h1><p class="lede">One rōnin for the whole dojo, every week. Most rounds won by Sunday night takes the week. Ties go to the best judged score.</p>
+  <div class="duelhead block"><span class="ini">${esc(x.name.split(/\s+/).map(s => s[0]).slice(0, 2).join(""))}</span><div><p class="note" style="margin:0">This week · ${days} day${days === 1 ? "" : "s"} left</p><h2 style="margin:4px 0">${esc(x.name)}</h2><p class="muted" style="margin:0 0 8px">${esc(x.known || "")}</p><a class="btn" href="#duel=${x.id}" style="text-decoration:none">Duel ${esc(first(x.name))}</a></div></div>
+  <div class="kpis"><div class="panel"><b>${w.wins}</b><span>rounds you've won this week</span></div><div class="panel"><b>${w.rounds}</b><span>rounds fought</span></div><div class="panel"><b>${w.best ?? "–"}</b><span>best judged score</span></div></div>
+  <h2 class="block">The board</h2>${rows ? `<table class="t"><tr><th></th><th>Name</th><th>Rounds won</th><th>Best score</th></tr>${rows.map((r, i) => `<tr><td>${i === 0 && r.w.wins ? '<span class="hanko" style="width:28px;height:28px;font-size:14px">一</span>' : i + 1}</td><td>${esc(r.name)}${r.me ? " (you)" : ""}</td><td>${r.w.wins}</td><td>${r.w.best ?? "–"}</td></tr>`).join("")}</table>` : u ? `<p class="muted">${TEAM.err ? esc(TEAM.err) : '<span class="aiwait">Loading the board…</span>'}</p>` : `<p class="muted"><a href="#ai">Sign in</a> to compete with your brother and your team on the same rōnin.</p>`}`;
+}
+
+// ---------------------------------------------------------------- 6. KPI tracker
+const KPI = () => st.get("seiyaku.kpi", {});
+const KF = [["dials", "Dials"], ["convos", "Conversations"], ["appts", "Appointments set"], ["shows", "Shows"], ["closes", "Closes"], ["rev", "Revenue ($)"]];
+function totals(from, to) { const o = { dials: 0, convos: 0, appts: 0, shows: 0, closes: 0, rev: 0, days: 0 }; for (const [k, v] of Object.entries(KPI())) { const t = dayOf(k); if (t >= from && t < to) { o.days++; KF.forEach(([f]) => o[f] += Number(v[f]) || 0); } } return o; }
+const rates = t => ({ contact: t.dials ? t.convos / t.dials : null, appt: t.convos ? t.appts / t.convos : null, show: t.appts ? t.shows / t.appts : null, close: t.shows ? t.closes / t.shows : null, deal: t.closes ? t.rev / t.closes : null });
+const RATE = {
+  contact: { name: "Contact rate", of: "conversations per dial", n: "dials", step: "intro", ronin: ["jeb_blount", "art_sobczak", "mike_weinberg"] },
+  appt: { name: "Appointment rate", of: "appointments per conversation", n: "convos", step: "discovery", ronin: ["chris_voss", "mike_weinberg", "jeremy_miner"] },
+  show: { name: "Show rate", of: "shows per appointment", n: "appts", step: "end", ronin: ["alex_hormozi", "jeb_blount", "chris_voss"] },
+  close: { name: "Close rate", of: "closes per show", n: "shows", step: "close", ronin: ["alex_hormozi", "jeremy_miner", "chris_voss"] },
+  deal: { name: "Average deal", of: "revenue per close", n: "closes", step: "pitch", ronin: ["todd_caponi", "oren_klaff", "april_dunford"] },
+};
+function practice() {
+  const log = LOG(), judged = log.filter(e => e.ai && typeof e.sc === "number"), w0 = weekStart(Date.now());
+  const steps = {}; L().steps.forEach(s => { const r = judged.filter(e => e.s === s.id).slice(-20); steps[s.id] = r.length ? +(r.reduce((a, e) => a + e.sc, 0) / r.length).toFixed(1) : null; });
+  const recent = judged.slice(-20);
+  return { won: log.filter(e => e.w).length, defeated: A().defeatedN(), steps, streak: streak(), winsWeek: log.filter(e => e.w && e.t >= w0).length, roundsWeek: log.filter(e => e.t >= w0).length, winsLast: log.filter(e => e.w && e.t >= w0 - WEEK && e.t < w0).length, avg: recent.length ? +(recent.reduce((a, e) => a + e.sc, 0) / recent.length).toFixed(1) : null };
+}
+function weakestStep() { const p = practice().steps; const e = Object.entries(p).filter(([, v]) => v != null).sort((a, b) => a[1] - b[1]); return e.length ? { id: e[0][0], v: e[0][1] } : null; }
+function dips() {
+  const now = Date.now(), today0 = dayOf(dayKey()) + DAYMS; const rec = totals(today0 - 7 * DAYMS, today0), base = totals(today0 - 35 * DAYMS, today0 - 7 * DAYMS);
+  const rr = rates(rec), rb = rates(base); const out = [];
+  for (const [k, m] of Object.entries(RATE)) { if (rr[k] == null || rb[k] == null || rec[m.n] < 5 || base[m.n] < 10) continue; if (rr[k] < rb[k] * 0.85) out.push({ k, m, now: rr[k], was: rb[k] }); }
+  return out;
+}
+let KV = { metric: "close", period: "week", date: null, msg: "" };
+function kpiView() {
+  const u = AI()?.user?.(); if (u) setTimeout(() => loadTeam(), 0);
+  const day = KV.date || dayKey(); const today = KPI()[day] || {};
+  const w0 = weekStart(Date.now()); const [from, to, label] = KV.period === "week" ? [w0, w0 + WEEK, "this week"] : KV.period === "month" ? [w0 - 3 * WEEK, w0 + WEEK, "the last 4 weeks"] : [0, Date.now() + DAYMS, "all time"];
+  const t = totals(from, to), r = rates(t), p = practice(), ws = weakestStep();
+  const W = weekStart(Date.now()); const weeks = [...Array(10)].map((_, i) => W - (9 - i) * WEEK);
+  const series = weeks.map(w => { const tt = totals(w, w + WEEK), rr = rates(tt); const v = KV.metric === "rev" ? tt.rev : KV.metric === "dials" ? tt.dials : rr[KV.metric]; return { w, v: tt.days ? v : null }; });
+  const isRate = !["rev", "dials", "deal"].includes(KV.metric);
+  const fmt = v => v == null ? "–" : isRate ? pct(v) : KV.metric === "dials" ? Math.round(v) : money(v);
+  const dp = dips();
+  const share = shareLine();
+  return `<p class="note"><a href="#home">Home</a> › KPIs</p><h1>KPI tracker</h1><p class="lede">Your practice numbers next to your real ones. Log your day in 30 seconds. When a rate dips, Seiyaku points to the step of the call behind it and the rōnin who fixes it.</p>
+  <h2 class="block">Log a day</h2><div class="panel"><div class="kform"><label>Day<input class="in" type="date" id="k-date" value="${day}" max="${dayKey()}"></label>${KF.map(([k, n]) => `<label>${n}<input class="in" type="number" min="0" inputmode="numeric" id="k-${k}" value="${today[k] ?? ""}"></label>`).join("")}</div>
+   <div class="row" style="justify-content:flex-start"><button class="btn" data-tr="ksave">Save the day</button><span class="note" id="k-msg">${esc(KV.msg)}</span></div></div>
+  ${dp.length ? `<h2 class="block">Where it's slipping</h2>${dp.map(d => { const s = L().steps.find(x => x.id === d.m.step); const ro = d.m.ronin.find(id => !A().store.get("seiyaku.defeat", {})[id] || (A().store.get("seiyaku.defeat", {})[id] || []).length < 5) || d.m.ronin[0]; return `<div class="panel dip block"><h3 style="margin:0 0 6px">${esc(d.m.name)} dropped from ${d.k === "deal" ? money(d.was) : pct(d.was)} to ${d.k === "deal" ? money(d.now) : pct(d.now)}</h3><p style="margin:0 0 8px">That's the <b>${esc(s.name)}</b> step of the call. ${ws ? `In practice, your weakest step is <b>${esc((L().steps.find(x => x.id === ws.id) || {}).name)}</b> (${ws.v}/5).` : ""} The rōnin to train under: <b>${esc(xname(ro))}</b>.</p><div class="row" style="justify-content:flex-start"><a class="btn" href="#duel=${ro}" style="text-decoration:none">Duel ${esc(xname(ro))}</a><a class="btn ghost" href="#learn=${s.id}" style="text-decoration:none">Train ${esc(s.name)}</a>${BR.some(b => b.step === s.id) ? `<a class="btn ghost" href="#branch=${BR.find(b => b.step === s.id).id}" style="text-decoration:none">Branching duel</a>` : ""}</div></div>`; }).join("")}` : ""}
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap" class="block"><h2 style="margin:0">Real-world, ${label}</h2><div class="row" style="margin:0">${[["week", "This week"], ["month", "4 weeks"], ["all", "All"]].map(([k, n]) => `<button class="chip" data-tr="kper" data-k="${k}" aria-pressed="${KV.period === k}">${n}</button>`).join("")}</div></div>
+  <div class="kpis" style="margin-top:10px">${KF.map(([k, n]) => `<div class="panel"><b>${k === "rev" ? money(t[k]) : t[k]}</b><span>${n.replace(" ($)", "")}</span></div>`).join("")}</div>
+  <div class="kpis" style="margin-top:10px">${Object.entries(RATE).map(([k, m]) => `<div class="panel"><b>${k === "deal" ? money(r[k]) : pct(r[k])}</b><span>${m.name}<br>${m.of}</span></div>`).join("")}</div>
+  <h2 class="block">Trend by week</h2><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${[["close", "Close rate"], ["show", "Show rate"], ["appt", "Appointment rate"], ["contact", "Contact rate"], ["deal", "Average deal"], ["rev", "Revenue"], ["dials", "Dials"]].map(([k, n]) => `<button class="chip" data-tr="kmet" data-k="${k}" aria-pressed="${KV.metric === k}">${n}</button>`).join("")}</div>
+  ${series.some(s => s.v != null) ? lineChart(series, isRate ? 1 : Math.max(1, ...series.map(s => s.v || 0)), fmt) : `<div class="panel"><p class="muted" style="margin:0">Log a few days and your weekly trend shows up here.</p></div>`}
+  <h2 class="block">Practice</h2><div class="kpis"><div class="panel"><b>${p.streak}</b><span>day streak</span></div><div class="panel"><b>${p.defeated}</b><span>rōnin defeated of ${A().V.experts.length}</span></div><div class="panel"><b>${p.winsWeek}</b><span>rounds won this week (${p.winsLast} last week)</span></div><div class="panel"><b>${p.avg ?? "–"}</b><span>avg judged score, last 20</span></div></div>
+  <table class="t block"><tr><th>Step</th><th>Avg judged score (last 20)</th></tr>${L().steps.map(s => `<tr><td>${esc(s.kanji)} ${esc(s.name)}</td><td>${p.steps[s.id] == null ? '<span class="note">no judged rounds yet</span>' : `<span class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.round(p.steps[s.id]) ? "on" : ""}"></i>`).join("")}</span> ${p.steps[s.id]}`}</td></tr>`).join("")}</table>
+  <p class="note"><a href="#progress">See your score trend week by week →</a></p>
+  <h2 class="block">Side by side</h2>${teamTable(u)}
+  <h2 class="block">Your weekly dojo log</h2><div class="panel"><p style="margin:0 0 10px">${esc(share)}</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn ghost" data-copy="${esc(share)}">Copy</button>${navigator.share ? `<button class="btn ghost" data-tr="kshare">Share</button>` : ""}</div></div>`;
+}
+function teamTable(u) {
+  if (!u) return `<p class="muted"><a href="#ai">Sign in</a> to see your brother's and your team's numbers next to yours.</p>`;
+  if (!TEAM.data) return `<p class="muted">${TEAM.err ? esc(TEAM.err) : '<span class="aiwait">Loading your dojo…</span>'}</p>`;
+  const rows = TEAM.data.members.map(m => ({ m, s: m.email === u.email ? summary() : m.summary }));
+  return `<div class="tbl"><table class="t"><tr><th>Name</th><th>Streak</th><th>Rōnin</th><th>Won this wk</th><th>Avg score</th><th>Dials</th><th>Convos</th><th>Closes</th><th>Close rate</th><th>Revenue</th></tr>${rows.map(({ m, s }) => `<tr><td>${esc(m.name)}${m.email === u.email ? " (you)" : ""}</td>${s ? `<td>${s.streak}</td><td>${s.defeated}</td><td>${s.winsWeek}</td><td>${s.avg ?? "–"}</td><td>${s.kpiWeek.dials}</td><td>${s.kpiWeek.convos}</td><td>${s.kpiWeek.closes}</td><td>${pct(s.closeRate)}</td><td>${money(s.kpiWeek.rev)}</td>` : `<td colspan="9" class="note">Hasn't synced yet</td>`}</tr>`).join("")}</table></div><p class="note">This week. Updates when each person's app saves. <button class="chip" data-tr="treload">Refresh</button></p>`;
+}
+function shareLine() {
+  const w0 = weekStart(Date.now()); const t = totals(w0, w0 + WEEK), r = rates(t), p = practice();
+  const parts = [`Seiyaku dojo log, week of ${new Date(w0).toLocaleDateString(undefined, { month: "short", day: "numeric" })}:`, `${p.defeated} of ${A().V.experts.length} rōnin defeated, ${p.winsWeek} rounds won${p.avg != null ? `, avg ${p.avg}/5` : ""}, ${p.streak}-day streak.`];
+  if (t.days) parts.push(`${t.dials} dials, ${t.convos} conversations, ${t.appts} appointments, ${t.shows} shows, ${t.closes} closes${t.rev ? ` (${money(t.rev)})` : ""}${r.close != null ? `, ${pct(r.close)} close rate` : ""}.`);
+  return parts.join(" ");
+}
+function lineChart(pts, max, fmt) {
+  const W = 480, H = 220, l = 44, r = 12, t = 14, b = 30, iw = W - l - r, ih = H - t - b;
+  const x = i => l + i * iw / (pts.length - 1), y = v => t + ih - v / max * ih;
+  const seg = []; let cur = []; pts.forEach((p, i) => { if (p.v == null) { if (cur.length) seg.push(cur); cur = []; } else cur.push([x(i), y(p.v)]); }); if (cur.length) seg.push(cur);
+  const ticks = [0, .25, .5, .75, 1].map(f => f * max);
+  const grid = ticks.map(v => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e5dccb"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#6b6259">${esc(fmt(v))}</text>`).join("");
+  const xl = pts.map((p, i) => i % 3 === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#6b6259">${new Date(p.w).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</text>` : "").join("");
+  const lines = seg.map(s => s.length > 1 ? `<polyline points="${s.map(q => q.join(",")).join(" ")}" fill="none" stroke="#141110" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : "").join("");
+  const dots = pts.map((p, i) => p.v == null ? "" : `<circle cx="${x(i)}" cy="${y(p.v)}" r="5" fill="#141110" stroke="#fbf3e7" stroke-width="2"/><rect class="hit" x="${x(i) - iw / (pts.length - 1) / 2}" y="${t}" width="${iw / (pts.length - 1)}" height="${ih}" fill="transparent" data-tip="Week of ${new Date(p.w).toLocaleDateString()}: ${esc(fmt(p.v))}" data-x="${x(i)}" data-y="${y(p.v)}" data-w="480"/>`).join("");
+  return `<div class="chart panel"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly trend, last 10 weeks">${grid}${lines}${dots}${xl}</svg><div class="tip"></div></div>`;
+}
+
+// ---------------------------------------------------------------- 7. trophy wall and the ink scroll map of the 99
+const ini = n => String(n).split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join("") || String(n)[0];
+const isDefeated = id => (A().store.get("seiyaku.defeat", {})[id] || []).length >= L().steps.length;
+function trophiesView() {
+  const xs = A().V.experts, br = BST();
+  const wonAt = id => { const r = LOG().filter(e => e.r === id && e.w); return r.length ? new Date(r[r.length - 1].t).toLocaleDateString() : ""; };
+  return crumbs("Trophy wall") + `<h1>Trophy wall</h1><p class="lede">A red seal for every rōnin you defeat, every branching duel you win, and one for Seiyaku himself.</p>
+  <h2 class="block">The 99 · ${A().defeatedN()} sealed</h2><div class="tw">${xs.map(x => { const d = isDefeated(x.id); return `<a href="#duel=${x.id}" title="${esc(x.name)}"><div class="hk ${d ? "" : "off"}">${d ? "勝" : esc(ini(x.name))}</div>${esc(x.name)}${d && wonAt(x.id) ? `<div class="note">${wonAt(x.id)}</div>` : ""}</a>`; }).join("")}</div>
+  <h2 class="block">Branching duels</h2><div class="tw">${BR.map(d => { const r = br[d.id]; return `<a href="#branch=${d.id}"><div class="hk ${r && r.best === "win" ? "" : "off"}">${r ? GR[r.best][0] : "–"}</div>${esc(d.title)}</a>`; }).join("")}</div>
+  <h2 class="block">The hundredth</h2><div class="tw"><a href="#seiyaku"><div class="hk ${isDefeated("seiyaku") ? "" : "off"}" style="font-size:34px">百</div>Seiyaku</a></div>`;
+}
+function scrollMap(compact) {
+  const xs = A().V.experts; const cols = innerWidth < 640 ? 6 : 11; const rows = Math.ceil(xs.length / cols);
+  const gx = 100, gy = 96, W = cols * gx, H = rows * gy + 20;
+  const pos = i => { const r = Math.floor(i / cols), c = i % cols; const cc = r % 2 ? cols - 1 - c : c; return [cc * gx + gx / 2, r * gy + gy / 2 + 10]; };
+  let path = ""; const segs = [];
+  xs.forEach((x, i) => { if (!i) return; const [x0, y0] = pos(i - 1), [x1, y1] = pos(i); const d = Math.floor((i - 1) / cols) !== Math.floor(i / cols) ? `M${x0},${y0} C${x0 + (x0 > W / 2 ? 46 : -46)},${y0} ${x1 + (x1 > W / 2 ? 46 : -46)},${y1} ${x1},${y1}` : `M${x0},${y0} Q${(x0 + x1) / 2},${(y0 + y1) / 2 + (i % 2 ? 10 : -10)} ${x1},${y1}`; segs.push([d, isDefeated(xs[i - 1].id) && isDefeated(x.id)]); });
+  path = segs.map(([d, on]) => `<path d="${d}" fill="none" stroke="${on ? "#141110" : "#d9cdb8"}" stroke-width="${on ? 7 : 3}" stroke-linecap="round" ${on ? "" : 'stroke-dasharray="2 8"'}/>`).join("");
+  const nodes = xs.map((x, i) => { const [cx, cy] = pos(i); const d = isDefeated(x.id); const part = (A().store.get("seiyaku.defeat", {})[x.id] || []).length;
+    return `<a href="#duel=${x.id}" aria-label="${esc(x.name)}${d ? ", defeated" : ""}"><title>${esc(x.name)}${d ? " · defeated" : part ? ` · ${part} of 5 rounds` : ""}</title><circle cx="${cx}" cy="${cy}" r="25" fill="${d ? "#141110" : "#fbf3e7"}" stroke="${part && !d ? "#b4321f" : "#141110"}" stroke-width="${part && !d ? 3 : 1.5}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${d ? "#fbf3e7" : "#141110"}" font-family="Shippori Mincho B1, serif">${esc(ini(x.name))}</text>${d ? `<rect x="${cx + 10}" y="${cy - 30}" width="20" height="20" rx="4" fill="#b4321f" transform="rotate(-8 ${cx + 20} ${cy - 20})"/><text x="${cx + 20}" y="${cy - 15}" text-anchor="middle" font-size="13" fill="#fbf3e7" transform="rotate(-8 ${cx + 20} ${cy - 20})">勝</text>` : ""}${compact ? "" : `<text x="${cx}" y="${cy + 41}" text-anchor="middle" font-size="12" fill="#6b6259">${esc(x.name.split(/\s+/).slice(-1)[0])}</text>`}</a>`; }).join("");
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scroll map of the ${xs.length} rōnin. ${A().defeatedN()} defeated.">${path}${nodes}</svg></div>`;
+}
+function mapView() { return crumbs("Scroll of the 99") + `<h1>The scroll of the ${A().V.experts.length}</h1><p class="lede">The road to the hundredth, inked in as you go. Each defeated rōnin turns black and takes a red seal; the road between two defeated rōnin is inked in.</p>${scrollMap()}<p class="note">Tap any rōnin to duel them. <a href="#trophies">Trophy wall →</a></p>`; }
+
+// ---------------------------------------------------------------- 8. Sensei mode (in Lead) and assignments
+let SN = { list: null, msg: "", link: "", at: 0 };
+async function loadAssign(force) { if (!AI()?.user?.() || (!force && Date.now() - SN.at < 60000)) return; SN.at = Date.now(); try { SN.list = (await AI().call("/assign")).assignments; } catch (e) { SN.msg = e.message; } redraw(); }
+function doneFor(a, s) {
+  if (!s) return false;
+  if (a.kind === "ronin") return (s.defeatedIds || []).includes(a.target);
+  if (a.kind === "step") return (s.stepsLearned || []).includes(a.target) && ((s.stepWins || {})[a.target] || 0) >= 3;
+  if (a.kind === "branch") return (s.branchWon || []).includes(a.target);
+  return false;
+}
+const targetName = a => a.kind === "ronin" ? xname(a.target) : a.kind === "step" ? `the ${(L().steps.find(s => s.id === a.target) || {}).name || a.target} step` : (BR.find(b => b.id === a.target) || {}).title || a.target;
+const targetLink = a => a.kind === "ronin" ? `#duel=${a.target}` : a.kind === "step" ? `#learn=${a.target}` : `#branch=${a.target}`;
+function senseiView() {
+  const u = AI()?.user?.();
+  const head = `<p class="note"><a href="#home">Home</a> › <a href="#lead">Lead</a> › Sensei mode</p><h1>Sensei mode</h1><p class="lede">Invite your reps, assign each one a rōnin, a step of the call or a branching duel, and see who finished.</p>`;
+  if (!u) return head + `<div class="panel"><p style="margin:0"><a href="#ai">Sign in</a> as the dojo's owner or a manager to use Sensei mode.</p></div>`;
+  if (u.role === "member") return head + `<div class="panel"><p style="margin:0">Sensei mode is for the dojo's owner and managers. Your own assignments are on the <a href="#train">Train</a> page.</p></div>`;
+  setTimeout(() => { loadTeam(); loadAssign(); }, 0);
+  const members = TEAM.data ? TEAM.data.members : [];
+  const sum = e => { if (e === u.email) return summary(); const m = members.find(x => x.email === e); return m && m.summary; };
+  return head + `<div class="grid2 block">
+  <div class="panel"><h3>Invite someone</h3><p class="muted" style="margin:6px 0 10px">They get a one-tap sign-in link that works once, within 7 days. Text it to them${TEAM.data ? "" : ""}, or it's emailed if email is on.</p><div style="display:grid;gap:8px">
+   <input class="in" id="s-name" placeholder="Their name" aria-label="Their name"><input class="in" id="s-email" type="email" placeholder="Their email" aria-label="Their email">
+   ${u.role === "owner" ? `<select class="in" id="s-role" aria-label="Role"><option value="member">Rep</option><option value="manager">Manager (can invite and assign)</option></select>` : ""}
+   <button class="btn" data-tr="sinvite">Create invite link</button>${SN.link ? `<p class="note" style="word-break:break-all;margin:0">${esc(SN.link)}</p><div class="row" style="justify-content:flex-start;margin:0"><button class="btn ghost" data-copy="${esc(SN.link)}">Copy</button>${navigator.share ? `<button class="btn ghost" data-tr="sshare">Share</button>` : ""}</div>` : ""}</div></div>
+  <div class="panel"><h3>Assign training</h3><div style="display:grid;gap:8px;margin-top:10px">
+   <select class="in" id="a-to" aria-label="Who">${members.filter(m => m.email !== u.email).map(m => `<option value="${esc(m.email)}">${esc(m.name)}</option>`).join("") || '<option value="">Invite someone first</option>'}</select>
+   <select class="in" id="a-kind" aria-label="What kind"><option value="ronin">Defeat a rōnin</option><option value="step">Master a step of the call</option><option value="branch">Win a branching duel</option></select>
+   <select class="in" id="a-ronin" aria-label="Rōnin">${A().V.experts.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>
+   <select class="in" id="a-step" aria-label="Step">${L().steps.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select>
+   <select class="in" id="a-branch" aria-label="Branching duel">${BR.map(b => `<option value="${b.id}">${esc(b.title)} (${esc(IND[b.ind])})</option>`).join("")}</select>
+   <input class="in" id="a-note" placeholder="A note for them (optional)" aria-label="Note"><button class="btn" data-tr="sassign">Assign</button></div><p class="note" style="margin:8px 0 0">For a rōnin, done means defeated on all five steps. For a step, all its moves learned and 3 rounds won. Only the matching list counts.</p></div></div>
+  <p class="note">${esc(SN.msg)}</p>
+  <h2 class="block">Assignments</h2>${SN.list ? SN.list.length ? `<div class="list">${SN.list.slice().reverse().map(a => { const done = doneFor(a, sum(a.to)); return `<div class="panel assign"><div><b>${esc(a.toName)}</b> · ${a.kind === "ronin" ? "defeat" : a.kind === "step" ? "master" : "win"} <a href="${targetLink(a)}">${esc(targetName(a))}</a>${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}<div class="note">from ${esc(a.by)}, ${new Date(a.at).toLocaleDateString()}</div></div><div style="display:flex;gap:8px;align-items:center">${done ? '<span class="hanko" style="width:auto;height:auto;padding:2px 10px;font-size:14px">Done</span>' : '<span class="note">In progress</span>'}<button class="chip" data-tr="sremove" data-id="${a.id}">Remove</button></div></div>`; }).join("")}</div>` : `<p class="muted">No assignments yet.</p>` : '<p class="aiwait">Loading…</p>'}
+  <h2 class="block">Your dojo</h2>${teamTable(u)}`;
+}
+function myAssignHTML() {
+  const u = AI()?.user?.(); if (!u) return ""; setTimeout(() => loadAssign(), 0);
+  const mine = (SN.list || []).filter(a => a.to === u.email); if (!mine.length) return "";
+  const s = summary();
+  return `<h2 class="block">From your sensei</h2><div class="list">${mine.map(a => `<div class="panel assign"><div>${a.kind === "ronin" ? "Defeat" : a.kind === "step" ? "Master" : "Win"} <a href="${targetLink(a)}"><b>${esc(targetName(a))}</b></a>${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}<div class="note">from ${esc(a.by)}</div></div>${doneFor(a, s) ? '<span class="hanko" style="width:auto;height:auto;padding:2px 10px;font-size:14px">Done</span>' : `<a class="btn" href="${targetLink(a)}" style="text-decoration:none">Start</a>`}</div>`).join("")}</div>`;
+}
+
+// ---------------------------------------------------------------- hub, home strip, summary
+function trainHub() {
+  const q = drillQueue(), w = weekly(), br = BST(), revN = Object.keys(REVIEW()).length;
+  const bwon = BR.filter(d => br[d.id] && br[d.id].best === "win").length;
+  return `<p class="note"><a href="#home">Home</a> › Train</p><h1>The training floor</h1><p class="lede">Short reps every day. Drill a line, warm up on a branching duel, then face the rōnin. ${streak()}-day streak.</p>${myAssignHTML()}
+  <div class="hub block">
+   <a href="#train=drill"><div class="panel"><span class="k">稽</span><h3>Three-minute drill</h3><p class="muted" style="margin:0">Situation, principle, question. Say it out loud, then reveal.</p><div class="st note">${q.queue.length - q.queue.filter(id => !q.done.includes(id)).length} of ${q.queue.length} done today${revN ? ` · ${revN} in review` : ""}</div></div></a>
+   <a href="#train=branch"><div class="panel"><span class="k">岐</span><h3>Branching duels</h3><p class="muted" style="margin:0">Choose, the buyer reacts, choose again. A coaching note on every ending.</p><div class="st note">${bwon} of ${BR.length} won</div></div></a>
+   <a href="#train=warmup"><div class="panel"><span class="k">備</span><h3>Pre-call warm-up</h3><p class="muted" style="margin:0">Sixty seconds before a call, by buyer type.</p></div></a>
+   <a href="#train=week"><div class="panel"><span class="k">週</span><h3>Rōnin of the week</h3><p class="muted" style="margin:0">${esc(xname(w.ronin))}. Compete with your brother and team.</p><div class="st note">${w.wins} rounds won this week</div></div></a>
+   <a href="#duel"><div class="panel"><span class="k">試</span><h3>Face the 99</h3><p class="muted" style="margin:0">The real duels. ${AI()?.ready?.() ? "The rōnin fight back." : "Sign in and the rōnin fight back."}</p><div class="st note">${A().defeatedN()} of ${A().V.experts.length} defeated</div></div></a>
+   <a href="#train=lines"><div class="panel"><span class="k">巻</span><h3>Line book</h3><p class="muted" style="margin:0">Your winning lines, filed by step.</p></div></a>
+   <a href="#trophies"><div class="panel"><span class="k">勝</span><h3>Trophy wall</h3><p class="muted" style="margin:0">Every seal you've earned.</p></div></a>
+   <a href="#saved"><div class="panel"><span class="k">冊</span><h3>Playbook</h3><p class="muted" style="margin:0">Vault entries you've saved.</p></div></a>
+  </div>`;
+}
+function homeHTML() {
+  const q = drillQueue(); const left = q.queue.filter(id => !q.done.includes(id)).length; const w = weekly();
+  return `${myAssignHTML()}<div class="hub block">
+   <a href="#train=drill"><div class="panel"><span class="k">稽</span><h3>${left ? "Today's drill" : "Drill done"}</h3><p class="muted" style="margin:0">${left ? `${left} card${left === 1 ? "" : "s"}, about three minutes.` : `${streak()}-day streak. Back tomorrow.`}</p></div></a>
+   <a href="#train=branch"><div class="panel"><span class="k">岐</span><h3>Warm up</h3><p class="muted" style="margin:0">A branching duel before the rōnin.</p></div></a>
+   <a href="#train=week"><div class="panel"><span class="k">週</span><h3>Rōnin of the week</h3><p class="muted" style="margin:0">${esc(xname(w.ronin))} · you've won ${w.wins} round${w.wins === 1 ? "" : "s"}.</p></div></a>
+   <a href="#kpi"><div class="panel"><span class="k">数</span><h3>Log today</h3><p class="muted" style="margin:0">${KPI()[dayKey()] ? "Today is logged." : "Dials to closes, 30 seconds."}</p></div></a>
+  </div>`;
+}
+function summary() {
+  const p = practice(), w0 = weekStart(Date.now()), t = totals(w0, w0 + WEEK), r = rates(t), learn = st.get("seiyaku.learn", {}), log = LOG(), defeat = A().store.get("seiyaku.defeat", {});
+  return { at: Date.now(), streak: p.streak, defeated: p.defeated, defeatedIds: A().V.experts.filter(x => isDefeated(x.id)).map(x => x.id), winsWeek: p.winsWeek, roundsWeek: p.roundsWeek, avg: p.avg, steps: p.steps,
+    stepsLearned: L().steps.filter(s => s.moves.every(m => (learn[s.id + "/" + m.id] || {}).n >= 1)).map(s => s.id),
+    stepWins: Object.fromEntries(L().steps.map(s => [s.id, log.filter(e => e.w && e.s === s.id).length])),
+    branchWon: Object.entries(BST()).filter(([k, v]) => k !== "_days" && v.best === "win").map(([k]) => k),
+    kpiWeek: { dials: t.dials, convos: t.convos, appts: t.appts, shows: t.shows, closes: t.closes, rev: t.rev }, closeRate: r.close, weekly: weekly(), seiyaku: (defeat.seiyaku || []).length };
+}
+
+// ---------------------------------------------------------------- clicks
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-tr]"); if (!b) return; const k = b.dataset.tr;
+  if (k === "say") startSay();
+  else if (k === "reveal") { clearInterval(drTimer); DR.phase = "shown"; A().sfx?.("draw"); redraw(); }
+  else if (k === "nail") gradeDrill(true);
+  else if (k === "miss") gradeDrill(false);
+  else if (k === "bstart") { BD.started = true; A().sfx?.("draw"); redraw(); }
+  else if (k === "ba") { BD.a = +b.dataset.i; A().sfx?.("slice"); redraw(); }
+  else if (k === "bb") { BD.b = +b.dataset.i; const d = BR.find(x => x.id === BD.id); markToday(); finishBranch(d, d.first[BD.a].next[BD.b]); redraw(); }
+  else if (k === "brematch") { BD = { id: BD.id, a: null, b: null, seed: Date.now() % 1000, started: true }; redraw(); }
+  else if (k === "wb") { WU = { b: b.dataset.b, t0: 0 }; redraw(); }
+  else if (k === "wgo") wuStart();
+  else if (k === "wstop") { clearInterval(wuTimer); WU.t0 = 0; redraw(); }
+  else if (k === "star") { const t = +b.dataset.t; const s = new Set(BEST()); s.has(t) ? s.delete(t) : s.add(t); st.set("seiyaku.best", [...s]); redraw(); }
+  else if (k === "ksave") {
+    const d = $id("k-date").value || dayKey(); const all = KPI(); const o = {}; let any = false;
+    KF.forEach(([f]) => { const v = $id("k-" + f).value; if (v !== "") { o[f] = Math.max(0, Number(v) || 0); any = true; } });
+    if (!any) { $id("k-msg").textContent = "Fill in at least one number."; return; }
+    all[d] = o; st.set("seiyaku.kpi", all); KV.date = null; KV.msg = `Saved ${new Date(dayOf(d)).toLocaleDateString()}.`; A().sfx?.("stamp"); redraw();
+  }
+  else if (k === "kper") { KV.period = b.dataset.k; redraw(); }
+  else if (k === "kmet") { KV.metric = b.dataset.k; redraw(); }
+  else if (k === "kshare") navigator.share?.({ text: shareLine() }).catch(() => {});
+  else if (k === "treload") loadTeam(true);
+  else if (k === "sinvite") {
+    const name = $id("s-name").value.trim(), email = $id("s-email").value.trim(), role = $id("s-role")?.value || "member";
+    if (!name || !email) { SN.msg = "Add their name and email."; redraw(); return; }
+    try { const r = await AI().call("/auth/invite", { name, email, role, site: location.href.split("#")[0] }); SN.link = r.link; SN.msg = r.emailed ? `Invite emailed to ${email}. You can also share the link below.` : `Invite ready for ${name}. Send them this link.`; TEAM.at = 0; loadTeam(true); } catch (er) { SN.msg = er.message; }
+    redraw();
+  }
+  else if (k === "sshare") navigator.share?.({ title: "Join my Seiyaku dojo", url: SN.link }).catch(() => {});
+  else if (k === "sassign") {
+    const to = $id("a-to").value, kind = $id("a-kind").value, target = $id("a-" + kind).value, note = $id("a-note").value.trim();
+    if (!to) { SN.msg = "Invite someone first."; redraw(); return; }
+    try { SN.list = (await AI().call("/assign", { to, kind, target, note })).assignments; SN.msg = "Assigned."; } catch (er) { SN.msg = er.message; } redraw();
+  }
+  else if (k === "sremove") { try { SN.list = (await AI().call("/assign", { remove: b.dataset.id })).assignments; } catch (er) { SN.msg = er.message; } redraw(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "k-date") { KV.date = e.target.value; KV.msg = ""; redraw(); }
+  if (e.target.id === "a-kind") showTarget();
+});
+function showTarget() { const k = $id("a-kind"); if (!k) return; ["ronin", "step", "branch"].forEach(x => { const el = $id("a-" + x); if (el) el.style.display = x === k.value ? "" : "none"; }); }
+new MutationObserver(() => showTarget()).observe(document.getElementById("view") || document.body, { childList: true });
+
+// ---------------------------------------------------------------- routes
+const EXT = window.SEIYAKU_EXT = window.SEIYAKU_EXT || { tabs: [], routes: {}, home: () => "" };
+Object.assign(EXT.routes, {
+  train: v => v === "drill" ? drillView() : v === "branch" ? branchList() : v === "warmup" ? warmupView() : v === "lines" ? linesView() : v === "week" ? weekView() : trainHub(),
+  branch: branchView, kpi: kpiView, trophies: trophiesView, map: mapView,
+});
+window.SEIYAKU_TRAIN = { stamp, summary, homeHTML, scrollMap, sensei: senseiView, streak };
 })();
 
 </script>
@@ -1006,11 +1697,11 @@ let saved = new Set(store.get("seiyaku.saved", []));
 const toggleSave = id => { saved.has(id) ? saved.delete(id) : saved.add(id); store.set("seiyaku.saved", [...saved]); };
 // clan mode (shared with dojo.html)
 const clanCode = () => store.get("seiyaku.clanCodeObj", null) || (()=>{try{return localStorage.getItem("seiyaku.clanCode")}catch(e){return null}})();
-const TABS = [["home","Home"],["learn","Learn"],["industry","Industry"],["vault","Vault"],["experts","Rōnin"],["lead","Lead"],["saved","Playbook"]];
+const TABS = [["home","Home"],["learn","Learn"],["train","Train"],["experts","Rōnin"],["kpi","KPIs"],["lead","Lead"],["industry","Industry"],["vault","Vault"]];
 function navs(cur) {
   const tabs = TABS;
   $("#tabs").innerHTML = tabs.map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("") + `<a href="dojo.html" class="dojolink" title="Optional game mode">Dojo ↗</a>`;
-  $("#mobnav").innerHTML = [["home","Home"],["learn","Learn"],["industry","Industry"],["vault","Vault"],["lead","Lead"]].map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
+  $("#mobnav").innerHTML = [["home","Home"],["learn","Learn"],["train","Train"],["kpi","KPIs"],["lead","Lead"]].map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 }
 const count = s => V.entries.filter(e => e.s === s).length;
 const sayN = V.entries.reduce((n,e) => n + (e.q||[]).length + (e.ex||[]).length + (e.ask?1:0), 0);
@@ -1046,10 +1737,11 @@ function home() {
    <div class="cta">${nx ? `<a class="btn" href="#duel=${nx}">Face your next rōnin</a>` : `<a class="btn" href="#duel">Claim the title</a>`}<a class="btn ghost" href="#learn">Learn the five steps</a></div>
    <div class="tally"><span><b>${dn}</b> of ${N} rōnin defeated</span><span class="meter"><i style="width:${dn / N * 100}%"></i></span></div>
   </div>${filmHTML()}</div><div class="brush" aria-hidden="true">侍</div></section>
+  ${window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.homeHTML() : ""}
   <h2 class="block">The five steps of every battle</h2><p class="muted">Alex Hormozi's call structure. Learn each step, then use it to beat the rōnin.</p>
   ${stepCards()}
   <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap" class="block"><div><h2>The ${N}</h2><p class="muted" style="margin:4px 0 0">${nx ? `Next challenger: <a href="#duel=${nx}"><b>${esc(xname(nx))}</b></a>. ` : ""}Pick any rōnin to duel.</p></div><a class="btn ghost" href="#experts" style="text-decoration:none">Study the rōnin</a></div>
-  ${r99()}
+  ${window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.scrollMap(true) + `<p class="note"><a href="#map">Open the scroll</a> · <a href="#trophies">Trophy wall</a> · <a href="#experts">All rōnin</a></p>` : r99()}
   ${window.SEIYAKU_AI ? window.SEIYAKU_AI.roadHTML() : ""}
   <div class="panel" style="margin-top:4px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2>${myInd() ? "Selling in " + esc(myInd().name) : "What industry do you sell in?"}</h2><p class="muted" style="margin:4px 0 0">${myInd() ? "Your steps, objections and process are tailored to it." : "Get the call, the objections and your process tailored to your market."}</p></div>${myInd() ? `<a class="btn ghost" href="#industry=${myInd().id}" style="text-decoration:none">Open my industry</a>` : `<form id="indf" class="row" style="margin:0"><input class="in" id="indq" placeholder="e.g. logistics, SaaS, insurance" aria-label="Your industry" style="width:260px"><button class="btn">Find</button></form>`}</div>
   <h2 class="block">The Vault <span class="note" style="font-weight:400">(reference)</span></h2>
@@ -1296,7 +1988,7 @@ function leadView() {
   const e = LD.cur;
   const lessons = V.entries.filter(x => x.k === "lesson" && /manager|org/i.test(x.track || ""));
   const scen = V.entries.filter(x => x.k === "scenario" && (LEADS.includes(x.s) || /^M-/.test(x.id)));
-  return `<h1>Lead a sales team</h1><p class="lede">Leading sellers is a different job from selling. This tab covers coaching reps, running pipeline and forecast calls, hiring, and scaling a sales org, with the rōnin who built teams.</p>
+  return `<div class="panel block" style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Sensei mode</h2><p class="muted" style="margin:4px 0 0">Invite your reps, assign each a rōnin, a step or a branching duel, and see who finished. Team KPIs side by side.</p></div><a class="btn" href="#lead=sensei" style="text-decoration:none">Open Sensei mode</a></div><h1>Lead a sales team</h1><p class="lede">Leading sellers is a different job from selling. This tab covers coaching reps, running pipeline and forecast calls, hiring, and scaling a sales org, with the rōnin who built teams.</p>
   <div class="stepper" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${LEADS.map(sid => `<a class="stepc" href="#s=${sid}"><h3>${esc(S[sid].name)}</h3><p>${esc(S[sid].desc)}</p><span class="note">${count(sid)} entries</span></a>`).join("")}</div>
   <h2 class="block">Coaching moments</h2><p class="muted">A situation you'll face as a leader. Decide what you'd do or say, then reveal.</p>
   ${e ? `<div class="flash" style="margin-top:10px"><div class="note">${esc(S[e.s]?.name || "")} · ${esc(kname(e.k))}</div><div class="buyer">${esc(e.t)}</div>
@@ -1371,6 +2063,7 @@ function sfx(kind) { if (!prefs().sound) return; try { ac = ac || new AudioConte
   else if (kind === "draw") { hiss(t, .5, 2600, 6800, .22, 2.5); ring(t + .42, [3300, 5150], .05, 1.1); }
   else if (kind === "stamp") { thump(t, 110, .6, .12); }
   else if (kind === "miss") { hiss(t, .18, 700, 300, .2, .7, "lowpass"); }
+  else if (kind === "sheath") { hiss(t, .42, 3200, 1400, .28, 1.8); thump(t + .44, 160, .55, .07); ring(t + .44, [2200, 3400], .04, .35); }
  } catch (e) {} }
 const DOORS = document.createElement("div"); DOORS.className = "doors"; DOORS.setAttribute("aria-hidden", "true");
 DOORS.innerHTML = `<div class="door l"></div><div class="door r"></div><div class="doorcard"></div>`; document.body.appendChild(DOORS);
@@ -1383,7 +2076,7 @@ async function doorsRun(card, swap, fast) {
   DOORS.classList.add("card"); swap && swap(); await wt(fast ? 380 : 1000);
   DOORS.classList.remove("card"); await wt(150); DOORS.classList.remove("shut"); sfx("door"); await wt(dt); doorBusy = false;
 }
-const TABKANJI = {home: ["道", "The dojo"], learn: ["型", "Learn the call"], industry: ["業", "Your industry"], vault: ["蔵", "The Vault"], experts: ["浪", "The 99 rōnin"], lead: ["将", "Lead a team"], saved: ["巻", "Your playbook"], duel: ["試合", "The duel floor"], practice: ["稽古", "Practice"], process: ["道筋", "Your process"], progress: ["進", "Your progress"], calls: ["録", "Your real calls"], brother: ["兄", "Brother duel"], seiyaku: ["百", "The hundredth duel"], ai: ["設", "AI settings"]};
+const TABKANJI = {home: ["道", "The dojo"], learn: ["型", "Learn the call"], industry: ["業", "Your industry"], vault: ["蔵", "The Vault"], experts: ["浪", "The 99 rōnin"], lead: ["将", "Lead a team"], saved: ["巻", "Your playbook"], duel: ["試合", "The duel floor"], practice: ["稽古", "Practice"], process: ["道筋", "Your process"], train: ["稽古", "The training floor"], kpi: ["数", "Your numbers"], branch: ["岐", "Branching duel"], trophies: ["勝", "Trophy wall"], map: ["巻", "The scroll of the 99"], login: ["門", "Opening the doors"], progress: ["進", "Your progress"], calls: ["録", "Your real calls"], brother: ["兄", "Brother duel"], seiyaku: ["百", "The hundredth duel"], ai: ["設", "AI settings"]};
 const topOf = h => { const k = decodeURIComponent((h || "").replace(/^#/, "") || "home").split("=")[0]; return ({e: "vault", s: "vault", k: "vault", q: "vault", x: "experts", f: "finder", team: "lead"})[k] || k; };
 function firstDoors() {
   if (reduceMo || !prefs().doors) return;
@@ -1450,7 +2143,8 @@ function route() {
   else if (k === "learn") { html = learnView(v); cur = "learn"; }
   else if (k === "duel") { html = duelView(v); cur = "experts"; }
   else if (k === "industry") { html = industryView(v); cur = "industry"; }
-  else if (k === "lead") { html = leadView(); cur = "lead"; }
+  else if (k === "lead") { html = v === "sensei" && window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.sensei() : leadView(); cur = "lead"; }
+  else if (k === "branch" || k === "trophies" || k === "map") { html = window.SEIYAKU_EXT.routes[k](v); cur = k === "branch" ? "train" : "experts"; }
   else if (k === "practice") { html = practiceView(); cur = "learn"; }
   else if (window.SEIYAKU_EXT?.routes?.[k]) { html = window.SEIYAKU_EXT.routes[k](v); }
   else html = ({home, vault:vaultView, experts:expertsView, practice:practiceView, process:processView, courses:coursesView, saved:savedView, team:()=>clanCode()?teamView():home()}[k] || home)();
@@ -1481,7 +2175,7 @@ document.addEventListener("click", e => {
   else if (t.dataset.indset) { store.set("seiyaku.industry", t.dataset.indset); const i = t.dataset.indset === "custom" ? customInd() : INDX[t.dataset.indset]; PB = Object.assign({}, PB, i.preset); store.set("seiyaku.process", PB); rerender(); }
   else if (t.dataset.indclear) { store.set("seiyaku.industry", ""); rerender(); }
   else if (t.id === "dstrike") { const v = (document.getElementById("dline")?.value || "").trim(); if (v.split(/\s+/).filter(Boolean).length < 8) { document.getElementById("dmsg").textContent = "Write the full line you'd say, at least 8 words, before you strike."; sfx("miss"); return; } DU.mine = v; DU.shown = true; sfx("draw"); rerender(); }
-  else if (t.dataset.dwin) { window.SEIYAKU_AI?.logRound({r: DU.id, s: t.dataset.dwin, m: "", w: true}); const w = WINS(); const a = new Set(w[DU.id] || []); a.add(t.dataset.dwin); w[DU.id] = [...a]; store.set("seiyaku.defeat", w); DU.shown = false; DU.lost = false; DU.mine = ""; sfx(defeated(DU.id) ? "stamp" : "slice"); if (defeated(DU.id)) store.set("seiyaku.nextRonin", ""); rerender(); }
+  else if (t.dataset.dwin) { window.SEIYAKU_AI?.logRound({r: DU.id, s: t.dataset.dwin, m: "", w: true, ln: DU.mine || ""}); winRound(DU.id, t.dataset.dwin); DU.shown = false; DU.lost = false; DU.mine = ""; rerender(); }
   else if (t.dataset.dlose) { const st0 = LRN.steps.find(s => !winSteps(DU.id).includes(s.id)); window.SEIYAKU_AI?.logRound({r: DU.id, s: st0 && st0.id, m: "", w: false}); DU.lost = true; sfx("miss"); rerender(); }
   else if (t.dataset.dretry) { DU.shown = false; DU.lost = false; rerender(); }
   else if (t.dataset.rematch) { const w = WINS(); delete w[t.dataset.rematch]; store.set("seiyaku.defeat", w); DU = {id: null}; rerender(); }
@@ -1500,13 +2194,13 @@ document.addEventListener("click", e => {
   else if (t.id === "leave") { try { localStorage.removeItem("seiyaku.clanCode"); } catch (er) {} location.hash = "home"; }
 });
 $("#foot").innerHTML = `Seiyaku · ${V.entries.length.toLocaleString()} entries · <span id="modeline"></span>`;
-function modeLine() { const f = prefs(); $("#modeline").innerHTML = `<button class="chip" data-fx2="doors" aria-pressed="${!!f.doors}">Doors ${f.doors ? "on" : "off"}</button> <button class="chip" data-fx2="sound" aria-pressed="${!!f.sound}">Sound ${f.sound ? "on" : "off"}</button> · ` + (clanCode() ? `Clan mode (${esc(clanCode())}) · <a href="#team">Clan</a>` : `Solo mode · <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">Have a clan code? <input id="clanin" class="in" style="height:34px;width:170px;font-size:14px" placeholder="CLAN-XXXX-0000" aria-label="Clan code"><button class="chip" id="clanbtn">Join clan</button><span id="clanmsg"></span></span>`); }
+function modeLine() { const f = prefs(); $("#modeline").innerHTML = `<button class="chip" data-fx2="doors" aria-pressed="${!!f.doors}">Doors ${f.doors ? "on" : "off"}</button> <button class="chip" data-fx2="sound" aria-pressed="${!!f.sound}">Sound ${f.sound ? "on" : "off"}</button> <button class="chip" data-fx2="noseason" aria-pressed="${!f.noseason}">Season ${f.noseason ? "off" : "on"}</button> · ` + (clanCode() ? `Clan mode (${esc(clanCode())}) · <a href="#team">Clan</a>` : `Solo mode · <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">Have a clan code? <input id="clanin" class="in" style="height:34px;width:170px;font-size:14px" placeholder="CLAN-XXXX-0000" aria-label="Clan code"><button class="chip" id="clanbtn">Join clan</button><span id="clanmsg"></span></span>`); }
 document.addEventListener("input", e => { if (e.target.id === "tfind") { const q = norm(e.target.value); document.querySelectorAll("details .take[data-who]").forEach(el => el.style.display = !q || el.dataset.who.includes(q) ? "" : "none"); } });
 document.addEventListener("click", e => { if (e.target.closest("a[data-nextr]")) { store.set("seiyaku.nextRonin", ""); DU = {id: null}; } const a = e.target.closest("a[data-indproc]"); if (a) { const i = a.dataset.indproc === "custom" ? customInd() : INDX[a.dataset.indproc]; store.set("seiyaku.industry", i.id); PB = Object.assign({}, PB, i.preset); store.set("seiyaku.process", PB); } });
 let lastTop = topOf(location.hash);
 window.addEventListener("hashchange", () => { const nt = topOf(location.hash); const go = () => { route(); modeLine(); };
   if (nt !== lastTop) { const c = TABKANJI[nt] || ["道", ""]; lastTop = nt; doorsRun(`<span class="big">${c[0]}</span><b>${esc(c[1])}</b>`, go, true); } else go(); });
-function winRound(id, step) { const w = WINS(); const a = new Set(w[id] || []); a.add(step); w[id] = [...a]; store.set("seiyaku.defeat", w); if (defeated(id) && V.experts.some(x => x.id === id)) { store.set("seiyaku.nextRonin", ""); sfx("stamp"); } }
+function winRound(id, step) { const w = WINS(); const a = new Set(w[id] || []); a.add(step); w[id] = [...a]; store.set("seiyaku.defeat", w); const big = defeated(id); if (big && V.experts.some(x => x.id === id)) store.set("seiyaku.nextRonin", ""); const nm = id === "seiyaku" ? "Seiyaku" : (X[id] || {}).name || ""; window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.stamp("勝", big ? `${nm} defeated` : "Round won", big) : sfx("stamp"); }
 window.SEIYAKU_APP = {V, E, X, S, esc, store, search, xname, kname, card, lines, rerender, route, LRN, sfx, defeatedN, winRound};
 route(); modeLine(); firstDoors();
 }
