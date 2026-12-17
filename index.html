@@ -703,7 +703,7 @@ const LOG = () => st.get("seiyaku.log", []);
 function logRound(e) { const l = LOG(); l.push(Object.assign({ t: Date.now() }, e)); st.set("seiyaku.log", l.slice(-3000)); kick(); }
 
 // ---------- progress saved across devices
-const SYNC = ["seiyaku.learn", "seiyaku.defeat", "seiyaku.log", "seiyaku.calls", "seiyaku.lines", "seiyaku.saved", "seiyaku.box", "seiyaku.industry", "seiyaku.industryCustom", "seiyaku.process", "seiyaku.kpi", "seiyaku.review", "seiyaku.branch", "seiyaku.drill", "seiyaku.best", "seiyaku.prospect"];
+const SYNC = ["seiyaku.learn", "seiyaku.defeat", "seiyaku.log", "seiyaku.calls", "seiyaku.lines", "seiyaku.saved", "seiyaku.box", "seiyaku.industry", "seiyaku.industryCustom", "seiyaku.process", "seiyaku.kpi", "seiyaku.review", "seiyaku.branch", "seiyaku.drill", "seiyaku.best", "seiyaku.prospect", "seiyaku.leadgen"];
 const uniq = (a, key) => { const m = new Map(); a.forEach(x => m.set(key(x), x)); return [...m.values()]; };
 function merge(k, a, b) {
   if (a == null || (typeof a === "string" && !a)) return b; if (b == null) return a;
@@ -2144,7 +2144,7 @@ const BOOKS = [
 ];
 // The full sales cycle, so prospecting is seen in context. References feed the next round of prospecting.
 const CYCLE = [
-  { n: "Prospecting", k: "探", to: "#prospect" }, { n: "Lead generation", k: "招", to: "#prospect" }, { n: "Qualification", k: "量", to: "#learn=discovery" },
+  { n: "Prospecting", k: "探", to: "#prospect" }, { n: "Lead generation", k: "招", to: "#leadgen" }, { n: "Qualification", k: "量", to: "#learn=discovery" },
   { n: "Presentation", k: "示", to: "#learn=pitch" }, { n: "Objection handling", k: "受", to: "#learn=close/objections" }, { n: "Closing", k: "結", to: "#learn=close" },
   { n: "Reference generation", k: "縁", to: "#learn=end" },
 ];
@@ -2214,7 +2214,7 @@ function view(v) {
   const md = mode(); const show = T(v) || (md && md.t) || null;
   const chosen = id => md && md.t.id === id;
   const crumbs = `<p class="note"><a href="#home">Home</a> › Prospecting</p>`;
-  let h = crumbs + `<h1>Prospecting: every type, every channel</h1><p class="lede">Different buyers start in different places. A lead who downloaded your guide, a stranger you cold call, a company that just raised money, a friend of a customer, and one of ten people at a target account all need a different first conversation. Pick how you prospect, and every duel, AI rōnin buyer and lesson in Seiyaku adapts to it.</p>`;
+  let h = crumbs + `<h1>Prospecting: every type, every channel</h1><p class="lede">Different buyers start in different places. A lead who downloaded your guide, a stranger you cold call, a company that just raised money, a friend of a customer, and one of ten people at a target account all need a different first conversation. Pick how you prospect, and every duel, AI rōnin buyer and lesson in Seiyaku adapts to it. Where the leads come from in the first place is in <a href="#leadgen">Lead gen</a>.</p>`;
   h += `<h2 class="block">1. The type of prospecting</h2><div class="ptypes">${TYPES.map(t => `<button class="ptype${chosen(t.id) ? " on" : ""}" data-pt="${t.id}" aria-pressed="${chosen(t.id)}"><span class="k">${t.kanji}</span><b>${esc(t.name)}</b><small>${esc(t.tag)}</small><span class="d">${esc(t.what)}</span></button>`).join("")}</div>`;
   h += `<h2 class="block">2. The channel</h2><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${CHANNELS.map(c => `<button class="chip" data-pc="${c.id}" aria-pressed="${!!(md && md.c.id === c.id)}">${c.kanji} ${esc(c.short)}</button>`).join("")}</div>`;
   if (md && md.t.id === "inbound") h += `<p class="note" style="margin-top:10px">Where did the lead come from?</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap">${SOURCES.map(s => `<button class="chip" data-ps="${s.id}" aria-pressed="${md.s && md.s.id === s.id}">${esc(s.name)}</button>`).join("")}</div>`;
@@ -2265,6 +2265,673 @@ window.SEIYAKU_PROSPECT = { TYPES, CHANNELS, SOURCES, METHODS, PREP, PREP_BY_TYP
 
 </script>
 <script>
+/* Seiyaku lead generation: how leads are made before a single call happens.
+   PATH (2-path.js) = the foundation, Alex Hormozi's $100M Leads. SCROLLS = the supporting books Filipe picked (ideas paraphrased, credited by name; authors who are rōnin link to them, the rest are reading only).
+   CORE = the four ways to get leads, GETTERS = people who get leads for you, MAGNETS = lead magnet types, MASTERS = rōnin known for lead gen.
+   Every drill uses the reveal interaction: the moment, your line (8+ words), then the master's way. Sample buyer Dana, seller Sam, product FlowDesk.
+   Lines are written in each author's style, not quotes. */
+(function () {
+const SCROLLS = [
+{ id: "fanatical", t: "Fanatical Prospecting", by: "Jeb Blount", e: "jeb_blount", year: 2015, kanji: "執",
+  big: "An empty pipeline is the root cause of almost every sales slump. Prospect every day, in a protected block, across more than one channel, and treat rejection as part of the job.",
+  ideas: [
+    { n: "The 30-Day Rule", d: "The prospecting you do in any 30-day period pays off over the next 90 days. Skip a week now and you feel it a quarter from now." },
+    { n: "The Law of Replacement", d: "Deals drop out of every pipeline. You need a steady flow of new prospects just to stay level, never mind grow." },
+    { n: "Golden Hours", d: "Protect your best selling hours for talking to buyers. Do research, admin, proposals and CRM work before or after them." },
+    { n: "Balanced prospecting", d: "Phone, email, social, text, in person and referrals all have a place. Relying on one channel makes your pipeline fragile." },
+    { n: "The prospecting pyramid", d: "Rank your list. Work the best-fit, highest-value, most-ready prospects first in every block, not whoever is easiest to call." },
+    { n: "The five-step phone framework", d: "Get their attention with their name, say who you are, say why you're calling, bridge to something that matters to them (a because statement), and ask for the meeting. Then stop talking." },
+    { n: "Turning around RBOs", d: "Most first answers are reflex responses, brush-offs or objections, not real decisions. Acknowledge it, disrupt the pattern with something unexpected, and ask again." },
+  ],
+  habit: "One protected prospecting block before 10 a.m. Phone off notifications, list ready the night before, a set number of dials.",
+  trap: "Feast or famine: prospecting only when the pipeline is empty, then stopping the moment deals show up.",
+  map: { t: "outbound", c: "phone" },
+  drills: [
+    { id: "fan-open", moment: "Cold call. Dana, VP of Support at a 300-person software company, picks up: “This is Dana.”", ask: "Use the five steps. You have about 15 seconds.",
+      way: "Name, who you are, why you called, a because statement tied to her world, then a specific ask with a time. Don't ask permission to talk and don't pitch features.",
+      line: "Hi Dana, this is Sam with FlowDesk. The reason I'm calling is to set up a time to learn how your team hands off tickets between shifts. A few support leaders I work with were losing escalations at shift change and fixed it in a month. How about Thursday at 2?" },
+    { id: "fan-rbo", moment: "Dana: “Just send me some information.”", ask: "Turn the brush-off around without arguing.",
+      way: "Acknowledge it so she doesn't feel pushed, disrupt the reflex with a reason the info alone won't help, then ask for the meeting again, specifically.",
+      line: "Happy to. Honestly, most people I send it to say it's hard to tell what fits without seeing how their shifts are set up. Give me 15 minutes Thursday and I'll send you only what applies. Does 10 work?" },
+    { id: "fan-golden", moment: "Tuesday, 9 a.m. You have three proposals to write, 40 CRM notes to update, and 50 calls on your list.", ask: "Plan the day out loud.",
+      way: "Golden hours go to buyers. Calls now, in a protected block, best prospects first. Proposals and CRM after 4 p.m. or before 8 a.m. Admin never gets prime time.",
+      line: "Calls from 9 to 11 with my top 50, no email open. Second block 2 to 3. Proposals from 4 to 6 and CRM notes before I log off. Nothing admin happens before noon." },
+  ] },
+{ id: "predictable", t: "Predictable Revenue", by: "Aaron Ross and Marylou Tyler", e: "aaron_ross", year: 2011, kanji: "機",
+  big: "Turn lead generation into a machine. Specialize the roles, define exactly who you sell to, and use short outreach that asks senior people to point you to the right person.",
+  ideas: [
+    { n: "Specialize the roles", d: "Split the work: people who qualify inbound leads, people who prospect outbound, people who close, and people who keep and grow accounts. Closers shouldn't prospect part-time, and prospectors shouldn't close." },
+    { n: "Cold calling, reworked", d: "Don't start with a blind call. Send a short, plain email to a senior person asking who handles the problem you solve. When they point you to someone, you call with a referral from inside the company." },
+    { n: "Seeds, nets and spears", d: "Seeds are leads from happy customers and word of mouth (slow, best). Nets are marketing that catches many at once. Spears are targeted outbound to chosen accounts. Know which one you're building and measure each." },
+    { n: "Ideal customer profile", d: "Write down exactly which companies and roles you serve best before you write a single email. Bad targeting can't be fixed with better copy." },
+    { n: "Nail it before you scale it", d: "Prove the process works for one niche, with real conversion numbers, before hiring more reps." },
+    { n: "Know your ratios", d: "Predictable means you know how many emails make a conversation, how many conversations make a meeting, and how many meetings make a deal." },
+  ],
+  habit: "Every week, build a list of 50 accounts that match your ideal customer profile and send each a short “who's the right person?” email.",
+  trap: "Hiring more closers to fix what is really a lead problem.",
+  map: { t: "outbound", c: "email" },
+  drills: [
+    { id: "pr-right", moment: "Northline Logistics, 300 people, fits your ideal customer exactly. You don't know who runs support. Priya is the COO.", ask: "Write the email to Priya.",
+      way: "Short, plain, no pitch deck. Ask for direction, say in one line why it matters, make it easy to forward. Senior people answer this kind of email because it costs them five seconds.",
+      line: "Subject: Right person? Hi Priya, who handles customer support operations at Northline? We help support teams stop losing tickets at shift change. Could you point me the right way? Thanks, Sam" },
+    { id: "pr-referral", moment: "Priya replies: “Talk to Dana, she runs support.” You call Dana.", ask: "Open the call using the internal referral.",
+      way: "Lead with the referral, because it changes the call from cold to warm. Be honest about what Priya said, no more, and ask a question about Dana's world.",
+      line: "Hi Dana, it's Sam from FlowDesk. Priya suggested I reach out to you about how support handles shift changes. I don't know if it's a priority for you, so I figured I'd ask: how are handoffs going right now?" },
+    { id: "pr-hire", moment: "Your manager says: “Pipeline is thin. Let's hire three more account executives.”", ask: "What do you say back?",
+      way: "More closers with no new leads just split the same thin pipeline. Show the ratios, then propose a dedicated prospecting role and a target list. Fix the top of the funnel first.",
+      line: "Before we hire closers, can we look at the ratios? We're converting meetings fine; we just don't have enough of them. One dedicated prospector on our top 300 accounts would likely add more pipeline than three closers." },
+  ] },
+{ id: "machine", t: "The Ultimate Sales Machine", by: "Chet Holmes", e: "chet_holmes", year: 2007, kanji: "百",
+  big: "Pick the best buyers in your market, teach them something valuable about their own world, and keep showing up, again and again, until they buy.",
+  ideas: [
+    { n: "The Dream 100", d: "List the hundred buyers who would change your year. Market to them on a schedule (mail, calls, email, visits) every few weeks, with something useful each time, until they say yes. Most give up far too early." },
+    { n: "The buyer pyramid", d: "At any time only a small slice of a market is buying now, a slightly bigger slice is open to it, and the large majority aren't thinking about it, think they aren't interested, or know they aren't. Most sellers fight over the tiny slice." },
+    { n: "Education-based marketing", d: "Reach the whole pyramid with insight about their market, useful even if they never buy. Teach first; sell second." },
+    { n: "The stadium pitch", d: "Build one presentation so strong you could give it to a stadium full of buyers. It is about their market, its data and its dangers, not your product." },
+    { n: "Pigheaded discipline", d: "Master a few things through repetition instead of trying many things once. Train the same skill weekly until it's automatic." },
+  ],
+  habit: "Every week, touch every account on your Dream 100 with something useful. Log the touch.",
+  trap: "Treating “not interested” as a final answer. Most of the market isn't interested yet; education is how they move.",
+  map: { t: "abm", c: "mail" },
+  drills: [
+    { id: "um-third", moment: "Dana's company is on your Dream 100. You've sent two emails. No reply.", ask: "What's touch number three?",
+      way: "Change the channel, keep the value. Send something about her market that's useful even if she never buys, and tell her when you'll follow up. Persistence works when each touch earns its place.",
+      line: "Dana, I'm mailing you our study of what happens to tickets at shift change across 200 support teams. Page four is the one most VPs circle. I'll call Thursday to hear what you think of it." },
+    { id: "um-stadium", moment: "You get 20 minutes to speak at a regional property managers' meeting.", ask: "Give the title and the opening line of your talk.",
+      way: "Teach them about their market: costs, trends, dangers. If the title mentions your company, it's a pitch, and the room will tune out.",
+      line: "Title: “The three hidden costs eating your maintenance budget.” Opening: “Last year the average building in this region lost more to slow leaks than to any single repair. Here's where it hides.”" },
+    { id: "um-noti", moment: "Dream 100 prospect, fifth touch: “We're not interested.”", ask: "Respond and keep the door open.",
+      way: "Accept it calmly. Most of the market isn't interested yet. Ask permission to keep sending useful material, so you stay the expert when timing changes.",
+      line: "Totally fair, most teams aren't looking right now. Would it be okay if I kept sending you the quarterly benchmark? No calls unless you ask. When it does become a priority, you'll at least have the numbers." },
+  ] },
+{ id: "sdplaybook", t: "The Sales Development Playbook", by: "Trish Bertuzzi", e: "trish_bertuzzi", year: 2016, kanji: "隊",
+  big: "Sales development is a team you design, not a task you bolt on. Decide the strategy, roles, hiring, ramp, tools and metrics before you scale it.",
+  ideas: [
+    { n: "Strategy first", d: "Decide inbound, outbound or both, which accounts and personas you go after, and exactly what counts as a qualified meeting. Everyone has to agree on that definition." },
+    { n: "Specialize", d: "Inbound and outbound reps do different jobs. Split by type, segment or territory so each rep gets good at one motion." },
+    { n: "Hire, ramp, keep", d: "Hire for curiosity and coachability, give reps a written playbook and a short ramp with role plays, and show them a career path so the good ones stay." },
+    { n: "Relevant messaging", d: "Every touch is about the persona's world, not your product. Combine calls, emails and social touches into a sequence instead of single shots." },
+    { n: "Measure what matters", d: "Track conversations, meetings held and pipeline created, not just dials and emails. Activity without conversion is noise." },
+    { n: "Leadership in the work", d: "The team's manager listens to calls, coaches weekly and protects reps' prospecting time." },
+  ],
+  habit: "Each week, review meetings held and pipeline created, and coach one recorded call per rep.",
+  trap: "Hiring prospectors with no playbook and measuring them only on dials.",
+  map: { t: "outbound", c: "phone" },
+  drills: [
+    { id: "sd-first", moment: "Your company is hiring its first two prospecting reps. The CEO asks what to decide first.", ask: "List what you'd decide before they start.",
+      way: "Strategy before headcount: who you target, inbound or outbound, and the written definition of a qualified meeting. Then the playbook and ramp. Then the metrics.",
+      line: "Three things before day one: the 300 accounts and two personas we go after, whether they work inbound, outbound or both, and a one-line definition of a qualified meeting that sales signs off on." },
+    { id: "sd-coach", moment: "A rep made 400 dials this month and booked 2 meetings.", ask: "Coach them in one or two sentences.",
+      way: "Effort isn't the problem; conversion is. Listen to calls together, find where conversations die, and fix the message, not the volume.",
+      line: "Your effort is great, so let's look at what happens after hello. Pull three calls where they hung up in the first 30 seconds and we'll rewrite your opener together." },
+    { id: "sd-vm", moment: "Dana's voicemail picks up.", ask: "Leave a voicemail under 20 seconds that earns a callback.",
+      way: "Name, a relevant reason, curiosity, your number, and tell her the email is coming so the touches work together.",
+      line: "Dana, it's Sam at FlowDesk. Two support leaders I spoke with this week were losing tickets at shift change. Curious if that's on your radar. 555-0142. I'm also sending you a short email." },
+  ] },
+{ id: "traffic", t: "Traffic Secrets", by: "Russell Brunson", e: "russell_brunson", year: 2020, kanji: "路",
+  big: "Know exactly who your dream customer is, find where they already gather, and turn every bit of attention into a list you own.",
+  ideas: [
+    { n: "Your dream customer", d: "Describe them in detail: what they're running from, what they're running toward, what they believe. Every message after this gets easier." },
+    { n: "Where they already gather", d: "Your customers are already in groups, podcasts, newsletters, events and around influencers. Build a list of those places: your own Dream 100 of audiences." },
+    { n: "Hook, story, offer", d: "Every post, ad and talk grabs attention, tells a story that changes what they believe, and makes a clear offer." },
+    { n: "Earn it, buy it, own it", d: "You can work your way into other people's audiences (guest spots, collaborations) or buy your way in with ads. Either way, turn that traffic into traffic you own: an email list, followers, a community." },
+    { n: "Follow-up sequences", d: "When someone gives you their email, a short series of story-driven messages keeps them engaged until they're ready." },
+  ],
+  habit: "Each week, get in front of one more audience your dream customer already trusts.",
+  trap: "Renting attention forever with ads and never building a list you own.",
+  map: { t: "inbound", c: "phone", s: "content" },
+  drills: [
+    { id: "ts-where", moment: "Your dream customer is a VP of Support at a mid-size software company.", ask: "Name five places they already gather.",
+      way: "Think communities, podcasts, newsletters, events and the people they follow. Specific names beat categories.",
+      line: "The support leaders' Slack communities, two customer-experience podcasts they listen to, the big support operations newsletter, the yearly CX conference, and the three LinkedIn voices who post about support metrics." },
+    { id: "ts-host", moment: "You want to be a guest on a podcast whose listeners are support leaders.", ask: "Write the pitch to the host.",
+      way: "Work your way in by serving the host's audience first: show you know the show, offer a specific story, promise no pitch.",
+      line: "Hi Jordan, loved your episode on burnout in night shifts. Your listeners would like this one: how a 40-person team cut lost tickets in half in 30 days without new hires. Happy to walk through it on the show, no pitch." },
+    { id: "ts-hso", moment: "A heating and cooling company wants a 30-second video ad for homeowners.", ask: "Give the hook, story and offer.",
+      way: "Hook that stops the scroll, a short story that changes a belief, a clear and easy offer.",
+      line: "Hook: “Your furnace is quietly costing you $40 a month.” Story: “Mrs. Lopez thought hers was fine until her January bill. One filter and a ten-minute tune-up later, it dropped by a third.” Offer: “Book a $49 tune-up this week.”" },
+  ] },
+{ id: "oversubscribed", t: "Oversubscribed and Key Person of Influence", by: "Daniel Priestley", e: null, year: 2015, kanji: "満",
+  big: "Make demand visible before you sell. Capture raised hands with a scorecard, build trust across many touches, and sell in campaigns so there are more buyers than places.",
+  ideas: [
+    { n: "The scorecard", d: "A short quiz that gives buyers a score and a personal result. They learn something about themselves; you learn who they are, what they need and how ready they are. It often converts far better than an e-book." },
+    { n: "Seven, eleven, four", d: "A rough rule: before buyers trust you, they tend to want around seven hours of your content, eleven touchpoints, in four different places." },
+    { n: "Demand before supply", d: "Publish limited capacity and open in campaign windows. When more people want in than you can take, price and pace are yours." },
+    { n: "Collect signals first", d: "Track who has raised a hand (downloads, scorecard results, event attendance) before you launch, so you know demand is real." },
+  ],
+  habit: "For each top prospect, count the touchpoints and places they've seen you. Aim for eleven across four.",
+  trap: "Launching to an audience before collecting any signal that they want it.",
+  map: { t: "inbound", c: "email", s: "content" },
+  drills: [
+    { id: "os-score", moment: "You're building a “Support handoff readiness score” for VPs of Support.", ask: "Write three questions for it.",
+      way: "Yes or no questions, each tied to a real cause of the problem, so the score reveals the gap and segments the lead for your follow-up.",
+      line: "1. Does every open ticket have a named owner at shift change? 2. Can a new shift see the last customer touch in under 30 seconds? 3. Do you track how many tickets reopen within 24 hours of a handoff?" },
+    { id: "os-result", moment: "Dana scored 35 out of 100 on your scorecard.", ask: "Write the first line of your follow-up email.",
+      way: "Use her result, not a generic pitch. Name her biggest gap and offer one useful next step.",
+      line: "Dana, your score showed the biggest gap is ownership at shift change, the same one we see in most teams under 40. Want the two-step fix the top-scoring teams use? It takes about 15 minutes to walk through." },
+  ] },
+];
+
+// The Core Four, plus the prospecting mode each one turns into when the lead picks up (links to the Prospecting page).
+const CORE = [
+  { id: "warm", n: "Warm outreach", k: "縁", who: "People who know you", how: "One to one", d: "Reach out personally to people you already know. Reconnect first, then ask whether they, or someone they know, need what you sell.", ex: "Your contacts, past customers, old colleagues, LinkedIn connections, local business owners you've met.", start: "Fastest and cheapest. Start here if your pipeline is empty.", mode: { t: "referral", c: "phone" } },
+  { id: "cold", n: "Cold outreach", k: "探", who: "Strangers", how: "One to one", d: "Reach out personally to people who don't know you: calls, emails, social messages, door knocks. Targeting and volume decide the result.", ex: "Cold calls, cold email, LinkedIn messages, door-to-door, drop-ins.", start: "Scales with effort. Needs a tight list and a good opener.", mode: { t: "outbound", c: "phone" } },
+  { id: "content", n: "Free content", k: "書", who: "People who follow you", how: "One to many", d: "Publish useful content to your audience, and give them a way to raise a hand.", ex: "Posts, videos, podcasts, newsletters, webinars, guides.", start: "Slow to start, compounds over time.", mode: { t: "inbound", c: "phone", s: "content" } },
+  { id: "ads", n: "Paid ads", k: "告", who: "Strangers", how: "One to many", d: "Pay to put an offer in front of people who don't know you yet.", ex: "Social ads, search ads, sponsorships, mailers, billboards.", start: "Fastest to scale once the offer and follow-up work. Costs money to learn.", mode: { t: "inbound", c: "phone", s: "ads" } },
+];
+const GETTERS = [
+  { n: "Customers", d: "Referrals from happy customers. Ask at the end of every win and every good call. The best lead source there is.", mode: { t: "referral", c: "phone" }, to: "#learn=end" },
+  { n: "Employees", d: "Team members who do the Core Four for you: prospecting reps, content people, ad buyers.", to: "#lead" },
+  { n: "Agencies", d: "Outside firms you pay to run ads, outreach or content. Learn the channel yourself first so you can judge them.", mode: { t: "inbound", c: "phone", s: "ads" } },
+  { n: "Affiliates and partners", d: "Other businesses who already serve your customer and send them your way, for a fee or in return for referrals.", mode: { t: "referral", c: "email" } },
+];
+const MAGNETS = [
+  { id: "reveal", n: "Reveal a problem", d: "A test, audit, checklist or scorecard that shows them a problem they didn't know they had.", ex: "The 10-minute ticket-handoff audit; the water-loss checklist; a free roof inspection." },
+  { id: "sample", n: "A sample or trial", d: "A taste of the real thing: a free trial, a first session, a sample report built on their data.", ex: "14-day FlowDesk trial; first month of service at cost; a sample background report." },
+  { id: "step", n: "One step of the process", d: "Give away the first step of a multi-step solution, done well. The rest of the steps are what you sell.", ex: "A shift-change template; a maintenance schedule; a hiring scorecard." },
+];
+// Rōnin known for lead generation, each approach written in their style (not quotes).
+const MASTERS = [
+  { e: "alex_hormozi", how: "Volume across the Core Four, then lead getters.", q: "Before you add a channel, do 100 a day of the one you have, for 100 days. Then tell me it doesn't work." },
+  { e: "jeb_blount", how: "Daily protected prospecting blocks, every channel.", q: "The pipeline you have in three months is the prospecting you do this week. Block the time and protect it like a meeting with your best customer." },
+  { e: "aaron_ross", how: "Specialized roles and outbound that asks for referrals.", q: "Don't guess who owns the problem. Ask someone senior to point you there, then call with their name." },
+  { e: "chet_holmes", how: "The Dream 100 and education-based marketing.", q: "Pick the hundred buyers who'd change your year, then teach them something every few weeks until they call you." },
+  { e: "trish_bertuzzi", how: "Designing a prospecting team with a real playbook.", q: "Decide what a qualified meeting is before you hire anyone to book them." },
+  { e: "russell_brunson", how: "Dream customers, where they gather, and lists you own.", q: "Your customers are already gathered somewhere. Go there, give them something good, and bring them home to your list." },
+  { e: "sabri_suby", how: "Offers aimed at the large share of buyers not ready yet.", q: "Most of your market isn't buying today. Give them something so valuable they hand over their details now, then follow up until they are." },
+  { e: "gary_vaynerchuk", how: "Content volume: document, don't create.", q: "Post what you're already doing. Give value again and again before you ask for anything." },
+  { e: "sam_taggart", how: "Door-to-door territory and knock volume.", q: "Knock the street, track every door, and come back. The first no at a door is just the first knock." },
+  { e: "tony_hughes", how: "Combination prospecting across call, email and social.", q: "Call, email and connect on the same day so each touch makes the others land." },
+  { e: "jason_bay", how: "Relevant outreach built on observations and triggers.", q: "Lead with something you noticed about them, not something about you. Relevance beats volume." },
+  { e: "josh_braun", how: "Poke the bear: help them see a problem.", q: "Don't pitch. Ask a question that makes them wonder if what they're doing now is working." },
+  { e: "jill_konrath", how: "Trigger events and crazy-busy buyers.", q: "Reach out when something just changed for them, and keep it simple enough to answer in ten seconds." },
+  { e: "mike_weinberg", how: "A strategic target list and a sharp power statement.", q: "Choose your target accounts on purpose, then tell them what problems you solve in their words." },
+  { e: "dale_dupree", how: "Pattern-interrupt outreach, including mail.", q: "Send something they'll actually open and remember. Be the rep who didn't look like the other ten." },
+  { e: "grant_cardone", how: "Massive action and relentless follow-up.", q: "Most deals close after the fifth contact and most reps stop at one. Follow up until you get an answer." },
+  { e: "ryan_serhant", how: "Content that builds a personal brand, and follow-up.", q: "Be everywhere your buyer looks, then follow up so often they can't forget your name." },
+  { e: "steve_trang", how: "Calling seller leads and long-term follow-up.", q: "The lead who says “not now” is the deal next year. Put them on a follow-up plan and call on schedule." },
+  { e: "mark_roberge", how: "Inbound plus metrics: a lead engine you can measure.", q: "Know your conversion at every stage. Then you can hire, train and spend like an engineer, not a gambler." },
+];
+// Default engine numbers (editable; saved locally). A B2B sample and a home-services sample.
+const PRESETS = {
+  b2b: { name: "B2B software", goal: 50000, deal: 12000, close: 25, show: 80, book: 15, connect: 10, days: 21 },
+  home: { name: "Home services", goal: 60000, deal: 2500, close: 40, show: 85, book: 30, connect: 25, days: 22 },
+};
+window.SEIYAKU_LEADGEN_DATA = { SCROLLS, CORE, GETTERS, MAGNETS, MASTERS, PRESETS };
+})();
+
+/* The foundation: Alex Hormozi's $100M Leads, taught as eight stages with the reveal interaction.
+   Each stage: why, ideas, a redrawn diagram (3-ui.js draws them in Seiyaku's cream and ink), moves (moment, ask, way, line) and rōnin takes on that stage.
+   Ideas are paraphrased from the book and its public diagrams; credited to Hormozi. Rōnin takes are written in their style, not quotes. */
+(function () {
+const PATH = [
+{ id: "leads", n: 1, name: "What a lead is", kanji: "人", dia: ["loop", "value"],
+  why: "Every sale starts with someone who could buy. There are only two ways they hear about you: you tell them, or someone else does. Hormozi's whole system is built on that split.",
+  ideas: [
+    { n: "Lead vs engaged lead", d: "A lead is a person you can contact. An engaged lead is one who showed interest in what you sell: replied, booked, asked a question, opted in. Count engaged leads, not names on a list." },
+    { n: "You tell, then others tell", d: "First you tell people yourself through the Core Four. Then you get lead getters (customers, employees, agencies, affiliates) to tell people for you, using the same four methods." },
+    { n: "More, better, cheaper, more reliable", d: "The goal of lead generation is more engaged leads, of better quality, at lower cost, arriving on a schedule you can predict." },
+    { n: "The value equation", d: "People respond when the dream outcome is big and feels likely, and when the wait and the effort feel small. Every lead magnet, post and ad is judged on those four levers." },
+  ],
+  moves: [
+    { id: "engaged", name: "Spot the engaged lead", moment: "Your list this morning: 300 names from a trade-show badge scan, 12 people who downloaded your guide, 4 who replied “tell me more” to a cold email, and 1 past customer who asked for a quote for their second site.", ask: "Rank them and say who you call first.",
+      way: "Engaged first: the ones who showed interest. The past customer asking for a quote is the hottest, then the four replies, then the downloads. The badge scans are leads, not engaged leads; they go into outreach, not your call block.",
+      line: "First the past customer asking for a quote, today, before lunch. Then the four who said tell me more. Then the twelve downloads, inside the hour. The 300 badge scans go into a sequence; they haven't raised a hand yet." },
+    { id: "value", name: "Use the value equation", moment: "Your offer: “FlowDesk helps support teams work better.” Nobody responds.", ask: "Rewrite it using all four levers.",
+      way: "Make the dream outcome specific, raise the likelihood with proof, shrink the time to the first result, and shrink the effort. Vague outcomes and hidden effort kill response.",
+      line: "Stop losing tickets at shift change within 30 days. Forty support teams already did it, setup takes one afternoon, and we move your data for you." },
+  ],
+  takes: [
+    { e: "alex_hormozi", q: "You don't have a sales problem, you have a leads problem. Get more people to raise their hand and half your problems disappear." },
+    { e: "mark_roberge", q: "Define a lead before you count one. If marketing and sales disagree on the word, every number after that is wrong." },
+    { e: "sabri_suby", q: "Only a few percent of a market is ready today. Build for the ones who aren't, and capture them before a competitor does." },
+  ],
+  mode: { t: "inbound", c: "phone", s: "pricing" } },
+
+{ id: "magnet", n: 2, name: "The lead magnet", kanji: "餌", dia: ["magnet7", "grid12"],
+  why: "A lead magnet is the free thing that gets a stranger to raise a hand. Hormozi treats it like a small offer: it solves one narrow problem so well that people want the rest.",
+  ideas: [
+    { n: "1. Pick who, and one narrow problem", d: "Break your core offer into small problems. Pick the one your best customers want solved this week." },
+    { n: "2. Choose the solution type", d: "Reveal a problem they didn't know they had, give a sample or trial, or give one step of a multi-step process." },
+    { n: "3. Choose the delivery format", d: "Software, information, a service, or a physical product. Three types times four formats gives twelve options." },
+    { n: "4. Test the name", d: "Polls, direct messages or a small paid test. Keep the name that wins, not the one you like." },
+    { n: "5. Make it easy to consume", d: "Offer the formats your audience uses: text, audio, video, a call." },
+    { n: "6. Make it genuinely good", d: "No fluff. Give away the how. You sell the doing, the speed and the certainty." },
+    { n: "7. End with one clear next step", d: "Tell the right person exactly what to do now, and give a true reason to do it now: real scarcity or real urgency." },
+  ],
+  moves: [
+    { id: "narrow", name: "Pick one narrow problem", moment: "FlowDesk solves a lot: routing, reporting, handoffs, customer history, staffing. You need one lead magnet for VPs of Support.", ask: "Pick the narrow problem and say why.",
+      way: "One problem, the one they feel this week, that leads straight to your core offer. Broad topics like “better support” attract nobody in particular.",
+      line: "Tickets dying at shift change. Every VP of Support has felt it this month, it's easy to measure, and fixing it for real is exactly what FlowDesk does." },
+    { id: "type", name: "Choose the type and format", moment: "A commercial plumbing company wants property managers as clients.", ask: "Pick a solution type and a delivery format for their magnet.",
+      way: "Reveal a problem works well in the trades, because most buildings have issues the owner can't see. A service (a free inspection) or information (a checklist) are both natural formats.",
+      line: "Reveal a problem, delivered as a service: a free 20-minute camera inspection of the building's main line. Most buildings have at least one issue, and the video makes it impossible to ignore." },
+    { id: "cta", name: "End with the next step", moment: "Your magnet, “The 10-minute ticket-handoff audit,” is finished. The last page is blank.", ask: "Write the last lines: the next step and the reason to act now.",
+      way: "One action, for the right person, with a true reason. If you only have capacity for a few calls, say so. Invented urgency destroys trust.",
+      line: "If your audit found more than three gaps, book a 20-minute fix session with our team. We run eight a week, so the calendar link shows what's open. You'll leave with a shift-change plan either way." },
+  ],
+  takes: [
+    { e: "alex_hormozi", q: "Make the free thing so good people feel stupid saying no to the paid thing." },
+    { e: "sabri_suby", q: "Give them a bribe worth more than their email address, then follow up like you mean it." },
+    { e: "russell_brunson", q: "The magnet is the bait. Know exactly which fish you're trying to catch before you pick it." },
+    { e: "josh_braun", q: "A good magnet makes people question the way they're doing it now. That's what gets them to raise a hand." },
+  ],
+  mode: { t: "inbound", c: "email", s: "content" } },
+
+{ id: "warm", n: 3, name: "Warm outreach", kanji: "縁", dia: "core4", hi: "warm",
+  why: "One to one, with people who already know you. It's the fastest and cheapest way to get your first customers and testimonials, and most people skip it because it feels awkward.",
+  ideas: [
+    { n: "Start with your contacts", d: "Phone, email, social connections, past customers, old colleagues. Go through them one person at a time." },
+    { n: "Reconnect first", d: "Start a real conversation. Acknowledge what they shared, compliment something true, and ask about them. Don't open with a pitch." },
+    { n: "Then ask who they know", d: "Once you're talking, mention what you do and ask if they know anyone who needs it. You're asking for introductions, which is easier for them to say yes to than buying." },
+    { n: "Offer your first few at a discount or free", d: "Early on, trade price for results and testimonials. Those become the proof for every other channel." },
+    { n: "Do it at volume", d: "The Rule of 100 applies: a hundred warm reach-outs a day until you run out of people." },
+  ],
+  moves: [
+    { id: "reconnect", name: "Reconnect", moment: "Marcus, an old colleague, posted last week that his company opened a new office. You haven't spoken in two years.", ask: "Write your first message. No pitch.",
+      way: "Acknowledge what he shared, give a real compliment, and ask a question about him. The goal of the first message is a reply, nothing else.",
+      line: "Marcus! Saw the Denver office opening, congrats, that's a big step for the team. How's the first month been? Still running the support side?" },
+    { id: "ask", name: "Ask who they know", moment: "Marcus replies: “Crazy busy, but good. What are you up to these days?”", ask: "Tell him what you do and ask for introductions.",
+      way: "One sentence on what you do, in terms of the problem. Then ask who he knows, not whether he wants it. Make it easy to say a name.",
+      line: "I'm helping support teams stop losing tickets at shift change. It's been working really well. Do you know anyone running a support team who's fighting that right now? Happy to help them for free first." },
+    { id: "past", name: "Wake up past customers", moment: "You have 40 past customers you haven't spoken to in a year.", ask: "Write the message you'll send each one.",
+      way: "Personal, about them, with an easy reason to reply. Past customers are warm outreach and the best source of referrals.",
+      line: "Hi Jen, it's been a year since we set up your night shift. Curious how it's holding up. If anything's changed, I'd love to hear it, and if it's going great, who else should be getting the same result?" },
+  ],
+  takes: [
+    { e: "alex_hormozi", q: "Message everyone you know. Ask about them, then ask who they know. You'll be shocked how many say a name." },
+    { e: "brian_tracy", q: "Your best prospects are people who already like you. Call them first, every day, before anyone else." },
+    { e: "joe_girard", q: "Everyone you know knows two hundred people. Treat every friend as a door to two hundred more." },
+    { e: "jack_daly", q: "Keep in touch with everyone you've ever served. The relationship you keep warm is the lead you never have to chase." },
+  ],
+  mode: { t: "referral", c: "phone" } },
+
+{ id: "content", n: 4, name: "Post free content", kanji: "書", dia: "hrr", hi: "content",
+  why: "One to many, to people who follow you. Content lets one piece of work reach thousands, and it builds the trust that makes every other channel convert better.",
+  ideas: [
+    { n: "Hook, retain, reward", d: "Hook them with a topic, a headline and a format that stops the scroll. Retain them by keeping it tight. Reward them so they're glad they watched or read." },
+    { n: "Give until they ask", d: "Give away the what, the why and plenty of the how. Ask rarely. Over time, people start asking how to work with you." },
+    { n: "Then make the ask", d: "Every so often, give a clear call to action, usually to your lead magnet." },
+    { n: "Go deep on one platform", d: "Master one platform first, publishing at least once a day. Expand to others once it works." },
+    { n: "Rule of 100 for content", d: "About a hundred minutes a day making content, every day, for a hundred days." },
+  ],
+  moves: [
+    { id: "hook", name: "Write the hook", moment: "You're posting a short video about lost tickets at shift change. Your draft opens with: “Hi everyone, today I want to talk about support team handoffs.”", ask: "Rewrite the first sentence as a hook.",
+      way: "Lead with the outcome, the pain or a surprising fact, aimed at one specific viewer. The intro is where most people scroll away.",
+      line: "Your night shift is quietly losing one in ten tickets, and your dashboard won't show it." },
+    { id: "ask", name: "Turn likes into leads", moment: "You've posted three times a week for two months. Lots of likes, almost no leads.", ask: "Write the call to action for your next post.",
+      way: "Keep giving, but now give people a way to raise a hand. Point to the lead magnet with one simple action. Likes are attention; a lead is someone who asked for something.",
+      line: "We audited 40 support teams and found the same leak in 31 of them. Comment HANDOFF and I'll send you the 10-minute audit we used." },
+  ],
+  takes: [
+    { e: "gary_vaynerchuk", q: "Document, don't create. Show what you're already doing and give, give, give before you ever ask." },
+    { e: "russell_brunson", q: "Every post is hook, story, offer. Skip the hook and nobody hears the story." },
+    { e: "ryan_serhant", q: "Be the face they see every day. When they're ready to buy, you're the first name that comes to mind." },
+    { e: "alex_hormozi", q: "Give away the secrets, sell the implementation. The more you give, the more they trust the paid version." },
+  ],
+  mode: { t: "inbound", c: "phone", s: "social" } },
+
+{ id: "cold", n: 5, name: "Cold outreach", kanji: "探", dia: "core4", hi: "cold",
+  why: "One to one, with strangers. Cold outreach scales with effort: the list, the personal touch, the offer and the volume decide the result.",
+  ideas: [
+    { n: "Get a list", d: "Build or buy a list of people who fit your ideal customer. Bad lists can't be fixed with good copy." },
+    { n: "Personalize", d: "Use something real about them: a post, a hire, an office opening. Personal touches earn replies." },
+    { n: "Big, fast value", d: "Offer something useful right away, often your lead magnet, instead of asking for a meeting with a stranger." },
+    { n: "Volume, then automation", d: "Do it by hand until it works, then use tools and people to do a hundred a day." },
+    { n: "Follow up", d: "Most replies come after several touches. Plan the follow-ups before you send the first message." },
+  ],
+  moves: [
+    { id: "email", name: "The first cold email", moment: "Dana, VP of Support at Northline Logistics, just posted that they're hiring six night-shift agents.", ask: "Write a three-line cold email that leads with value.",
+      way: "Personal first line, a short reason it matters to her, and something useful she can have for free. No meeting request in the first touch.",
+      line: "Dana, saw you're adding six night-shift agents, congrats on the growth. New night shifts are usually where tickets get lost at handoff. Want the 10-minute audit we use to catch it before it starts? Free, no call needed." },
+    { id: "call", name: "The cold call", moment: "You call Dana. She picks up: “This is Dana.”", ask: "Open in under 15 seconds.",
+      way: "Name, who you are, a specific reason tied to her world, and an easy next step. Then stop talking.",
+      line: "Hi Dana, Sam at FlowDesk. I saw you're adding a night shift, and that's usually when tickets start falling through at handoff. I've got a 10-minute audit that catches it. Worth sending over?" },
+    { id: "follow", name: "Follow up", moment: "No reply to the email or the call after five days.", ask: "Write follow-up number two.",
+      way: "Add something new each time: a fact, a result, a different angle. “Just bumping this” gives her no reason to reply.",
+      line: "Dana, one more thing: the two teams we helped with new night shifts cut reopened tickets by a third in the first month. Happy to send the audit either way." },
+  ],
+  takes: [
+    { e: "jeb_blount", q: "Get their attention, say why you called, bridge to their world and ask. Then shut up and let them answer." },
+    { e: "jason_bay", q: "Lead with something you noticed about them. Relevance gets the reply, not cleverness." },
+    { e: "josh_braun", q: "Don't pitch strangers. Ask a question that makes them wonder whether what they're doing now is working." },
+    { e: "tony_hughes", q: "Call, email and connect the same day. Each touch makes the others land." },
+    { e: "sam_taggart", q: "At the door, the first thirty seconds are everything. Be curious about them, not your product." },
+  ],
+  mode: { t: "outbound", c: "phone" } },
+
+{ id: "ads", n: 6, name: "Run paid ads", kanji: "告", dia: "ad3", hi: "ads",
+  why: "One to many, with strangers. Ads are the fastest channel to scale once the offer and the follow-up work, and the most expensive place to learn.",
+  ideas: [
+    { n: "Call out", d: "Grab the right person: name them, ask a yes question, or use an “if you are…, then…” line." },
+    { n: "Give value", d: "Show the dream outcome, why it's likely, how fast and how easy. That's the value equation again." },
+    { n: "Call to action", d: "Tell them exactly what to do next and why now." },
+    { n: "Test in order", d: "Test the headline first, then the image, then the rest. Small changes in the hook move results the most." },
+    { n: "Let customers fund the ads", d: "Aim for the profit from a new customer's first 30 days to cover what it cost to get them, ideally twice over. Then ads pay for themselves and you can scale." },
+  ],
+  moves: [
+    { id: "callout", name: "Write the callout", moment: "You're running an ad for FlowDesk to support leaders.", ask: "Write the first line of the ad as a callout.",
+      way: "Name exactly who it's for, or ask a question only they would say yes to. If everyone could be the reader, nobody stops.",
+      line: "Running a support team with a night shift? Here's where your tickets are going." },
+    { id: "full", name: "Callout, value, call to action", moment: "A heating and cooling company wants a short ad for homeowners before winter.", ask: "Write all three parts.",
+      way: "Call out the homeowner, show a specific outcome with proof and low effort, then one action with a real reason to act now.",
+      line: "Homeowners in Rexburg: is your furnace ready for January? Our 30-minute tune-up cuts heating bills by up to a third, and we've done 800 this year. Book by Friday; we only have 40 slots before the cold hits." },
+    { id: "cfa", name: "Do the ad math", moment: "It costs you $400 in ads to get one new customer. Their first month brings you $300 in profit.", ask: "What do you change?",
+      way: "Right now every new customer costs you money up front, so you can't scale. Raise first-month profit (an upfront offer, a setup fee, an add-on) or lower the cost to get them, until 30-day profit covers acquisition.",
+      line: "Add a paid onboarding package so the first month brings $700 in profit instead of $300. Then each $400 customer pays for itself and the next one, and I can turn the ads up." },
+  ],
+  takes: [
+    { e: "sabri_suby", q: "Most ads ask strangers to marry them on the first date. Offer something valuable first, then follow up everywhere they go." },
+    { e: "russell_brunson", q: "Buy your way in, then turn that traffic into a list you own so you only pay for them once." },
+    { e: "alex_hormozi", q: "Get customers to pay for their own acquisition in thirty days and you can spend as much as you want." },
+  ],
+  mode: { t: "inbound", c: "phone", s: "ads" } },
+
+{ id: "getters", n: 7, name: "Lead getters", kanji: "衆", dia: "loop",
+  why: "Once you can do the Core Four yourself, other people can do it for you. Customers, employees, agencies and affiliates each tell people about your stuff, and that's how lead generation outgrows one person.",
+  ideas: [
+    { n: "Customers: referrals", d: "Make the product good enough to talk about, then ask. Ask at the end of every win, every good call and every milestone. Make it easy with a name, a reason and a simple next step." },
+    { n: "Employees: document, demonstrate, duplicate", d: "Write down how you do it, show them doing it, then have them do it while you watch until they get the same result. That's how you hand off outreach without losing quality." },
+    { n: "Agencies: learn, then decide", d: "Use an agency to learn a channel fast, set a time frame, and bring it in-house once your team can match the results." },
+    { n: "Affiliates and partners", d: "Other businesses already serve your customer. Give them a reason to send people your way: a fee, a share, or referrals back." },
+  ],
+  moves: [
+    { id: "referral", name: "Ask for the referral", moment: "End of a great check-in. Dana: “Honestly, the night shift hasn't lost a ticket in three weeks.”", ask: "Ask for a referral.",
+      way: "Ask right after a win, make it specific, and make it easy: who else has the same problem, and can she introduce you.",
+      line: "That's great to hear. Who else do you know running a support team that's still fighting the night-shift handoff? If you'd introduce us by email, I'll take it from there." },
+    { id: "3d", name: "Hand off your outreach", moment: "You've booked 15 meetings a month by yourself with warm and cold outreach. You're hiring your first prospector.", ask: "Describe their first two weeks.",
+      way: "Document, demonstrate, duplicate. Write the playbook, let them watch you do it, then watch them do it until their numbers match yours.",
+      line: "Week one, they read my written playbook and sit next to me for every call block. Week two, they make the calls while I listen, and we review three recordings a day until their booking rate matches mine." },
+    { id: "affiliate", name: "Recruit a partner", moment: "A software consultancy serves the same support leaders you do, but doesn't sell anything like FlowDesk.", ask: "Write the opening of your partner pitch.",
+      way: "Show how it helps their clients and their business. Partners say yes when it makes them look good and pays them.",
+      line: "Your clients keep asking you about shift-change handoffs, and it isn't your core service. Send them our way and we'll share 15% of the first year, plus send you every consulting need we hear about." },
+  ],
+  takes: [
+    { e: "joe_girard", q: "Every happy customer knows more buyers. Pay them, thank them, and they'll send you a line of people." },
+    { e: "leila_hormozi", q: "You can't scale what you haven't written down. Document the process before you hire someone to run it." },
+    { e: "trish_bertuzzi", q: "A prospecting team needs a playbook, a ramp and a coach. Hiring bodies without those just burns leads." },
+    { e: "aaron_ross", q: "Specialize. The people who generate leads shouldn't be the people who close them." },
+  ],
+  mode: { t: "referral", c: "email" } },
+
+{ id: "scale", n: 8, name: "Scale it", kanji: "百", dia: "mbn",
+  why: "The difference between a lead strategy and a lead machine is consistency. Hormozi's rules for scaling are about doing the work every day and fixing the one thing that stops you from doing more.",
+  ideas: [
+    { n: "The Rule of 100", d: "A hundred primary actions every day, for a hundred days, in one channel: reach-outs, minutes of content, or dollars of ads." },
+    { n: "Open to goal", d: "Don't stop at a set time. Stop when you hit today's number. The work isn't done until the goal is." },
+    { n: "More, better, new", d: "First do more of what works. When more stops working, make it better. Only after that, add a new channel or platform." },
+    { n: "Find the constraint", d: "Ask what would stop you from doing ten times the volume. Fix that one thing, scale until something else breaks, and repeat." },
+  ],
+  moves: [
+    { id: "rule100", name: "Plan your 100", moment: "You do warm and cold outreach. Your boss asks how you'll make the Rule of 100 real starting tomorrow.", ask: "Say exactly what your 100 looks like.",
+      way: "Pick the primary action, count it, and protect the time. Volume you can't count isn't a plan.",
+      line: "Sixty cold calls and forty personal messages to past customers, every workday from 8 to 11. I log each one, and I don't stop until the counter says 100." },
+    { id: "mbn", name: "More, better or new?", moment: "Your cold email gets a 2% reply rate. You want more meetings. Your teammate wants to start a podcast.", ask: "What do you do first?",
+      way: "Before anything new, ask if you can do more of what works, then make it better. A new channel resets the learning curve.",
+      line: "First more: double the daily emails, since the list isn't used up. Then better: test three new subject lines and a sharper first line. The podcast can wait until email stops scaling." },
+  ],
+  takes: [
+    { e: "alex_hormozi", q: "Do a hundred a day for a hundred days. If it still doesn't work, now we can talk about it." },
+    { e: "grant_cardone", q: "Most people underestimate the volume it takes by ten times. Set the target, then multiply it." },
+    { e: "jeb_blount", q: "Prospecting isn't a mood. Block the time, count the dials, and protect the block from everything." },
+    { e: "jocko_willink", q: "Discipline is the plan. Get up and do the hundred whether you feel like it or not." },
+  ],
+  mode: null },
+];
+window.SEIYAKU_LEADGEN_PATH = PATH;
+})();
+
+/* Seiyaku's own diagrams of Hormozi's $100M Leads frameworks, drawn as SVG in cream and ink. Redrawn from the book's ideas, not copied images. */
+(function () {
+const INK = "#141110", RED = "#b4321f", PAPER = "#fffaf2", SOFT = "#f3e8d6", MUTED = "#6d6257";
+const BR = `font-family="'Yuji Syuku','Shippori Mincho B1',serif"`, TX = `font-family="inherit"`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const svg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" style="width:100%;max-width:${w}px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="lgah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker><marker id="lgahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${RED}"/></marker></defs>${body}</svg>`;
+// Multi-line centred text.
+const txt = (x, y, lines, o = {}) => { const ls = Array.isArray(lines) ? lines : [lines]; const lh = o.lh || 20; const y0 = y - (ls.length - 1) * lh / 2;
+  return `<text x="${x}" y="${y0}" text-anchor="${o.a || "middle"}" dominant-baseline="middle" font-size="${o.s || 16}" font-weight="${o.w || 600}" fill="${o.c || INK}" ${o.brush ? BR : TX}>${ls.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("")}</text>`; };
+const cell = (x, y, w, h, label, on, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${on ? RED : (o.fill || "#fff")}" stroke="${INK}" stroke-width="${o.sw || 3}"/>` + txt(x + w / 2, y + h / 2, label, { s: o.s || 18, c: on ? PAPER : INK, brush: true, lh: 24 });
+
+const D = {
+  // You tell people (Core Four) -> others tell people (Lead getters), who use the same four methods.
+  loop(hi) {
+    const cf = [["Warm", "outreach"], ["Cold", "outreach"], ["Post free", "content"], ["Run", "paid ads"]], cfk = ["warm", "cold", "content", "ads"];
+    const lg = [["Customers"], ["Affiliates"], ["Employees"], ["Agencies"]];
+    let b = `<rect width="820" height="500" fill="${PAPER}"/>`;
+    b += txt(205, 92, "Core Four", { s: 30, brush: true }) + txt(615, 92, "Lead getters", { s: 30, brush: true });
+    cf.forEach((l, i) => b += cell(65 + (i % 2) * 140, 120 + Math.floor(i / 2) * 120, 140, 120, l, hi === cfk[i]));
+    lg.forEach((l, i) => b += cell(475 + (i % 2) * 140, 120 + Math.floor(i / 2) * 120, 140, 120, l, hi === "getters", { sw: 6 }));
+    b += `<path d="M205 66 V30 H615 V62" fill="none" stroke="${INK}" stroke-width="3" marker-end="url(#lgah)"/>` + `<rect x="300" y="12" width="220" height="36" fill="${PAPER}" stroke="${INK}" stroke-width="2" stroke-dasharray="7 5"/>` + txt(410, 30, "1 · You tell people", { s: 17 });
+    b += `<path d="M615 368 V440 H205 V372" fill="none" stroke="${INK}" stroke-width="3" marker-end="url(#lgah)"/>` + `<rect x="270" y="420" width="280" height="40" fill="${PAPER}" stroke="${INK}" stroke-width="2" stroke-dasharray="7 5"/>` + txt(410, 440, "2 · Others tell people for you", { s: 17 });
+    b += txt(410, 482, "Lead getters use the same four methods, so your reach multiplies.", { s: 14, w: 400, c: MUTED });
+    return svg(820, 500, b, "The Core Four and the lead getters: first you tell people about your stuff, then others tell people for you.");
+  },
+  // Who you reach (people who know you / strangers) x how (one to one / one to many).
+  core4(hi) {
+    const cf = [["Warm", "outreach"], ["Cold", "outreach"], ["Post free", "content"], ["Run", "paid ads"]], k = ["warm", "cold", "content", "ads"];
+    let b = `<rect width="640" height="430" fill="${PAPER}"/>`;
+    b += txt(285, 30, "People who know you", { s: 15, c: MUTED }) + txt(485, 30, "Strangers", { s: 15, c: MUTED });
+    b += txt(95, 130, ["One", "to one"], { s: 15, c: MUTED }) + txt(95, 300, ["One", "to many"], { s: 15, c: MUTED });
+    cf.forEach((l, i) => b += cell(185 + (i % 2) * 200, 50 + Math.floor(i / 2) * 170, 200, 170, l, hi === k[i], { s: 24 }));
+    b += txt(385, 410, "Every lead comes from one of these four, done by you or by someone for you.", { s: 14, w: 400, c: MUTED });
+    return svg(640, 430, b, "The Core Four: warm outreach, cold outreach, free content and paid ads, split by who you reach and how many at once.");
+  },
+  value() {
+    let b = `<rect width="720" height="250" fill="${PAPER}"/>`;
+    b += txt(360, 28, "The value equation", { s: 26, brush: true });
+    b += txt(220, 88, "Dream outcome", { s: 20 }) + txt(360, 88, "×", { s: 22 }) + txt(500, 88, "Likelihood it works", { s: 20 });
+    b += `<line x1="100" y1="125" x2="620" y2="125" stroke="${INK}" stroke-width="3"/>`;
+    b += txt(220, 162, "Time until the result", { s: 20 }) + txt(360, 162, "×", { s: 22 }) + txt(500, 162, "Effort and sacrifice", { s: 20 });
+    b += txt(650, 88, "↑", { s: 26, c: RED }) + txt(650, 162, "↓", { s: 26, c: RED });
+    b += txt(360, 220, "Raise the top, shrink the bottom. Every magnet, post and ad is judged on these four.", { s: 14, w: 400, c: MUTED });
+    return svg(720, 250, b, "Value equals dream outcome times likelihood, divided by time delay times effort and sacrifice.");
+  },
+  magnet7() {
+    const st = [["Who + one", "narrow problem"], ["Solution", "type"], ["Delivery", "format"], ["Test", "the name"], ["Easy to", "consume"], ["Genuinely", "good"], ["One clear", "next step"]];
+    let b = `<rect width="900" height="210" fill="${PAPER}"/>`;
+    st.forEach((s, i) => { const x = 64 + i * 128; b += `<circle cx="${x}" cy="62" r="30" fill="${i === 6 ? RED : "#fff"}" stroke="${INK}" stroke-width="3"/>` + txt(x, 63, String(i + 1), { s: 24, brush: true, c: i === 6 ? PAPER : INK }) + txt(x, 136, s, { s: 15, lh: 20 });
+      if (i < 6) b += `<line x1="${x + 34}" y1="62" x2="${x + 92}" y2="62" stroke="${INK}" stroke-width="3" marker-end="url(#lgah)"/>`; });
+    b += txt(450, 190, "From one narrow problem to one call to action.", { s: 14, w: 400, c: MUTED });
+    return svg(900, 210, b, "Build a lead magnet in seven steps, from one narrow problem to one clear next step.");
+  },
+  grid12() {
+    const types = ["Reveal a problem", "Sample or trial", "One step of many"], fm = ["Software", "Information", "Service", "Physical"];
+    const ex = [["Online scorecard", "Audit checklist", "Free inspection", "Test kit"], ["Free trial", "Sample report", "First session free", "Sample pack"], ["Free calculator", "Step-one guide", "Setup done for you", "Starter kit"]];
+    let b = `<rect width="880" height="350" fill="${PAPER}"/>`;
+    fm.forEach((f, j) => b += txt(260 + j * 170, 30, f, { s: 18, brush: true }));
+    types.forEach((t, i) => { b += txt(88, 95 + i * 90, t.split(" ").length > 2 ? [t.split(" ").slice(0, 2).join(" "), t.split(" ").slice(2).join(" ")] : t, { s: 15 });
+      fm.forEach((f, j) => { b += `<rect x="${175 + j * 170}" y="${52 + i * 90}" width="170" height="90" fill="${(i + j) % 2 ? SOFT : "#fff"}" stroke="${INK}" stroke-width="2"/>` + txt(260 + j * 170, 97 + i * 90, ex[i][j].length > 16 ? ex[i][j].replace(/^(\S+ \S+) /, "$1\n").split("\n") : ex[i][j], { s: 15, w: 500 }); }); });
+    b += txt(510, 338, "Three types times four formats gives twelve kinds of lead magnet.", { s: 14, w: 400, c: MUTED });
+    return svg(880, 350, b, "Lead magnet options: three solution types by four delivery formats, with an example in each cell.");
+  },
+  hrr() {
+    let b = `<rect width="780" height="260" fill="${PAPER}"/>`;
+    [["Hook", "Stop the scroll"], ["Retain", "Keep them watching"], ["Reward", "Leave them better off"]].forEach((s, i) => { const x = 40 + i * 250; b += `<rect x="${x}" y="30" width="200" height="100" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>` + txt(x + 100, 66, s[0], { s: 28, brush: true }) + txt(x + 100, 104, s[1], { s: 14, w: 400, c: MUTED });
+      if (i < 2) b += `<line x1="${x + 204}" y1="80" x2="${x + 244}" y2="80" stroke="${INK}" stroke-width="3" marker-end="url(#lgah)"/>`; });
+    for (let i = 0; i < 7; i++) { const x = 140 + i * 72, ask = i === 6; b += `<circle cx="${x}" cy="190" r="22" fill="${ask ? RED : "#fff"}" stroke="${ask ? RED : INK}" stroke-width="2"/>` + txt(x, 191, ask ? "Ask" : "Give", { s: 13, c: ask ? PAPER : INK }); }
+    b += txt(390, 238, "Give until they ask. Then, every so often, make the ask.", { s: 14, w: 400, c: MUTED });
+    return svg(780, 260, b, "Content: hook, retain, reward. Give many times for every ask.");
+  },
+  ad3() {
+    let b = `<rect width="780" height="210" fill="${PAPER}"/>`;
+    [["Call out", ["Name who it's for,", "or ask a yes question"]], ["Value", ["Dream outcome, proof,", "speed, ease"]], ["Call to action", ["One step,", "a true reason to act now"]]].forEach((s, i) => { const x = 40 + i * 250; b += `<rect x="${x}" y="30" width="200" height="120" rx="10" fill="${i === 2 ? RED : "#fff"}" stroke="${INK}" stroke-width="3"/>` + txt(x + 100, 68, s[0], { s: 26, brush: true, c: i === 2 ? PAPER : INK }) + txt(x + 100, 115, s[1], { s: 13, w: 400, c: i === 2 ? PAPER : MUTED, lh: 17 });
+      if (i < 2) b += `<line x1="${x + 204}" y1="90" x2="${x + 244}" y2="90" stroke="${INK}" stroke-width="3" marker-end="url(#lgah)"/>`; });
+    b += txt(390, 186, "Then let a customer's first 30 days of profit pay for the ad that found them.", { s: 14, w: 400, c: MUTED });
+    return svg(780, 210, b, "An ad in three parts: call out, value, call to action.");
+  },
+  mbn() {
+    let b = `<rect width="760" height="260" fill="${PAPER}"/>`;
+    [["More", "Do more of what works"], ["Better", "Then improve it"], ["New", "Only then add a channel"]].forEach((s, i) => { const x = 40 + i * 240, y = 150 - i * 50; b += `<rect x="${x}" y="${y}" width="220" height="${70 + i * 50}" fill="${i === 0 ? RED : "#fff"}" stroke="${INK}" stroke-width="3"/>` + txt(x + 110, y + 30, s[0], { s: 28, brush: true, c: i === 0 ? PAPER : INK }) + txt(x + 110, y + 60, s[1], { s: 14, w: 400, c: i === 0 ? PAPER : MUTED }); });
+    b += txt(380, 30, "100 primary actions a day · 100 days · open to goal", { s: 17 });
+    return svg(760, 260, b, "Scale in order: more, then better, then new. One hundred actions a day for one hundred days.");
+  },
+};
+window.SEIYAKU_LEADGEN_DIAGRAMS = (id, hi) => (D[id] ? `<figure class="lgfig">${D[id](hi)}<figcaption>Framework: Alex Hormozi, <i>$100M Leads</i>. Diagram redrawn by Seiyaku.</figcaption></figure>` : "");
+})();
+
+/* The Lead gen tab (#leadgen): the $100M Leads path, supporting scrolls, lead-gen rōnin and tools.
+   Routes: #leadgen, #leadgen=<stage>, #leadgen=<stage>/<move>, #leadgen=scroll/<id>, #leadgen=tools.
+   localStorage seiyaku.leadgen = { done: {key: n}, eng: {...}, r100: {"YYYY-MM-DD": n}, mag: {...}, d100: [{n, t}] } (synced). */
+(function () {
+const { SCROLLS, CORE, GETTERS, MAGNETS, MASTERS, PRESETS } = window.SEIYAKU_LEADGEN_DATA;
+const PATH = window.SEIYAKU_LEADGEN_PATH, DIA = window.SEIYAKU_LEADGEN_DIAGRAMS;
+const A = () => window.SEIYAKU_APP;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "seiyaku.leadgen";
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const put = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} window.SEIYAKU_AI?.kick?.(); };
+const upd = f => { const d = get(); f(d); put(d); return d; };
+const xname = id => (A()?.X?.[id] || { name: id }).name;
+const hasX = id => !!A()?.X?.[id];
+const who = id => hasX(id) ? `<a href="#x=${id}">${esc(xname(id))}</a>` : esc(xname(id));
+const today = () => new Date().toISOString().slice(0, 10);
+const isDone = k => ((get().done || {})[k] || 0) > 0;
+const stageDone = s => s.moves.filter(m => isDone(s.id + "/" + m.id)).length;
+const allMoves = PATH.reduce((n, s) => n + s.moves.length, 0);
+const doneMoves = () => PATH.reduce((n, s) => n + stageDone(s), 0);
+const dias = s => (Array.isArray(s.dia) ? s.dia : [s.dia]).map(d => DIA(d, s.hi || (s.id === "getters" ? "getters" : null))).join("");
+let RV = { key: null, shown: false, mine: "" };
+
+const modeBtn = (m, label) => m && window.SEIYAKU_PROSPECT ? `<button class="btn ghost" data-lgmode='${esc(JSON.stringify(m))}'>${esc(label || "Duel the call this lead becomes")}</button>` : "";
+
+// One reveal card: the moment, your line (8+ words), then the way and the line.
+function reveal(key, mv, extra) {
+  if (RV.key !== key) RV = { key, shown: false, mine: "" };
+  return `<div class="flash"><div class="note">${esc(mv.name || "Drill")}</div><div class="buyer">${esc(mv.moment)}</div><p style="margin:0"><b>${esc(mv.ask)}</b></p>
+  ${RV.shown ? `<div class="ans">${RV.mine ? `<div class="line" style="border-left-color:var(--muted)"><q><b style="font-size:14px;display:block;color:var(--muted)">Your line</b>${esc(RV.mine)}</q></div>` : ""}<div class="way"><b>The way</b><p>${esc(mv.way)}</p><q>${esc(mv.line)}</q></div>${extra || ""}</div>
+   <div class="row"><button class="btn ghost" data-lggrade="0">Again</button><button class="btn" data-lggrade="1">Got it</button><button class="btn ghost" data-lgsave="${esc(mv.line)}">Save line</button></div>`
+  : `<p class="muted" style="margin:0">Write exactly what you'd say or do, then reveal.</p><textarea rows="3" id="lgline" aria-label="Your answer" placeholder="Your line…">${esc(RV.mine)}</textarea><p class="note" id="lgmsg" style="margin:0"></p><div class="row"><button class="btn" id="lgreveal">Reveal</button></div>`}</div>`;
+}
+const crumbs = (...p) => `<p class="note"><a href="#leadgen">Lead gen</a>${p.map(x => " › " + x).join("")}</p>`;
+const pills = cur => `<nav class="pills lgpills" aria-label="The $100M Leads path">${PATH.map((s, i) => `${i ? '<span class="bar"></span>' : ""}<a href="#leadgen=${s.id}" ${s.id === cur ? 'aria-current="page"' : ""} class="${stageDone(s) === s.moves.length ? "done" : ""}"><i>${s.n}</i>${esc(s.name)}</a>`).join("")}</nav>`;
+
+function home() {
+  const d = doneMoves(), r = get().r100 || {}, t = r[today()] || 0;
+  return `<div class="panel block" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2>招 Lead gen</h2><p class="muted" style="margin:4px 0 0">Alex Hormozi's <i>$100M Leads</i>: the Core Four, lead magnets and lead getters. ${d ? `${d} of ${allMoves} moves learned · ` : ""}Today's Rule of 100: <b>${t}</b>.</p></div><div class="row" style="margin:0;justify-content:flex-start"><a class="btn" href="#leadgen" style="text-decoration:none">${d ? "Keep going" : "Start"}</a><a class="btn ghost" href="#leadgen=tools" style="text-decoration:none">Tools</a></div></div>`;
+}
+
+function overview() {
+  const d = doneMoves();
+  let h = `<h1>Lead generation</h1><p class="lede">Before there's a call to win, someone has to raise their hand. The foundation here is Alex Hormozi's <i>$100M Leads</i>: two ways people hear about you, four ways to reach them, and the lead getters who multiply it. Learn each stage, write your line, reveal the way, then duel the call the lead turns into.</p>
+  <div class="tally block" style="max-width:520px"><span><b>${d}</b> of ${allMoves} moves learned</span><span class="meter"><i style="width:${d / allMoves * 100}%"></i></span></div>
+  ${DIA("loop")}
+  <h2 class="block">The path: $100M Leads in eight stages</h2><div class="lgpath">${PATH.map(s => `<a class="panel lgstage${stageDone(s) === s.moves.length ? " done" : ""}" href="#leadgen=${s.id}"><span class="k">${s.kanji}</span><span class="note">Stage ${s.n} · ${stageDone(s)}/${s.moves.length}</span><b>${esc(s.name)}</b><span class="d">${esc(s.why.split(". ")[0])}.</span></a>`).join("")}</div>
+  <h2 class="block">The Core Four</h2>${DIA("core4")}<div class="lgcore">${CORE.map(c => `<div class="panel"><span class="k">${c.k}</span><b>${esc(c.n)}</b><div class="note">${esc(c.how)} · ${esc(c.who)}</div><p style="margin:6px 0">${esc(c.d)}</p><p class="muted" style="margin:0 0 6px;font-size:14px">${esc(c.ex)}</p><p style="margin:0 0 8px;font-size:14px"><b>${esc(c.start)}</b></p><div class="row" style="margin:0;justify-content:flex-start"><a class="chip" href="#leadgen=${c.id}" style="text-decoration:none">Learn it</a>${c.mode && window.SEIYAKU_PROSPECT ? `<button class="chip" data-lgmode='${esc(JSON.stringify(c.mode))}'>Duel this call</button>` : ""}</div></div>`).join("")}</div>
+  <h2 class="block">The lead getters</h2><div class="lgcore">${GETTERS.map(g => `<div class="panel"><b>${esc(g.n)}</b><p style="margin:6px 0 8px">${esc(g.d)}</p><div class="row" style="margin:0;justify-content:flex-start"><a class="chip" href="#leadgen=getters" style="text-decoration:none">Learn it</a>${g.mode && window.SEIYAKU_PROSPECT ? `<button class="chip" data-lgmode='${esc(JSON.stringify(g.mode))}'>Duel this call</button>` : ""}${g.to ? `<a class="chip" href="${g.to}" style="text-decoration:none">${g.to === "#lead" ? "Lead a team" : "Ask at the end of the call"}</a>` : ""}</div></div>`).join("")}</div>
+  <h2 class="block">Tools</h2><div class="lgcore"><a class="panel" href="#leadgen=tools" style="text-decoration:none;color:inherit"><b>Lead engine math</b><p class="muted" style="margin:6px 0 0">Work back from your revenue goal to the reach-outs you need each day.</p></a><a class="panel" href="#leadgen=tools" style="text-decoration:none;color:inherit"><b>Rule of 100 tracker</b><p class="muted" style="margin:6px 0 0">Count today's primary actions. Fill 100 days.</p></a><a class="panel" href="#leadgen=tools" style="text-decoration:none;color:inherit"><b>Lead magnet builder</b><p class="muted" style="margin:6px 0 0">The seven steps, filled in for your market.</p></a><a class="panel" href="#leadgen=tools" style="text-decoration:none;color:inherit"><b>Dream 100 list</b><p class="muted" style="margin:6px 0 0">Your best-fit buyers and every touch you've made.</p></a></div>
+  <h2 class="block">Supporting scrolls</h2><p class="muted">Other lead-generation books, each with its big idea and drills. Hormozi's path comes first; these add depth.</p><div class="takes">${SCROLLS.map(b => `<a class="take" href="#leadgen=scroll/${b.id}" style="text-decoration:none;color:inherit"><b><span style="font:400 22px/1 'Yuji Syuku',serif;color:var(--red);margin-right:6px">${b.kanji}</span>${esc(b.t)}</b><small>${esc(b.by)} · ${b.year}${b.e && hasX(b.e) ? " · one of the rōnin" : " · reading"} · ${b.drills.length} drills</small><p style="margin:4px 0 0">${esc(b.big)}</p></a>`).join("")}</div>
+  <h2 class="block">Rōnin who are known for lead gen</h2><div class="takes">${MASTERS.filter(m => hasX(m.e)).map(m => `<div class="take"><b>${who(m.e)}</b><small>${esc(m.how)}</small><q>${esc(m.q)}</q></div>`).join("")}</div>
+  <p class="note block">Frameworks are credited to their authors and paraphrased. Rōnin lines are written in each rōnin's style, not direct quotes. Once a lead picks up, <a href="#prospect">Prospecting</a> sets how every duel plays out.</p>`;
+  return h;
+}
+
+function stageView(s, mvId) {
+  const mv = s.moves.find(m => m.id === mvId) || s.moves.find(m => !isDone(s.id + "/" + m.id)) || s.moves[0];
+  const i = PATH.indexOf(s), nx = PATH[i + 1];
+  return crumbs("Stage " + s.n) + pills(s.id) + `<h1 style="margin-top:10px">${s.n}. ${esc(s.name)} <span style="font-weight:600;color:var(--muted)">${s.kanji}</span></h1><p class="lede">${esc(s.why)}</p>
+  ${dias(s)}
+  <div class="lgideas block">${s.ideas.map(x => `<div class="panel"><b>${esc(x.n)}</b><p style="margin:6px 0 0">${esc(x.d)}</p></div>`).join("")}</div>
+  <h2 class="block">Practice</h2><div class="row" style="justify-content:flex-start;margin:10px 0">${s.moves.map((m, j) => `<a class="chip" href="#leadgen=${s.id}/${m.id}" style="text-decoration:none;${m.id === mv.id ? "background:var(--ink);color:var(--bg);border-color:var(--ink)" : ""}">${j + 1}. ${esc(m.name)}${isDone(s.id + "/" + m.id) ? " ✓" : ""}</a>`).join("")}</div>
+  ${reveal(s.id + "/" + mv.id, mv, s.mode ? `<div class="row" style="margin:0">${modeBtn(s.mode)}</div>` : "")}
+  <h2 class="block">How the rōnin play this stage</h2><div class="takes">${s.takes.filter(t => hasX(t.e)).map(t => `<div class="take"><b>${who(t.e)}</b><q>${esc(t.q)}</q>${t.e !== "alex_hormozi" ? `<small><a href="#duel=${t.e}">Duel ${esc(xname(t.e).split(" ")[0])}</a></small>` : ""}</div>`).join("")}</div>
+  <div class="row block">${nx ? `<a class="btn" href="#leadgen=${nx.id}" style="text-decoration:none">Next stage: ${esc(nx.name)} →</a>` : `<a class="btn" href="#leadgen=tools" style="text-decoration:none">Build your lead engine →</a>`}</div>
+  <p class="note">Framework: Alex Hormozi, <i>$100M Leads</i>, paraphrased. Rōnin lines are written in their style, not quotes.</p>`;
+}
+
+function scrollView(id) {
+  const b = SCROLLS.find(x => x.id === id); if (!b) return overview();
+  const dr = b.drills.find(d => !isDone("s:" + d.id)) || b.drills[0];
+  const cur = RV.key && RV.key.startsWith("s:") ? b.drills.find(d => "s:" + d.id === RV.key) || dr : dr;
+  return crumbs("Scrolls", esc(b.t)) + `<h1><span style="font:400 40px/1 'Yuji Syuku',serif;color:var(--red);margin-right:8px">${b.kanji}</span>${esc(b.t)}</h1><p class="note">${b.e && hasX(b.e) ? `${who(b.e)}${b.by.includes(" and ") ? " and " + esc(b.by.split(" and ")[1]) : ""} · one of the rōnin` : esc(b.by) + " · reading"} · ${b.year}</p><p class="lede">${esc(b.big)}</p>
+  <div class="lgideas block">${b.ideas.map(x => `<div class="panel"><b>${esc(x.n)}</b><p style="margin:6px 0 0">${esc(x.d)}</p></div>`).join("")}</div>
+  <div class="grid2" style="margin-top:16px"><div class="panel"><h3>Daily habit</h3><p style="margin:6px 0 0">${esc(b.habit)}</p></div><div class="panel"><h3>The trap</h3><p style="margin:6px 0 0">${esc(b.trap)}</p></div></div>
+  <h2 class="block">Drills</h2><div class="row" style="justify-content:flex-start;margin:10px 0">${b.drills.map((d, j) => `<button class="chip" data-lgpick="s:${d.id}" aria-pressed="${d.id === cur.id}">${j + 1}${isDone("s:" + d.id) ? " ✓" : ""}</button>`).join("")}</div>
+  ${reveal("s:" + cur.id, Object.assign({ name: `Drill ${b.drills.indexOf(cur) + 1} of ${b.drills.length}` }, cur), b.map ? `<div class="row" style="margin:0">${modeBtn(b.map)}</div>` : "")}
+  <p class="note block">Ideas paraphrased from the book and credited to the author. Lines are written in the author's style, not quotes.</p>`;
+}
+
+// ---------- tools
+function engine(e) {
+  const deals = e.goal / Math.max(1, e.deal), shows = deals / Math.max(.01, e.close / 100), appts = shows / Math.max(.01, e.show / 100), convos = appts / Math.max(.01, e.book / 100), att = convos / Math.max(.01, e.connect / 100), days = Math.max(1, e.days);
+  const r = n => n < 10 ? (Math.round(n * 10) / 10).toLocaleString() : Math.ceil(n).toLocaleString();
+  return `<div class="stats lgstats"><div><b>${r(deals)}</b><span>deals a month</span></div><div><b>${r(shows)}</b><span>meetings held</span></div><div><b>${r(appts)}</b><span>meetings booked</span></div><div><b>${r(convos)}</b><span>conversations</span></div><div><b>${r(att)}</b><span>reach-outs a month</span></div><div style="border-color:var(--red)"><b style="color:var(--red)">${r(att / days)}</b><span>reach-outs a day</span></div></div>
+  <p class="note" style="margin:8px 0 0">${att / days > 100 ? "That's above 100 a day: add a lead getter (a prospector, an agency or partners), raise your rates, or raise deal size." : "Under 100 a day: the Rule of 100 covers it with room to spare."} Track the real numbers in <a href="#kpi">KPIs</a>.</p>`;
+}
+const FIELDS = [["goal", "Monthly revenue goal ($)"], ["deal", "Average deal ($)"], ["close", "Close rate of meetings held (%)"], ["show", "Show rate (%)"], ["book", "Conversations that book a meeting (%)"], ["connect", "Reach-outs that become a conversation (%)"], ["days", "Working days a month"]];
+const MAGF = [["who", "1. Who, and their one narrow problem", "VPs of Support whose tickets get lost at shift change"], ["type", "2. Solution type", "reveal"], ["format", "3. Delivery format", "Information"], ["name", "4. Name to test (try two)", "The 10-minute ticket-handoff audit"], ["consume", "5. How they'll consume it", "One-page checklist plus a 4-minute video"], ["good", "6. What makes it genuinely good", "Shows exactly where tickets drop, with a fix for each gap"], ["next", "7. The one next step, and the true reason to act now", "Book a 20-minute fix session; we run eight a week"]];
+function magText(m) { return `Lead magnet plan (Seiyaku)\n` + MAGF.map(([k, l]) => `${l}: ${k === "type" ? (MAGNETS.find(x => x.id === m.type) || {}).n || "" : m[k] || ""}`).join("\n"); }
+function tools() {
+  const d = get(), e = Object.assign({}, PRESETS.b2b, d.eng || {}), r = d.r100 || {}, t = r[today()] || 0, m = d.mag || {}, list = d.d100 || [];
+  const days = Object.keys(r).sort(), start = days[0] ? new Date(days[0]) : new Date(); const cells = [];
+  for (let i = 0; i < 100; i++) { const k = new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10); const n = r[k] || 0; cells.push(`<i title="${k}: ${n}" class="${n >= 100 ? "full" : n ? "part" : ""}${k === today() ? " now" : ""}"></i>`); }
+  const hit = days.filter(k => r[k] >= 100).length;
+  return crumbs("Tools") + `<h1>Your lead engine</h1><p class="lede">Work out the daily number, count it every day, build the magnet and keep your Dream 100 in one place. Everything saves on this device and syncs when you're signed in.</p>
+  <h2 class="block">1. The math</h2><p class="muted">Start from the money and work back to the reach-outs.</p><div class="row" style="justify-content:flex-start">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" data-lgpreset="${k}">${esc(p.name)} sample</button>`).join("")}</div>
+  <div class="lgform">${FIELDS.map(([k, l]) => `<label>${esc(l)}<input class="in" type="number" min="0" data-lgeng="${k}" value="${esc(e[k])}"></label>`).join("")}</div><div id="lgcalc">${engine(e)}</div>
+  <h2 class="block">2. Rule of 100</h2><p class="muted">One hundred primary actions today: reach-outs, minutes of content, or dollars of ads. Don't stop at a time; stop at the goal.</p>
+  <div class="panel"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="lgcount"><b>${t}</b><span>of 100 today</span></div><div class="row" style="margin:0;justify-content:flex-start">${[1, 5, 10, 25].map(n => `<button class="btn${n === 10 ? "" : " ghost"}" data-lgadd="${n}">+${n}</button>`).join("")}<button class="btn ghost" data-lgadd="-1">−1</button></div></div>
+  <span class="meter" style="display:block;margin:12px 0"><i style="width:${Math.min(100, t)}%"></i></span><p class="note" style="margin:0 0 8px">${hit} of 100 days at goal${days.length ? `, since ${days[0]}` : ""}.</p><div class="lg100" aria-label="100-day grid">${cells.join("")}</div></div>
+  <h2 class="block">3. Lead magnet builder</h2>${DIA("magnet7")}<div class="lgform wide">${MAGF.map(([k, l, ph]) => k === "type" ? `<label>${esc(l)}<span class="row" style="margin:4px 0 0;justify-content:flex-start">${MAGNETS.map(x => `<button class="chip" data-lgmagtype="${x.id}" aria-pressed="${m.type === x.id}" title="${esc(x.d)}">${esc(x.n)}</button>`).join("")}</span></label>` : k === "format" ? `<label>${esc(l)}<span class="row" style="margin:4px 0 0;justify-content:flex-start">${["Software", "Information", "Service", "Physical"].map(f => `<button class="chip" data-lgmagfmt="${f}" aria-pressed="${m.format === f}">${f}</button>`).join("")}</span></label>` : `<label>${esc(l)}<input class="in" data-lgmag="${k}" value="${esc(m[k] || "")}" placeholder="${esc(ph)}"></label>`).join("")}</div>
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="lgmagcopy">Copy my magnet plan</button></div>
+  <h2 class="block">4. Dream 100</h2><p class="muted">Chet Holmes' idea: the hundred buyers who'd change your year. Touch each one with something useful every few weeks.</p>
+  <div class="row" style="justify-content:flex-start"><input class="in" id="lgd100in" placeholder="Company or buyer" style="max-width:340px" aria-label="Add to Dream 100"><button class="btn" id="lgd100add">Add</button><span class="note">${list.length} of 100</span></div>
+  ${list.length ? `<div class="lgd100">${list.map((x, i) => `<div class="take"><b>${esc(x.n)}</b><small>${x.t} touch${x.t === 1 ? "" : "es"}${x.l ? " · last " + x.l : ""}</small><div class="row" style="margin:0;justify-content:flex-start"><button class="chip" data-lgtouch="${i}">+ touch</button><button class="chip" data-lgdel="${i}">Remove</button></div></div>`).join("")}</div>` : ""}`;
+}
+
+function view(v) {
+  v = v || ""; if (v === "tools") return tools();
+  if (v.startsWith("scroll/")) return scrollView(v.slice(7));
+  const [sid, mid] = v.split("/"); const s = PATH.find(x => x.id === sid);
+  return s ? stageView(s, mid) : overview();
+}
+
+const css = `.lgfig{margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;max-width:900px}.lgfig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:right}
+.lgpath{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.lgstage{display:grid;gap:4px;text-decoration:none;color:inherit;align-content:start}.lgstage .k,.lgcore .k{font:400 30px/1 "Yuji Syuku",serif;color:var(--red)}.lgstage .d{font-size:14px;color:var(--muted);line-height:1.45}.lgstage.done{border-color:var(--good)}.lgstage:hover{border-color:var(--ink)}
+.lgcore,.lgideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.lgcore .k{display:block;margin-bottom:6px}
+.lgpills{flex-wrap:wrap}
+.lgform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.lgform.wide{grid-template-columns:1fr}.lgform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.lgstats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.lgcount{display:grid;text-align:center;min-width:110px}.lgcount b{font:400 52px/1 "Yuji Syuku",serif;color:var(--red)}.lgcount span{font-size:13px;color:var(--muted)}
+.lg100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px}.lg100 i{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;background:#fff}.lg100 i.part{background:var(--soft)}.lg100 i.full{background:var(--ink)}.lg100 i.now{outline:2px solid var(--red)}
+.lgd100{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}`;
+const tag = document.createElement("style"); tag.textContent = css; document.head.appendChild(tag);
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const ds = b.dataset; let re = true;
+  if (b.id === "lgreveal") { const v = (document.getElementById("lgline")?.value || "").trim(); if (v.split(/\s+/).filter(Boolean).length < 8) { document.getElementById("lgmsg").textContent = "Write the full line, at least 8 words, before you reveal."; A()?.sfx?.("miss"); return; } RV.mine = v; RV.shown = true; A()?.sfx?.("draw"); }
+  else if (ds.lggrade != null) { const k = RV.key; const d = upd(x => { x.done = x.done || {}; x.done[k] = ds.lggrade === "1" ? (x.done[k] || 0) + 1 : 0; }); RV = { key: null, shown: false, mine: "" };
+    if (ds.lggrade === "1") { if (k.startsWith("s:")) { const sc = SCROLLS.find(s => s.drills.some(x => "s:" + x.id === k)); const nx = sc.drills.find(x => !isDone("s:" + x.id)); if (nx) RV.key = "s:" + nx.id; }
+      else { const [sid, mid] = k.split("/"); const s = PATH.find(x => x.id === sid); const nx = s.moves.find(m => !isDone(sid + "/" + m.id)); if (!nx && d.done[k] === 1) window.SEIYAKU_TRAIN?.stamp?.("招", s.name + " learned", false); location.hash = nx ? `leadgen=${sid}/${nx.id}` : "leadgen=" + sid; return; } } }
+  else if (b.id === "lgmagcopy") { navigator.clipboard?.writeText(magText(get().mag || {})).then(() => { b.textContent = "Copied"; }).catch(() => { b.textContent = "Couldn't copy"; }); return; }
+  else if (ds.lgpick) { RV = { key: ds.lgpick, shown: false, mine: "" }; }
+  else if (ds.lgsave) { const pb = A()?.store?.get("seiyaku.lines", []) || []; if (!pb.includes(ds.lgsave)) pb.push(ds.lgsave); A()?.store?.set("seiyaku.lines", pb); b.textContent = "Saved"; return; }
+  else if (ds.lgmode) { try { const m = JSON.parse(ds.lgmode); window.SEIYAKU_PROSPECT?.setMode({ t: m.t, c: m.c, s: m.s || null, m: null }); } catch (er) {} A()?.sfx?.("draw"); location.hash = "duel"; return; }
+  else if (ds.lgpreset) upd(x => { x.eng = Object.assign({}, PRESETS[ds.lgpreset]); });
+  else if (ds.lgadd) upd(x => { x.r100 = x.r100 || {}; const k = today(); const before = x.r100[k] || 0; x.r100[k] = Math.max(0, before + +ds.lgadd); if (before < 100 && x.r100[k] >= 100) setTimeout(() => window.SEIYAKU_TRAIN?.stamp?.("百", "100 today", true), 50); });
+  else if (ds.lgmagtype) upd(x => { x.mag = Object.assign({}, x.mag, { type: ds.lgmagtype }); });
+  else if (ds.lgmagfmt) upd(x => { x.mag = Object.assign({}, x.mag, { format: ds.lgmagfmt }); });
+  else if (b.id === "lgd100add") { const v = (document.getElementById("lgd100in")?.value || "").trim(); if (!v) return; upd(x => { x.d100 = x.d100 || []; if (x.d100.length < 100) x.d100.push({ n: v.slice(0, 80), t: 0 }); }); }
+  else if (ds.lgtouch != null) upd(x => { const it = x.d100[+ds.lgtouch]; it.t++; it.l = today(); });
+  else if (ds.lgdel != null) upd(x => { x.d100.splice(+ds.lgdel, 1); });
+  else re = false;
+  if (re) A()?.rerender();
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset?.lgeng) { const d = upd(x => { x.eng = Object.assign({}, PRESETS.b2b, x.eng || {}); x.eng[t.dataset.lgeng] = Math.max(0, +t.value || 0); }); const c = document.getElementById("lgcalc"); if (c) c.innerHTML = engine(d.eng); }
+  else if (t.dataset?.lgmag) upd(x => { x.mag = Object.assign({}, x.mag, { [t.dataset.lgmag]: t.value.slice(0, 200) }); });
+  else if (t.id === "lgline") RV.mine = t.value;
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "lgd100in") { e.preventDefault(); document.getElementById("lgd100add")?.click(); } });
+
+const EXT = window.SEIYAKU_EXT = window.SEIYAKU_EXT || { tabs: [], routes: {}, home: () => "" };
+EXT.routes.leadgen = view;
+window.SEIYAKU_LEADGEN = { PATH, SCROLLS, CORE, GETTERS, MAGNETS, MASTERS, view, homeHTML: home, diagram: DIA };
+})();
+
+
+</script>
+<script>
 {
 const V = window.SEIYAKU_VAULT || {sections:[],kinds:{},experts:[],entries:[]};
 const $ = s => document.querySelector(s);
@@ -2309,11 +2976,11 @@ let saved = new Set(store.get("seiyaku.saved", []));
 const toggleSave = id => { saved.has(id) ? saved.delete(id) : saved.add(id); store.set("seiyaku.saved", [...saved]); };
 // clan mode (shared with dojo.html)
 const clanCode = () => store.get("seiyaku.clanCodeObj", null) || (()=>{try{return localStorage.getItem("seiyaku.clanCode")}catch(e){return null}})();
-const TABS = [["home","Home"],["learn","Learn"],["train","Train"],["experts","Rōnin"],["kpi","KPIs"],["lead","Lead"],["industry","Industry"],["vault","Vault"]];
+const TABS = [["home","Home"],["learn","Learn"],["leadgen","Lead gen"],["train","Train"],["experts","Rōnin"],["kpi","KPIs"],["lead","Lead"],["industry","Industry"],["vault","Vault"]];
 function navs(cur) {
   const tabs = TABS;
   $("#tabs").innerHTML = tabs.map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("") + `<a href="dojo.html" class="dojolink" title="Optional game mode">Dojo ↗</a>`;
-  $("#mobnav").innerHTML = [["home","Home"],["learn","Learn"],["train","Train"],["kpi","KPIs"],["lead","Lead"]].map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
+  $("#mobnav").innerHTML = [["home","Home"],["learn","Learn"],["leadgen","Leads"],["train","Train"],["kpi","KPIs"],["lead","Lead"]].map(([h,l]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 }
 const count = s => V.entries.filter(e => e.s === s).length;
 const sayN = V.entries.reduce((n,e) => n + (e.q||[]).length + (e.ex||[]).length + (e.ask?1:0), 0);
@@ -2360,6 +3027,7 @@ function home() {
   <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap" class="block"><div><h2>The ${N}</h2><p class="muted" style="margin:4px 0 0">${nx ? `Next challenger: <a href="#duel=${nx}"><b>${esc(xname(nx))}</b></a>. ` : ""}Pick any rōnin to duel.</p></div><a class="btn ghost" href="#experts" style="text-decoration:none">Study the rōnin</a></div>
   ${window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.scrollMap(true) + `<p class="note"><a href="#map">Open the scroll</a> · <a href="#trophies">Trophy wall</a> · <a href="#experts">All rōnin</a></p>` : r99()}
   ${window.SEIYAKU_AI ? window.SEIYAKU_AI.roadHTML() : ""}
+  ${window.SEIYAKU_LEADGEN ? window.SEIYAKU_LEADGEN.homeHTML() : ""}
   ${window.SEIYAKU_PROSPECT ? window.SEIYAKU_PROSPECT.homeHTML() : ""}
   <div class="panel" style="margin-top:4px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2>${myInd() ? "Selling in " + esc(myInd().name) : "What industry do you sell in?"}</h2><p class="muted" style="margin:4px 0 0">${myInd() ? "Your steps, objections and process are tailored to it." : "Get the call, the objections and your process tailored to your market."}</p></div>${myInd() ? `<a class="btn ghost" href="#industry=${myInd().id}" style="text-decoration:none">Open my industry</a>` : `<form id="indf" class="row" style="margin:0"><input class="in" id="indq" placeholder="e.g. logistics, SaaS, insurance" aria-label="Your industry" style="width:260px"><button class="btn">Find</button></form>`}</div>
   <h2 class="block">The Vault <span class="note" style="font-weight:400">(reference)</span></h2>
@@ -2698,7 +3366,7 @@ async function doorsRun(card, swap, fast) {
   DOORS.classList.add("card"); swap && swap(); await wt(fast ? 380 : 1000);
   DOORS.classList.remove("card"); await wt(150); DOORS.classList.remove("shut"); sfx("door"); await wt(dt); doorBusy = false;
 }
-const TABKANJI = {home: ["道", "The dojo"], learn: ["型", "Learn the call"], industry: ["業", "Your industry"], vault: ["蔵", "The Vault"], experts: ["浪", "The 99 rōnin"], lead: ["将", "Lead a team"], saved: ["巻", "Your playbook"], duel: ["試合", "The duel floor"], practice: ["稽古", "Practice"], process: ["道筋", "Your process"], train: ["稽古", "The training floor"], kpi: ["数", "Your numbers"], branch: ["岐", "Branching duel"], trophies: ["勝", "Trophy wall"], map: ["巻", "The scroll of the 99"], login: ["門", "Opening the doors"], progress: ["進", "Your progress"], calls: ["録", "Your real calls"], brother: ["兄", "Brother duel"], seiyaku: ["百", "The hundredth duel"], ai: ["設", "AI settings"]};
+const TABKANJI = {home: ["道", "The dojo"], leadgen: ["招", "Lead generation"], learn: ["型", "Learn the call"], industry: ["業", "Your industry"], vault: ["蔵", "The Vault"], experts: ["浪", "The 99 rōnin"], lead: ["将", "Lead a team"], saved: ["巻", "Your playbook"], duel: ["試合", "The duel floor"], practice: ["稽古", "Practice"], process: ["道筋", "Your process"], train: ["稽古", "The training floor"], kpi: ["数", "Your numbers"], branch: ["岐", "Branching duel"], trophies: ["勝", "Trophy wall"], map: ["巻", "The scroll of the 99"], login: ["門", "Opening the doors"], progress: ["進", "Your progress"], calls: ["録", "Your real calls"], brother: ["兄", "Brother duel"], seiyaku: ["百", "The hundredth duel"], ai: ["設", "AI settings"]};
 const topOf = h => { const k = decodeURIComponent((h || "").replace(/^#/, "") || "home").split("=")[0]; return ({e: "vault", s: "vault", k: "vault", q: "vault", x: "experts", f: "finder", team: "lead"})[k] || k; };
 function firstDoors() {
   if (reduceMo || !prefs().doors) return;
@@ -2768,6 +3436,7 @@ function route() {
   else if (k === "lead") { html = v === "sensei" && window.SEIYAKU_TRAIN ? window.SEIYAKU_TRAIN.sensei() : leadView(); cur = "lead"; }
   else if (k === "branch" || k === "trophies" || k === "map") { html = window.SEIYAKU_EXT.routes[k](v); cur = k === "branch" ? "train" : "experts"; }
   else if (k === "practice") { html = practiceView(); cur = "learn"; }
+  else if (k === "leadgen" && window.SEIYAKU_LEADGEN) { html = window.SEIYAKU_LEADGEN.view(v); cur = "leadgen"; }
   else if (window.SEIYAKU_EXT?.routes?.[k]) { html = window.SEIYAKU_EXT.routes[k](v); }
   else html = ({home, vault:vaultView, experts:expertsView, practice:practiceView, process:processView, courses:coursesView, saved:savedView, team:()=>clanCode()?teamView():home()}[k] || home)();
   $("#view").innerHTML = html; navs(cur); if (k === "home" || !k) setTimeout(loadFilm, 0); try { const mi = myInd(); store.set("seiyaku.industryResolved", mi ? {name: mi.name, lines: mi.lines} : null); } catch (er) {}
